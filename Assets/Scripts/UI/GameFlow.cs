@@ -434,16 +434,22 @@ namespace EntreDosMons.UI
             Time.timeScale = 1f;
         }
 
-        void Play(int level)
+        void Play(int level) => StartCoroutine(EnterLevel(level));
+
+        // Fundido a negro → viñeta de historia si empieza capítulo (idea 3) → cartel con el nombre → nivel.
+        IEnumerator EnterLevel(int level)
         {
-            StartCoroutine(FadeThen(() =>
-            {
-                Time.timeScale = 1f;
-                SaveSystem.ReachLevel(level);
-                builder.Build(level);
-                Current = State.Playing;
-                root.gameObject.SetActive(false);
-            }));
+            busy = true;
+            yield return FadeTo(1f);
+            root.gameObject.SetActive(false);
+            if (StoryPanels.StartsChapter(level)) yield return StoryPanels.Show(level);
+            yield return StoryPanels.TitleCard(LevelName(level));
+            Time.timeScale = 1f;
+            SaveSystem.ReachLevel(level);
+            builder.Build(level);
+            Current = State.Playing;
+            busy = false;
+            yield return FadeTo(0f);
         }
 
         // ---------- Resultados del nivel (idea 1: tiempo, muertes y medallas) ----------
@@ -466,13 +472,15 @@ namespace EntreDosMons.UI
             bool last = r.Level + 1 >= LevelLibrary.Levels.Length;
             Add(last ? L.T("Ver el final") : L.T("Siguiente nivel"), () =>
             {
-                StartCoroutine(FadeThen(() =>
-                {
-                    Time.timeScale = 1f;
-                    Current = State.Playing;
-                    root.gameObject.SetActive(false);
-                    builder.NextLevel();
-                }));
+                if (last)
+                    StartCoroutine(FadeThen(() =>
+                    {
+                        Time.timeScale = 1f;
+                        Current = State.Playing;
+                        root.gameObject.SetActive(false);
+                        builder.NextLevel();   // no hay más niveles: el final
+                    }));
+                else Play(r.Level + 1);
             });
             Add(L.T("Repetir este nivel"), () => { SaveSystem.ReachLevel(r.Level + (last ? 0 : 1)); Play(r.Level); },
                 () => L.T("Vuelve a intentarlo para mejorar la medalla."));
