@@ -51,8 +51,8 @@ namespace EntreDosMons.Puzzles
             return PuzzleCell.Of(t.ToString(), IsSolved ? CellTone.Correcto : home ? CellTone.Acento : CellTone.Apagado);
         }
 
-        public override string Instructions => "Pulsa una pieza que esté al lado del hueco para moverla. Ordena los números del 1 al " + (n * n - 1) + ".";
-        public override string Status => IsSolved ? "¡Imagen completa!" : "Movimientos: " + Moves;
+        public override string Instructions => L.T("Pulsa una pieza que esté al lado del hueco para moverla. Ordena los números del 1 al ") + (n * n - 1) + ".";
+        public override string Status => IsSolved ? L.T("¡Imagen completa!") : L.T("Movimientos: ") + Moves;
 
         public override void Press(int x, int y)
         {
@@ -90,9 +90,9 @@ namespace EntreDosMons.Puzzles
                 if (tiles[i] != i + 1)
                 {
                     int row = i / n + 1, col = i % n + 1;
-                    return "Truco: coloca primero la fila de arriba. Ahora falta el " + (i + 1) + " en la fila " + row + ", columna " + col + ".";
+                    return L.T("Truco: coloca primero la fila de arriba. Ahora falta el ") + (i + 1) + L.T(" en la fila ") + row + L.T(", columna ") + col + ".";
                 }
-            return "Ya casi está.";
+            return L.T("Ya casi está.");
         }
     }
 }

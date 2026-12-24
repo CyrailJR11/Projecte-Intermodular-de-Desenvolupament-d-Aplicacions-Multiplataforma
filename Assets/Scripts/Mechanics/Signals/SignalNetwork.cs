@@ -46,7 +46,7 @@ namespace EntreDosMons.Mechanics
         public static bool IsActive(char channel) => state.TryGetValue(channel, out bool on) && on;
 
         public static string Describe(char channel) =>
-            infos.TryGetValue(channel, out ChannelInfo info) ? info.Description : "";
+            infos.TryGetValue(channel, out ChannelInfo info) ? L.T(info.Description) : "";
 
         // Una fuente ha cambiado: se recalcula el canal y, si cambia, se avisa a sus receptores.
         public static void Refresh(char channel)

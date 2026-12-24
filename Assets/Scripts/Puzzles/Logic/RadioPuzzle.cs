@@ -33,17 +33,17 @@ namespace EntreDosMons.Puzzles
             PuzzleCell.Of(dials[x] + (x == Target.Length - 2 ? "." : ""), IsSolved ? CellTone.Correcto : CellTone.Apagado);
 
         public override string Instructions =>
-            "Arriba/abajo giran cada dial. Sintoniza la frecuencia que encuentre el otro personaje.";
+            L.T("Arriba/abajo giran cada dial. Sintoniza la frecuencia que encuentre el otro personaje.");
 
         public override string Status
         {
             get
             {
-                string freq = "Frecuencia: " + Format(dials) + " MHz";
-                if (IsSolved) return freq + "   ¡Señal limpia!";
-                if (Difficulty == Difficulty.Dificil) return freq + "   (solo ruido)";
+                string freq = L.T("Frecuencia: ") + Format(dials) + L.T(" MHz");
+                if (IsSolved) return freq + L.T("   ¡Señal limpia!");
+                if (Difficulty == Difficulty.Dificil) return freq + L.T("   (solo ruido)");
                 string bars = new string('#', Matching) + new string('-', Target.Length - Matching);
-                return freq + "   Señal: " + bars;
+                return freq + L.T("   Señal: ") + bars;
             }
         }
 
@@ -74,20 +74,20 @@ namespace EntreDosMons.Puzzles
             {
                 switch (Difficulty)
                 {
-                    case Difficulty.Facil: return "Frecuencia de la estación: " + Format(Target) + " MHz";
+                    case Difficulty.Facil: return L.T("Frecuencia de la estación: ") + Format(Target) + L.T(" MHz");
                     case Difficulty.Normal:
                     {
                         string f = Format(Target);
                         char[] r = f.ToCharArray();
                         System.Array.Reverse(r);
-                        return "Papá la apuntó al revés, como en un espejo: " + new string(r);
+                        return L.T("Papá la apuntó al revés, como en un espejo: ") + new string(r);
                     }
                     default:
                     {
-                        var sb = new System.Text.StringBuilder("Frecuencia: ");
+                        var sb = new System.Text.StringBuilder(L.T("Frecuencia: "));
                         for (int i = 0; i < Target.Length; i++)
                         {
-                            if (i == Target.Length - 1) sb.Append("coma ");
+                            if (i == Target.Length - 1) sb.Append(L.T("coma "));
                             sb.Append(Words[Target[i]]).Append(i < Target.Length - 1 ? " " : "");
                         }
                         return sb.ToString();
@@ -99,8 +99,8 @@ namespace EntreDosMons.Puzzles
         public override string Hint()
         {
             for (int i = 0; i < Target.Length; i++)
-                if (dials[i] != Target[i]) return "El dial " + (i + 1) + " va en el " + Target[i] + ".";
-            return "Ya está sintonizada.";
+                if (dials[i] != Target[i]) return L.T("El dial ") + (i + 1) + L.T(" va en el ") + Target[i] + ".";
+            return L.T("Ya está sintonizada.");
         }
     }
 }

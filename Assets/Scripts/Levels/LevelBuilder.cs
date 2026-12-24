@@ -80,7 +80,7 @@ namespace EntreDosMons.Levels
 
             if (GameInput.RestartPressed() && !DialogueManager.IsCinematicPlaying && !PuzzleWindow.IsOpen && Time.timeScale > 0f)
             {
-                GameHUD.Say("Reiniciando el nivel...", 1f);
+                GameHUD.Say(L.T("Reiniciando el nivel..."), 1f);
                 RestartLevel();
             }
         }
@@ -93,7 +93,7 @@ namespace EntreDosMons.Levels
                 Build(CurrentLevel + 1);
             }
             else if (GameFinished != null) GameFinished.Invoke();   // el final (GameFlow)
-            else GameHUD.Say("¡Fin! Nil y Volt lo han conseguido juntos.", 5f);
+            else GameHUD.Say(L.T("¡Fin! Nil y Volt lo han conseguido juntos."), 5f);
         }
 
         // Al quedarse sin vidas o al pulsar R: el mismo nivel desde el principio.
@@ -107,7 +107,7 @@ namespace EntreDosMons.Levels
             foreach (PlayerCharacter p in characters)
             {
                 if (p == null || arrived.Contains(p)) continue;
-                GameHUD.Say($"{who.DisplayName} ha llegado. Falta {p.DisplayName}.", 2.5f);
+                GameHUD.Say(L.F("{0} ha llegado. Falta {1}.", who.DisplayName, p.DisplayName), 2.5f);
                 var switcher = FindAnyObjectByType<CharacterSwitcher>();
                 if (switcher != null && who.IsControlled) switcher.Select(p);   // seguimos con el que falta
                 return;
@@ -176,7 +176,7 @@ namespace EntreDosMons.Levels
             {
                 LevelRun.Begin(CurrentLevel);   // cronómetro y muertes del nivel (medallas)
                 StartCharacters();
-                GameHUD.Say(level.Name, 3.5f);
+                GameHUD.Say(L.T(level.Name), 3.5f);
             }
             Debug.Log($"Entre Dos Mons: nivel {CurrentLevel} construido ({level.Name}, {level.Width}×{level.Height}).");
         }

@@ -63,9 +63,9 @@ namespace EntreDosMons.Mechanics
     public static class ItemNames
     {
         public static string Name(char kind) =>
-            kind == LevelLegend.KeyItem ? "Llave oxidada" : kind == LevelLegend.FuseItem ? "Fusible" : "Objeto";
+            kind == LevelLegend.KeyItem ? L.T("Llave oxidada") : kind == LevelLegend.FuseItem ? L.T("Fusible") : L.T("Objeto");
 
         public static string WithArticle(char kind) =>
-            kind == LevelLegend.KeyItem ? "la llave oxidada" : kind == LevelLegend.FuseItem ? "el fusible" : "el objeto";
+            kind == LevelLegend.KeyItem ? L.T("la llave oxidada") : kind == LevelLegend.FuseItem ? L.T("el fusible") : L.T("el objeto");
     }
 }

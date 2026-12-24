@@ -54,21 +54,21 @@ namespace EntreDosMons
                     FlipGravity();
                     GameAudio.Play("gravedad");
                 }
-                else GameHUD.Say("Volt: Batería insuficiente para las botas magnéticas.", 1.5f);
+                else GameHUD.Say(L.T("Volt: Batería insuficiente para las botas magnéticas."), 1.5f);
             }
         }
 
         protected override void OnEnterWater()
         {
             base.OnEnterWater();
-            GameHUD.Say("Volt: ¡Agua! Esta unidad no flota.", 1.5f);
+            GameHUD.Say(L.T("Volt: ¡Agua! Esta unidad no flota."), 1.5f);
         }
 
         protected override void OnPushBlocked(IPushable pushable)
         {
             if (pushWarningCooldown > 0f) return;
             pushWarningCooldown = 3f;
-            GameHUD.Say("Volt: Peso de la caja > fuerza de esta unidad. Necesito a Nil.", 2f);
+            GameHUD.Say(L.T("Volt: Peso de la caja > fuerza de esta unidad. Necesito a Nil."), 2f);
         }
     }
 }

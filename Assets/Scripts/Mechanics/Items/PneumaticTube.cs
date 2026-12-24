@@ -31,12 +31,12 @@ namespace EntreDosMons.Mechanics
             base.CanBeUsedBy(who) && Partner != null && !CharacterInventory.For(who).IsEmpty;
 
         protected override string ActionText(PlayerCharacter who) =>
-            "Mandar " + ItemNames.WithArticle(CharacterInventory.For(who).Items[0]) + " a " + WorldRules.OtherName(who);
+            L.T("Mandar ") + ItemNames.WithArticle(CharacterInventory.For(who).Items[0]) + L.T(" a ") + WorldRules.OtherName(who);
 
         protected override string DeniedText(PlayerCharacter who)
         {
             if (!base.CanBeUsedBy(who)) return base.DeniedText(who);
-            return "Tubo neumático: mete aquí un objeto para el otro mundo";
+            return L.T("Tubo neumático: mete aquí un objeto para el otro mundo");
         }
 
         protected override void Use(PlayerCharacter who)
@@ -46,7 +46,7 @@ namespace EntreDosMons.Mechanics
             if (item == '\0' || partner == null) return;
             GameAudio.Play("salto", 0.8f);
             SpawnItem?.Invoke(item, partner.FreeSpot());
-            GameHUD.Say($"¡Fiuuu! {Capital(ItemNames.WithArticle(item))} sale por el tubo de {WorldRules.OtherName(who)}.", 3f);
+            GameHUD.Say(L.F("¡Fiuuu! {0} sale por el tubo de {1}.", Capital(ItemNames.WithArticle(item)), WorldRules.OtherName(who)), 3f);
         }
 
         // Al lado del tubo (a la derecha, o a la izquierda si hay pared), para no taparlo.

@@ -1,0 +1,3319 @@
+{
+ "rows": [
+  {
+   "es": "En Difícil no hay pistas. ¡Tú puedes!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La pista estará lista en ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " s.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Intro, E o Esc: cerrar",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "  ·  Pista en ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " s",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "  ·  H: pista",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Izq./der.: elegir  ·  Arriba/abajo: girar  ·  Intro: pulsar",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Flechas: moverse  ·  Intro o clic: pulsar",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "  ·  Esc: salir",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pulsa una pieza para girarla. Conecta la entrada (izquierda, fila ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": ") con la salida (derecha, fila ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡El agua llega a la salida!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Giros: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La pieza de la fila ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": ", columna ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " está mal girada.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Fíjate en la salida de la derecha.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pulsa un espejo para girarlo (/ o \\). Lleva el láser de la linterna de Volt (izquierda, fila ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": ") hasta el receptor (derecha, fila ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "). Las rocas # paran la luz.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡La luz llega al receptor!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El espejo de la fila ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " está al revés.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sigue el rayo con el dedo desde la linterna.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tuberías",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Luces",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Radio",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Memoria",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Piezas deslizantes",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Espejos y láser",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Engranajes",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Arriba/abajo giran cada dial. Sintoniza la frecuencia que encuentre el otro personaje.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Frecuencia: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " MHz",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "   ¡Señal limpia!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "   (solo ruido)",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "   Señal: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Frecuencia de la estación: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Papá la apuntó al revés, como en un espejo: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "coma ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El dial ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " va en el ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ya está sintonizada.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "OK",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Arriba/abajo cambian el número. Pulsa OK para probar. El código lo tiene ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "el otro personaje: pídeselo por el walkie.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Clic! El candado se abre.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "No se abre.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "No se abre. Hay 1 número en su sitio.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "No se abre. Hay ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " números en su sitio.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Código del candado: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«Para que nadie lo adivine, cada número está uno por encima (el 9 pasa a 0)»: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«Cada letra es un número: A=1, B=2, C=3... I=9 y J=0»: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La rueda ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ya está: pulsa OK.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cada panel cambia él mismo y los de al lado (arriba, abajo, izquierda y derecha). Enciéndelos todos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡La galería se ilumina!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Encendidos: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " de ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Prueba con el panel de la fila ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ya está.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Arriba/abajo giran un engranaje... y los de al lado giran al revés. ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Deja las marcas como en el plano del otro personaje.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡El mecanismo encaja!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Marcas como en el plano: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Plano del mecanismo (marca de cada engranaje, de izquierda a derecha): ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ya está como en el plano.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Gira el engranaje ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " hacia arriba.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " hacia abajo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mira bien...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tu turno: repite la secuencia.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Fíjate en qué orden se encienden las luces y repítelo pulsándolas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Secuencia correcta!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Fallo! Otra vez...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La consola vuelve a enseñar la secuencia.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pulsa una pieza que esté al lado del hueco para moverla. Ordena los números del 1 al ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Imagen completa!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Movimientos: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Truco: coloca primero la fila de arriba. Ahora falta el ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " en la fila ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ya casi está.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 1 · El invernadero de la estación",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 2 · La cresta del viento",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 2 · Mines de Cristall",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 2 · Donde se volvió",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 3 · Cim Glaçat",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 3 · Batería crítica",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 3 · El Nucli",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 3 · Comunicaciones",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 3 · La cúpula",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Final · La Sala de Control",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado de la verja del invernadero",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Papá apuntó el código en una nota: «para que el viejo Roc no se olvide».",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tuberías de ventilación de las minas",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Gira las piezas para que el aire llegue de la entrada a la salida.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Espejos del láser",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt apunta la linterna al primer espejo. Gira los espejos para que la luz llegue al receptor.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Paneles de luz de la galería",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cada panel cambia también los de al lado. Enciéndelos todos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Radio de la estación",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Gira los diales hasta la frecuencia que Nil encuentre grabada en la roca.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mecanismo del puente",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Coloca los engranajes para que la manivela mueva la rueda del puente.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Panel de memoria de la estación",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Las luces se encienden en orden. Repite la secuencia.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado del almacén del Nucli",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El código está escrito en la escarcha de la ventana, en el mundo de Nil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerradura magnética",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Desliza las piezas hasta ordenar la imagen de la estación.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esclusa del Nucli",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Coloca los engranajes como en el plano que tiene Volt.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Radio de comunicaciones",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sintoniza la frecuencia que papá apuntó en el cuaderno.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado de la caseta de la antena",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El código aparece en una pantalla de la estación, en el mundo de Volt.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Calefacción del observatorio",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Gira las tuberías para que el vapor llegue de la caldera al radiador.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mecanismo de la cúpula",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Coloca los engranajes como en el plano de la estación.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado de la Sala de Control",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Papá dejó el código en su diario.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Memoria de los espejos",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Repite el orden en que se encienden los espejos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Luces del eje central",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Enciende todos los paneles del eje.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Antena del observatorio",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sintoniza la frecuencia que encuentre Nil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Motor de la cúpula",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Coloca los engranajes como en el plano.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mapa del valle",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ordena las piezas del mapa del valle.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Refrigeración de los espejos",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Lleva el agua fría de la entrada a la salida.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado de la consola (Volt, con el código de la nota de Nil) → abre la verja del invernadero",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerradura de la reja (Nil, con la llave) → abre la compuerta del desagüe de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cuadro eléctrico (Nil, con el fusible que manda Volt) → da corriente a la compuerta del invernadero de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Terminal de Volt → abre la última puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Palanca de Nil → abre la última compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cristal de la mina (Volt lo carga con la linterna) → abre el portón de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Válvula de la galería (Nil) → abre la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Consola de tuberías (Volt) → abre la reja del mirador de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Palanca del montacargas viejo (Nil) → abre la última compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Consola de espejos (Volt guía el láser de la linterna) → abre la última puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Paneles de luces (Volt) → abren la puerta de la caseta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Palanca de la vagoneta (Nil) → abre la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerradura de la mina (Volt, con la llave que baja Nil) → abre la verja de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cuadro eléctrico (Nil, con el fusible que sube Volt) → abre la compuerta final de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Radio (Volt, con la frecuencia que lee Nil) → baja el puente de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Engranajes (Nil, con el plano que ve Volt) → abren la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Terminal de Volt → da corriente al montacargas de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Palanca de la meseta (Nil) → abre la compuerta final de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Panel de memoria (Nil) → abre la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Terminal de Volt → abre la puerta de la estación meteorológica de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado de Volt (con el código que lee Nil en la escarcha) → abre la verja de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Palanca de Nil → abre la compuerta final de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Puzle deslizante (Volt) → abre la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cuadro eléctrico (Volt, con el fusible que manda Nil) → abre el portón de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerradura del cobertizo (Nil, con la llave que manda Volt) → abre la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Palanca de Nil → abre la compuerta del cargador de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Terminal de Volt → abre la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Palanca de Nil Y terminal de Volt a la vez → abren las dos compuertas de seguridad",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Radio de comunicaciones (Volt, con la frecuencia del cuaderno de Nil) → abre la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado de la antena (Nil, con el código que ve Volt) → abre la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cuadro eléctrico (Nil, con el fusible que sube Volt) → abre la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerradura (Nil, con la llave que sube Volt) → abre la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Terminal de Volt → abre la puerta del observatorio de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cristal 1 (Volt con la linterna) → abre la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tuberías (Nil) → abren la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Engranajes de la cúpula (Nil, con el plano que ve Volt) → abren la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cristal 2 (Volt con la linterna) → abre la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Candado (Volt, con el código del diario de Nil) → abre la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Memoria (Nil) → abre la compuerta de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Luces (Volt) → abren la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Radio (Volt, con la frecuencia que lee Nil) → abre la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Deslizante (Volt) → abre la puerta de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Palanca de Nil Y terminal de Volt a la vez → abren la cúpula y la Sala de Control",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Reiniciando el nivel...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Fin! Nil y Volt lo han conseguido juntos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "{0} ha llegado. Falta {1}.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Prólogo · El refugio y la estación",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulo 1 · Bosc de les Arrels / Coves Humides",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Placa de servicio (Nil la pisa) → abre la compuerta de la cueva de Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Terminal de Volt → abre la verja eléctrica de la estación en el bosque",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Válvula del desvío (Nil) → el río deja de entrar en la montaña y se vacía la galería inundada",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Terminal de Volt → abre la trampilla del bosque (la caja cae por el pozo)",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Placa bajo el pozo (peso de la caja) → abre la compuerta del invernadero",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Generador de Volt → da corriente al montacargas de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Conectar y dar corriente",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cortar la corriente",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Acceso denegado: solo unidades VLT",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Girar la válvula",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerrar la válvula",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Oxidada: hace falta la fuerza de Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "E · ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerradura abierta",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cuadro eléctrico encendido",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esto está en el mundo de ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerrada. Hace falta una llave oxidada",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sin corriente. Falta un fusible",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "E · Abrir con la llave",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "E · Poner el fusible",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La llave gira con un chirrido... ¡clac!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El cuadro vuelve a zumbar.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": ": resuelto",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta consola está en el mundo de ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La pista la tiene ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Resuelto! ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " ya funciona.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mandar ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " a ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tubo neumático: mete aquí un objeto para el otro mundo",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Fiuuu! {0} sale por el tubo de {1}.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volver a leer la pista",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Leer la pista",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La tinta está corrida... no se lee nada.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pista · ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pista",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "\n\n<size=12><color=#A8BDC7>Cuéntaselo a ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": ": la consola está en su mundo.</color></size>",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Coger ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "{0} coge {1}.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Llave oxidada",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Fusible",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Objeto",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "la llave oxidada",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "el fusible",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "el objeto",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Recoger la página del cuaderno",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Página del cuaderno ({0}/{1})",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«...» (la tinta se ha borrado con la humedad)",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«Día 1 en la estación. Desde el refugio se ve la cúpula del observatorio. Le he prometido a Nil que un día subiremos juntos.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«El río nace dentro de la montaña. Si la estación se para, las bombas se paran, y el río se queda sin agua.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«He plantado la semilla en el invernadero de la estación. Necesita una cosa que aquí abajo no tenemos: luz de verdad.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«En la cresta el viento lo mueve todo. He dejado una caja junto al muro: Nil sabrá qué hacer con ella.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«Los cristales guardan la luz de la linterna durante horas. Si los cargas en orden, abren las vagonetas de las minas.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«La unidad VLT-05 me hace preguntas. Hoy me ha preguntado qué hay encima del techo. Le he dicho: el cielo, y no se acaba.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«Arriba, en el Cim Glaçat, hace tanto frío que el agua se para. Volt camina por el techo para no tocar los pinchos de hielo.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«Si la batería de Volt baja del 20 %, hay que buscar un cargador. Le he enseñado a no rendirse: a esperar, que se le da bien.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«El Nucli funciona con dos llaves: una palanca fuera y un terminal dentro. A la vez. Nadie puede encenderlo solo.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«La radio de la estación tiene la frecuencia del valle. Si alguna vez se enciende, quiero que lo primero que se oiga sea a Nil.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«La cúpula se abre desde fuera, los espejos se mueven desde dentro. La diseñé así a propósito: para dos.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "«Si estás leyendo esto, has llegado a la Sala de Control. Nil, Volt: no hace falta que me esperéis. Abrid la cúpula.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "ENTRE DOS MONS",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Un puzle para dos mundos",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Flechas: elegir · Intro: aceptar · Esc: volver",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Continuar",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Seguir por: {0}",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nueva partida",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Empezar la historia desde el principio.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Capítulos",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volver a jugar cualquier nivel al que ya hayas llegado.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Logros",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Conseguidos: {0}/{1}",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Opciones",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Idioma, dificultad, volumen, controles y accesibilidad.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cuaderno de papá",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Páginas encontradas: {0}/{1}",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cómo se juega",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Controles y objetos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Créditos",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Quién ha hecho el juego.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Salir",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cerrar el juego.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "NUEVA PARTIDA",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Elige la dificultad. Se puede cambiar luego en Opciones.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volver",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ya tienes una partida empezada. Si empiezas otra, se pierden el nivel al que habías llegado y las páginas del cuaderno (las medallas y los logros se quedan).",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "CAPÍTULOS",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Todavía no has llegado aquí.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " · Medalla: {0} · Mejor tiempo: {1}",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " · Tiempo para el oro: {0}",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "OPCIONES",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Idioma",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Castellano, català o English. Cambia los menús, los avisos y los diálogos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Dificultad",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "(Las vidas cambian al empezar el siguiente nivel.)",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volumen",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Izquierda y derecha para cambiarlo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Música",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cada mundo tiene su música: una para el bosque de Nil y otra para la estación de Volt.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pantalla completa",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Controles",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cambiar las teclas de cada acción.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Modo daltónico",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Colores que se distinguen con cualquier daltonismo y una letra en cada cable.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Modo asistido",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Las trampas y los enemigos no quitan vidas. Para disfrutar de los puzles sin prisas (no da oro).",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Temblor de cámara",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La pantalla tiembla con las prensas y los golpes. Quítalo si te marea.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Borrar partida guardada",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Seguro que quieres borrar la partida? Se pierde el progreso y las páginas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Empieza de cero.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sí",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "No",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "CONTROLES",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pulsa la tecla nueva para «{0}» (Esc para cancelar).",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Intro: cambiar la tecla. Las flechas y el mando funcionan siempre.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Teclas por defecto",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Vuelve a A, D, W, S, Espacio, E, Q, F, L, G y R.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La tecla {0} la usan los menús. Elige otra.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿SEGURO?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Todavía no has encontrado ninguna página.\n\nEstán escondidas en cada nivel, casi siempre en sitios difíciles. Búscalas con Nil y con Volt.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Página {0} de {1}",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "CUADERNO DE PAPÁ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Página siguiente",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Página anterior",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "CÓMO SE JUEGA",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "{0}: cambiar entre Nil y Volt · {1}/{2} o flechas: moverse · {3}: saltar · {4}: usar\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "{0}: gravedad de Volt / gancho de Nil · {1}: linterna · {2}: imán · {3}: reiniciar · <b>Esc</b>: pausa\n\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil vive en el bosque y Volt en la estación. Ninguno puede entrar en el mundo del otro: se ayudan.\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#FFD34E>Consola</color>: abre un puzle en pantalla. Si es difícil, la pista está en el otro mundo.\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#FFD34E>Llave</color> abre cerraduras · <color=#62B56B>Fusible</color> enciende cuadros eléctricos (si están en el otro mundo, usa el tubo).\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#4B89A6>Tubo neumático</color>: manda un objeto al otro mundo · <color=#F5F0D8>Páginas</color>: la historia de papá.\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#EE6C2F>Trampas que matan</color>: sierras, láseres, prensas, llamaradas, estalactitas y puentes que se caen. Mira su ritmo.\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#EE6C2F>Escarabajos</color>: sáltales encima · <color=#EE6C2F>Drones</color>: esquívalos · <color=#62B56B>Muelles</color>: lanzan muy alto.\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#C9A227>Anillas</color>: el gancho de Nil se engancha · <color=#8FA3B0>Cajas de metal</color>: el imán de Volt las mueve.\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Arriba ves el tiempo y las vidas perdidas: <color=#FFD34E>oro</color> = sin perder vidas y a tiempo · <color=#D7E0E6>plata</color> · <color=#E08A4A>bronce</color>.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "CRÉDITOS",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#FFD34E>ENTRE DOS MONS</color>\n\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Diseño, programación y arte\n<b>Carlos Rodriguez</b> · <b>Pablo Abad Ortega</b>\n\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "PC Pixel Studio\nProyecto Intermodular · Desarrollo de Aplicaciones Multiplataforma\nLa Salle Girona · 2026-2027\n\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tipografías: Press Start 2P (CodeMan38) y Atkinson Hyperlegible (Braille Institute)\nHecho con Unity",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "PAUSA",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Dificultad: {0} · Este nivel: {1}, {2} vidas perdidas (oro: menos de {3} sin perder ninguna)",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Reiniciar nivel",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El nivel vuelve a empezar (los puzles resueltos también).",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Menú principal",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Se guarda el nivel en el que estás.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Salir del juego",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#62B56B>¡Perfecto!</color>",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "En modo asistido no hay medalla de oro.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Para el oro: sin perder ninguna vida y en menos de {0}.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Para el oro: termínalo en menos de {0}.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡NIVEL SUPERADO!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Medalla:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡NUEVA!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tiempo:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Récord!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Objetivo:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Vidas perdidas:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pistas:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ver el final",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Siguiente nivel",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Repetir este nivel",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Vuelve a intentarlo para mejorar la medalla.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Se guarda: seguirás por el siguiente nivel.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "LOGROS",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Logro secreto.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#FFD34E>[X] ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Conseguidos: {0} de {1}.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El eje central del observatorio",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La planta",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El valle",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Epílogo · El cuaderno",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Epílogo · La flor",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "FIN",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil y Volt han abierto la cúpula. La luz ha vuelto al valle.\n\n",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Dificultad:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tiempo de juego:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Puzles resueltos:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Páginas del cuaderno:",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#62B56B>¡Has encontrado todas las páginas y has visto el epílogo!</color>",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "<color=#A8BDC7>Encuentra todas las páginas del cuaderno para ver el epílogo secreto.</color>",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ver créditos",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "RADIO",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "TERMINAL",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "CUADERNO",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "LOGRO: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "pinchos",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "sin aire",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "enemigo",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "fuera de su mundo",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "{0}: -1 vida ({1})",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "{0} se ha quedado sin vidas. Reiniciando el nivel...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": " LUZ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Lleva: ",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Páginas: {0}/{1}",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "ORO",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "PLATA",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "BRONCE",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "5 vidas. La batería de Volt y el aire de Nil duran más. Puzles pequeños y pistas cuando quieras (tecla H).",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "3 vidas. Puzles medianos. Si te atascas, la pista (tecla H) aparece a los 45 segundos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "2 vidas. La batería y el aire duran menos. Puzles grandes, pistas escritas con trampa y sin ayudas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Espacio",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mayús izq.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mayús der.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ctrl izq.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ctrl der.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Izquierda",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Derecha",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Arriba / trepar",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Abajo / bajar",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Saltar",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Usar / hablar",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cambiar de personaje",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Gravedad (Volt) / gancho (Nil)",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Linterna (Volt)",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Imán (Volt)",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Reiniciar el nivel",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Primer paso",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Termina el prólogo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sin pistas",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Termina un nivel con puzles sin pedir ninguna pista.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ni un rasguño",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Termina un nivel sin perder ninguna vida.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Medalla de oro",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Consigue una medalla de oro.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Contrarreloj",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Termina un nivel en menos de la mitad del tiempo objetivo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Cabeza de inventor",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Resuelve 10 puzles.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Rayo de luz",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Resuelve un puzle de espejos y láser.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La letra de papá",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Encuentra una página del cuaderno.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Todas las páginas",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Encuentra las 10 páginas del cuaderno.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Todo de oro",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Consigue la medalla de oro en todos los niveles.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Entre dos mundos",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Termina el juego.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sin miedo",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Termina el juego en Difícil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "AIRE",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt: Batería insuficiente para las botas magnéticas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt: ¡Agua! Esta unidad no flota.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt: Peso de la caja > fuerza de esta unidad. Necesito a Nil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Estación",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Avi Roc",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Papá",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El refugio de papá. Treinta años y sigue en pie.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Huele a leña vieja... y un poco a él.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mañana subo. Dicen que desde el observatorio se ve el cielo entero, limpio, sin nada encima.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Si llego, lo dibujaré aquí. Página a página.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nunca llegaste a dibujarlo, papá.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta vez subimos los dos. Tú en el cuaderno y yo con las piernas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Así que tú eres el chaval del cuaderno. Tienes sus mismos ojos. Los de mirar hacia arriba.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Toma, su walkie. La otra radio la tiene él en casa, pero sin luz en el valle esa radio es un trasto.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Alguna vez le contestó alguien desde la estación?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nunca. Y aun así, mientras hubo luz en el valle, cada noche seguía llamando.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La montaña no tiene prisa, chaval. Tú tampoco deberías tenerla.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "REINICIO DE EMERGENCIA. UNIDAD DE MANTENIMIENTO VLT-05: ACTIVA.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip. Batería: 4 %.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tiempo en reposo: 4.380 días.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Consultando última orden...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "SISTEMAS FUERA DE SERVICIO: 5.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "1 ENERGÍA · 2 VENTILACIÓN · 3 ILUMINACIÓN · 4 ASCENSOR · 5 COMUNICACIONES.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "NOTA DE LA DRA. AINA: «VLT-05, si despiertas antes de que volvamos, empieza por la energía. Volvemos mañana.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mañana. Calculando... Han pasado 4.380 mañanas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Orden aceptada. Esta unidad empieza por la energía.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿La radio? Llevaba años muerta...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...bip... ¿...alguien...?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Hola? ¿Quién eres?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Señal detectada. Canal de emergencia.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...me oyes? ...estoy en el refugio... voy a subir...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Identifíquese.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Me llamo Nil. ¿Y tú?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Unidad de mantenimiento VLT-05. Batería: 4 %. Cinco sistemas pendientes.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "No he entendido casi nada, pero suenas cansado.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta unidad no se cansa. Se descarga.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Papá dibujó aquí un río. Aquí no hay ningún río.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Solo piedras mojadas. El agua se ha ido a alguna parte.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nivel de agua: 80 %. Esta unidad no flota.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta unidad tampoco nada. Esta unidad se hunde con mucha eficiencia.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil. Aquí abajo entra agua. Mucha agua.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...¿agua? Espera... creo que sé de dónde viene.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ahí está. Las rocas han desviado el río hacia dentro de la montaña.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Si consigo tirar ese tronco, a lo mejor vuelve a su cauce.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Oye, robot, aguanta. Voy a cerrarle el grifo a la montaña.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El nivel del agua baja. 80... 52... 17 %.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Has sido tú?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Con un tronco y mucha cabezonería.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Registro: Nil ayuda. Esta unidad no tiene ninguna carpeta para este dato.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pues hazte una.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Carpeta creada.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Estación de carga. Bip, bip. 4... 30... 100 %.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Así se siente estar lleno. Lo había olvidado.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "SISTEMA 1/5 · ENERGÍA: RESTABLECIDA.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "MENSAJE GUARDADO: «Si oyes esto, el corazón de la estación vuelve a latir. Buen trabajo.» — A.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Señal de radio mejorada un 40 %.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Ahora te oigo mucho mejor! ¿Cómo dijiste que te llamabas? ¿Uve-ele-te...?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "VLT-05.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Eso es una matrícula, no un nombre. ¿Te puedo llamar Volt?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nombre guardado: Volt. Bip. Guardado dos veces, por si acaso.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Invernadero de la estación. Plantas vivas: 0.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La doctora Aina regaba aquí cada mañana. Yo... esta unidad la ayudaba a contar las hojas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ya no quedan hojas que contar.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "CÁPSULA DE CONSERVACIÓN 07. ETIQUETA: «Para el valle. Cuando vuelva la luz.»",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Contenido: una semilla.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil. He encontrado algo. Es solo una semilla.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mi padre decía que una semilla nunca es solo una semilla. Es un árbol que todavía no se ha atrevido.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta no se atreve porque aquí no hay luz.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pues llévala contigo. Ya se atreverá.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nueva carga en el inventario. Peso: casi nada. Importancia: calculando...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La cuerda larga de papá. Nunca llegó a usarla.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El Bosque de las Raíces: los árboles se agarran a la roca como si tuvieran miedo de caerse. Me caen bien.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "A mí también, papá.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt, ¿sigues ahí?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sigo. Batería: 61 %. Semilla: estable.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Aquí fuera está anocheciendo. Ojalá pudieras verlo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta unidad nunca ha salido de la estación. ¿Cómo es el cielo?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pues... como el techo de tu cueva. Pero no se acaba nunca.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Un techo que no se acaba. Eso no tiene ningún sentido estructural.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ya. Por eso es bonito.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip. Archivado en «cosas que quiero ver».",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Tienes una carpeta para eso?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La acabo de crear.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La cresta del viento. El tramo que más miedo da. Consejo: no mires abajo. Yo miré.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Genial, papá. Muy útil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Minas de cristal. Visibilidad: 0 %.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Los cristales guardan la energía de la estación. Si les doy luz, recuerdan cómo brillar.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip. ¿Lo ves, Nil? Ah. No lo ves. Es azul. Muy azul.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Descríbemelo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Es como si alguien hubiera guardado aquí abajo un trozo de tu cielo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt, eso ha sido casi poético.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Error. Esta unidad no tiene módulo de poesía.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El viento me empuja... Volt, no puedo. Me tiemblan las manos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Dato: tus manos tiemblan, pero siguen agarradas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Vamos a contar. Cuando el péndulo vuelva: uno, dos... y saltas en el tres.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Uno... dos...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Lo he cruzado! ¡Volt, lo he cruzado!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Registro: Nil tenía miedo y lo ha hecho igual. Guardado en «cosas valientes».",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Hay algo grabado en la roca... Son sus iniciales. Y una fecha.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Hasta aquí llegué. El viento ganó. Me di la vuelta, y desde entonces no he dejado de pensar en lo que había al otro lado.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Papá llegó hasta aquí. Hasta aquí, y ni un paso más.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil. Tu señal ha bajado. ¿Estás bien?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Toda la vida pensé que había fracasado. Y mira. Casi lo consigue.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta unidad tiene una lista de cinco cosas que nadie terminó. No creo que eso sea fracasar.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Creo que es dejarle el trabajo a otro.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...Entonces me lo dejó a mí.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Vale. El siguiente paso lo doy yo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "SISTEMA 2/5 · VENTILACIÓN: RESTABLECIDA.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Aire en movimiento. La semilla se mueve... No. Es el aire.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta unidad quería que fuera la semilla.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "SISTEMA 3/5 · ILUMINACIÓN: RESTABLECIDA.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip. Bip. ¡Bip!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Volt? ¿Qué pasa? ¿Te has roto?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La semilla. Ha salido algo verde. Pequeño. Muy pequeño.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Ha brotado!",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Yo... esta unidad lo ha visto la primera.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Añadiendo tarea a la lista. Tarea 6: proteger el brote y llevarlo a la luz.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Quién te ha dado esa orden?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nadie. Me la he dado yo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Las puertas del ascensor se abren. La doctora Aina se fue por aquí el último día.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Crees que volverá?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Antes esperaba «mañana». Ahora espero otra cosa.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿El qué?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Que alguien vea la luz cuando vuelva. Aunque no sea ella.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Hace un frío que muerde. Este hielo resbala como el jabón.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt, si oyes que me castañean los dientes, no es la radio.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Anotado. Recomendación: no resbalar.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Gracias. ¿Qué haría yo sin ti?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Probablemente resbalar.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Botas magnéticas activadas. El mundo está del revés.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tú arriba, en la montaña. Yo abajo, caminando por el techo. Es como si nos miráramos desde los dos lados del mismo suelo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Entonces estamos más cerca de lo que parece.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip... bip... Batería: 9 %.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La cápsula pierde calor. La planta se enfría.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Opción A: mantener la linterna. Opción B: pasar mi energía a la cápsula.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Y si eliges la B? ¿Qué te pasa a ti?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Al 0 %, esta unidad se detiene.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Y luego?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Luego no hay luego.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Escúchame. La estación tiene un cargador en cada nivel, me lo dijiste tú. No estás solo. Yo te guío.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pasando energía a la cápsula. Linterna al mínimo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil. Si me paro... cuéntale a la planta cómo es el cielo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "No te vas a parar. Se lo vas a contar tú.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Carga... 12... 40... 100 %. Planta: estable. Esta unidad: estable.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil. Gracias. Se dice así, ¿verdad?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Se dice así.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "SISTEMA 4/5 · ASCENSOR: RESTABLECIDO.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Las luces del ascensor! Las veo desde la ladera.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Es la primera vez que algo que hago yo llega hasta ti.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "El observatorio. Papá, estoy aquí. Estoy aquí de verdad.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Y la cúpula, cerrada. Claro. En esta montaña nada es fácil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Sabes qué, Volt? Empecé a subir por él. Para terminar su viaje.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pero ahora quiero verlo yo. Quiero ver ese cielo con mis propios ojos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Registro actualizado. Motivo de Nil: Nil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "SISTEMA 5/5 · COMUNICACIONES: RESTABLECIDAS.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Volt?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Te oigo. Sin ruido. Te oigo de verdad.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tienes una voz... distinta. Más pequeña de lo que me imaginaba.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tú suenas más cansado de lo que me imaginaba.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Lista de la doctora Aina: 5 de 5. Completada.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...¿Y ahora qué hace esta unidad?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Lo que tú quieras.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La tarea 6 sigue abierta.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La planta ya tiene cuatro hojas. Las he contado. Como antes.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pero se inclina hacia arriba. Busca algo que aquí no hay.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Busca el sol. Como todos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "SALA DE CONTROL: JUSTO DEBAJO DE LA CÚPULA DEL OBSERVATORIO.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil. Mi camino termina justo debajo de tus pies.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Y el mío, justo encima de tu cabeza.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Si abres la cúpula, la luz entrará por el eje central.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Yo alinearé los espejos para que baje hasta aquí. Hasta la planta.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Como siempre: yo desde fuera y tú desde dentro.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Como siempre. Pero esta vez, a la vez.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¡Se abre! Volt, la cúpula se abre... y el cielo...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Madre mía. El cielo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La luz entra en el eje. Alineando el primer espejo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Espejo tres alineado. La luz baja. Baja de verdad.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...¿Volt?",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Eres más pequeño de lo que pensaba.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Y tú eres más alto de lo que sonabas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Después de toda una montaña... hola.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Hola. Bip. Hola dos veces, por si acaso.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La luz toca la planta.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil... se está abriendo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Es una flor.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "LUZ SOLAR DETECTADA. ESTACIÓN AL 100 %. RED DEL VALLE: CONECTANDO...",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil. Estoy mirando hacia arriba.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tenías razón. El techo no se acaba.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Mira el valle, Volt. Se están encendiendo las luces. Una a una.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Ahí está mi casa. Esa ventana es la de papá.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Papá... ¿me oyes? Mira hacia arriba.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...Te oigo, Nil.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sin luz, esta radio llevaba años muerta. Acaba de encenderse sola.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Lo veo. Desde aquí abajo lo veo todo encendido.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Llegaste.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Llegamos.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La última página está en blanco. Hay algo escrito en la esquina.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta página la dejo para quien llegue. Si eres tú, Nil, no me la cuentes. Dibújala.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...Ya voy, papá.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Dejo la flor aquí, en el observatorio. Donde la luz llega primero.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "¿Y tú? Ya no te queda ninguna tarea.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Me quedo. Alguien tiene que contarle las hojas.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Has dicho «me quedo». No «esta unidad se queda».",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "...Bip. Sí. Lo he dicho yo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volveré a verte. Te lo prometo. Y no te digo «mañana».",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Entonces te espero. Esperar se me da bien.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pero esta vez espero algo que va a llegar.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Toda la montaña brilla. Tu padre baja cada tarde a la plaza solo para mirarla.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Dice que el cuaderno ya no es suyo. Que ahora es tuyo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Invernadero. Plantas vivas: 1.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Pronto habrá más hojas que contar.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip. Batería baja.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip, bip. Necesito un cargador.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "15 %. No es un número bonito.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Si se apaga la linterna, yo no veo nada... y nadie me ve a mí.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "100 %. Como nuevo. Bueno, como viejo, pero lleno.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip. Gracias, enchufe.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Carga completa. Semilla: también contenta, creo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Vale, montaña. Otra vez.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Seguro que papá también se cayó aquí.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Nil, ¿te has vuelto a caer? Tu radio hace un ruido muy concreto.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Un intento más. Solo uno.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Recalculando salto.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Volt, ¿estás bien? Ha sonado «clonc».",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Esta unidad prefiere el suelo cuando está debajo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Tu turno, Volt.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Sin prisa, Nil. Yo vigilo la semilla.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "A ver qué hace el robot.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Bip. Aquí sigo.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Buena elección. Tu padre habría escogido la misma.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "La montaña no regala nada, pero esto ayuda.",
+   "ca": "",
+   "en": ""
+  },
+  {
+   "es": "Vuelve cuando quieras. El fuego siempre está encendido.",
+   "ca": "",
+   "en": ""
+  }
+ ]
+}

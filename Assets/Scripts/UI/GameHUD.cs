@@ -73,7 +73,7 @@ namespace EntreDosMons.UI
             Achievements.Unlocked += OnAchievement;
         }
 
-        void OnAchievement(Achievement a) => toasts.Enqueue("LOGRO: " + a.Title);
+        void OnAchievement(Achievement a) => toasts.Enqueue(L.T("LOGRO: ") + a.Title);
 
         void OnDisable()
         {
@@ -86,13 +86,13 @@ namespace EntreDosMons.UI
         void OnLifeLost(CharacterHealth who, DamageType type)
         {
             if (who.Lives <= 0) return;
-            string cause = type == DamageType.Pinchos ? "pinchos" : type == DamageType.Ahogado ? "sin aire"
+            string cause = type == DamageType.Pinchos ? L.T("pinchos") : type == DamageType.Ahogado ? L.T("sin aire")
                 : type == DamageType.Cortocircuito ? "cortocircuito" : type == DamageType.Trampa ? "trampa"
-                : type == DamageType.Enemigo ? "enemigo" : "fuera de su mundo";
-            ShowMessage($"{who.Character.DisplayName}: -1 vida ({cause})", 1.5f);
+                : type == DamageType.Enemigo ? L.T("enemigo") : L.T("fuera de su mundo");
+            ShowMessage(L.F("{0}: -1 vida ({1})", who.Character.DisplayName, cause), 1.5f);
         }
 
-        void OnOutOfLives(CharacterHealth who) => ShowMessage($"{who.Character.DisplayName} se ha quedado sin vidas. Reiniciando el nivel...", 2.5f);
+        void OnOutOfLives(CharacterHealth who) => ShowMessage(L.F("{0} se ha quedado sin vidas. Reiniciando el nivel...", who.Character.DisplayName), 2.5f);
 
         public void ShowMessage(string text, float seconds)
         {
@@ -242,7 +242,7 @@ namespace EntreDosMons.UI
             Color c = resource.HudColor;
             if (n < 0.1f && Mathf.FloorToInt(Time.unscaledTime * 4f) % 2 == 0) c = Dim;
             panel.barFill.color = c;
-            string extra = player is VoltCharacter v && v.Flashlight != null && v.Flashlight.IsLit ? " LUZ" : "";
+            string extra = player is VoltCharacter v && v.Flashlight != null && v.Flashlight.IsLit ? L.T(" LUZ") : "";
             panel.barText.text = resource.HudLabel + extra;
         }
 
@@ -271,7 +271,7 @@ namespace EntreDosMons.UI
                 panel.hearts[i].color = health != null && i < health.Lives ? HeartColor : Dim;
             }
             var inv = player != null ? player.GetComponent<Mechanics.CharacterInventory>() : null;
-            panel.inventory.text = inv != null && !inv.IsEmpty ? "Lleva: " + inv.Describe() : "";
+            panel.inventory.text = inv != null && !inv.IsEmpty ? L.T("Lleva: ") + inv.Describe() : "";
         }
 
         void FindCharacters()

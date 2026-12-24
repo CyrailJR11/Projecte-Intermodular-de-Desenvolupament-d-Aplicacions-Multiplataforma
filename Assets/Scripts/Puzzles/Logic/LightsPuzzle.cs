@@ -30,11 +30,11 @@ namespace EntreDosMons.Puzzles
             PuzzleCell.Of("", on[x + y * n] ? CellTone.Encendido : CellTone.Apagado);
 
         public override string Instructions =>
-            "Cada panel cambia él mismo y los de al lado (arriba, abajo, izquierda y derecha). Enciéndelos todos.";
+            L.T("Cada panel cambia él mismo y los de al lado (arriba, abajo, izquierda y derecha). Enciéndelos todos.");
 
         public override string Status
         {
-            get { int c = 0; foreach (bool b in on) if (b) c++; return IsSolved ? "¡La galería se ilumina!" : "Encendidos: " + c + " de " + on.Length; }
+            get { int c = 0; foreach (bool b in on) if (b) c++; return IsSolved ? L.T("¡La galería se ilumina!") : L.T("Encendidos: ") + c + L.T(" de ") + on.Length; }
         }
 
         public override void Press(int x, int y)
@@ -61,8 +61,8 @@ namespace EntreDosMons.Puzzles
         public override string Hint()
         {
             foreach (int i in Solution)
-                return "Prueba con el panel de la fila " + (i / n + 1) + ", columna " + (i % n + 1) + ".";
-            return "Ya está.";
+                return L.T("Prueba con el panel de la fila ") + (i / n + 1) + L.T(", columna ") + (i % n + 1) + ".";
+            return L.T("Ya está.");
         }
     }
 }

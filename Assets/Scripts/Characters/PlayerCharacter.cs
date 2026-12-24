@@ -97,13 +97,14 @@ namespace EntreDosMons
         Collider2D groundUnder;
 
         // Botones leídos una sola vez por frame.
-        struct Frame { public float h, v; public bool jump, jumpUp, jumpButton, interact, ability, secondary; }
+        struct Frame { public float h, v; public bool jump, jumpUp, jumpButton, interact, ability, secondary, tool; }
         Frame input;
         protected bool AbilityPressedThisFrame => input.ability;
         // Para la cuerda-péndulo (que se agarra al personaje y le lee los controles).
         public float VerticalInput => input.v;
         public bool JumpButtonThisFrame => input.jumpButton;
         protected bool SecondaryPressedThisFrame => input.secondary;
+        protected bool ToolPressedThisFrame => input.tool;
 
         protected virtual void Awake()
         {
@@ -171,6 +172,7 @@ namespace EntreDosMons
             input.interact = Input.InteractPressed;
             input.ability = Input.AbilityPressed;
             input.secondary = Input.SecondaryPressed;
+            input.tool = Input.ToolPressed;
             moveInput = input.h;
         }
 

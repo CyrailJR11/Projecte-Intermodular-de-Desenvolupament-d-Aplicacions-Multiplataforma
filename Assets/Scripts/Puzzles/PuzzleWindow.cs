@@ -281,8 +281,8 @@ namespace EntreDosMons.Puzzles
         void ShowHint()
         {
             float wait = HintWait;
-            if (wait < 0f) { hintText.text = "En Difícil no hay pistas. ¡Tú puedes!"; return; }
-            if (wait > 0f) { hintText.text = "La pista estará lista en " + Mathf.CeilToInt(wait) + " s."; return; }
+            if (wait < 0f) { hintText.text = L.T("En Difícil no hay pistas. ¡Tú puedes!"); return; }
+            if (wait > 0f) { hintText.text = L.T("La pista estará lista en ") + Mathf.CeilToInt(wait) + L.T(" s."); return; }
             if (!hintShown) { hintShown = true; LevelRun.AddHint(); }   // cuenta para el logro "Sin pistas"
             hintText.text = puzzle.Hint();
         }
@@ -294,16 +294,16 @@ namespace EntreDosMons.Puzzles
         {
             if (textMode)
             {
-                footer.text = "Intro, E o Esc: cerrar";
+                footer.text = L.T("Intro, E o Esc: cerrar");
                 return;
             }
             instructions.text = puzzle.Instructions;
             status.text = puzzle.Status;
             bool dials = puzzle.UsesDials && puzzle.Rows == 1;
             float wait = HintWait;
-            string hint = wait < 0f ? "" : wait > 0f ? "  ·  Pista en " + Mathf.CeilToInt(wait) + " s" : "  ·  H: pista";
-            footer.text = (dials ? "Izq./der.: elegir  ·  Arriba/abajo: girar  ·  Intro: pulsar" : "Flechas: moverse  ·  Intro o clic: pulsar")
-                + hint + "  ·  Esc: salir";
+            string hint = wait < 0f ? "" : wait > 0f ? L.T("  ·  Pista en ") + Mathf.CeilToInt(wait) + L.T(" s") : L.T("  ·  H: pista");
+            footer.text = (dials ? L.T("Izq./der.: elegir  ·  Arriba/abajo: girar  ·  Intro: pulsar") : L.T("Flechas: moverse  ·  Intro o clic: pulsar"))
+                + hint + L.T("  ·  Esc: salir");
 
             int cols = puzzle.Columns;
             for (int i = 0; i < cells.Count; i++)

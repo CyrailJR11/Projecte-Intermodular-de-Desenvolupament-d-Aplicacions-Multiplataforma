@@ -118,7 +118,7 @@ namespace EntreDosMons.Dialogue
                 SetFrame(line.channel);
                 if (nameText != null)
                 {
-                    nameText.text = speaker != null ? speaker.name : line.speaker;
+                    nameText.text = EntreDosMons.L.T(speaker != null ? speaker.name : line.speaker);
                     if (speaker != null && ColorUtility.TryParseHtmlString(speaker.color, out var c)) nameText.color = c;
                 }
                 if (portraitImage != null)
@@ -141,7 +141,7 @@ namespace EntreDosMons.Dialogue
         IEnumerator Type(DialogueLine line, float cps)
         {
             isTyping = true;
-            activeText.text = line.text;
+            activeText.text = EntreDosMons.L.T(line.text);
             activeText.maxVisibleCharacters = 0;
             activeText.ForceMeshUpdate();
             int total = activeText.textInfo.characterCount;

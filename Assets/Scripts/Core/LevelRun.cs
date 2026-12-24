@@ -98,7 +98,7 @@ namespace EntreDosMons
         }
 
         public static string MedalName(Medal m) =>
-            m == Medal.Oro ? "ORO" : m == Medal.Plata ? "PLATA" : m == Medal.Bronce ? "BRONCE" : "—";
+            m == Medal.Oro ? L.T("ORO") : m == Medal.Plata ? L.T("PLATA") : m == Medal.Bronce ? L.T("BRONCE") : "—";
 
         public static string MedalColor(Medal m) =>
             m == Medal.Oro ? "#FFD34E" : m == Medal.Plata ? "#D7E0E6" : m == Medal.Bronce ? "#E08A4A" : "#4B6374";

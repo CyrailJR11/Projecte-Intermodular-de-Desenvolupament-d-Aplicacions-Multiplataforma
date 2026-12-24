@@ -57,10 +57,10 @@ namespace EntreDosMons.Puzzles
         }
 
         public override string Instructions =>
-            "Pulsa una pieza para girarla. Conecta la entrada (izquierda, fila " + (EntryRow + 1) +
-            ") con la salida (derecha, fila " + (ExitRow + 1) + ").";
+            L.T("Pulsa una pieza para girarla. Conecta la entrada (izquierda, fila ") + (EntryRow + 1) +
+            L.T(") con la salida (derecha, fila ") + (ExitRow + 1) + ").";
 
-        public override string Status => IsSolved ? "¡El agua llega a la salida!" : "Giros: " + Moves;
+        public override string Status => IsSolved ? L.T("¡El agua llega a la salida!") : L.T("Giros: ") + Moves;
 
         public override void Press(int x, int y)
         {
@@ -158,8 +158,8 @@ namespace EntreDosMons.Puzzles
         {
             for (int i = 0; i < pipes.Length; i++)
                 if (solution[i] != 0 && pipes[i] != solution[i])
-                    return "La pieza de la fila " + (i / n + 1) + ", columna " + (i % n + 1) + " está mal girada.";
-            return "Fíjate en la salida de la derecha.";
+                    return L.T("La pieza de la fila ") + (i / n + 1) + L.T(", columna ") + (i % n + 1) + L.T(" está mal girada.");
+            return L.T("Fíjate en la salida de la derecha.");
         }
     }
 }

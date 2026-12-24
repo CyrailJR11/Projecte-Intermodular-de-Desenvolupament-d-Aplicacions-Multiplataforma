@@ -28,13 +28,13 @@ namespace EntreDosMons.Mechanics
             art.localPosition = new Vector3(0f, Mathf.Sin(bobTime * 2.5f) * 0.06f, 0f);   // flota un poco: se ve que se puede coger
         }
 
-        protected override string ActionText(PlayerCharacter who) => "Coger " + ItemNames.WithArticle(kind);
+        protected override string ActionText(PlayerCharacter who) => L.T("Coger ") + ItemNames.WithArticle(kind);
 
         protected override void Use(PlayerCharacter who)
         {
             CharacterInventory.For(who).Add(kind);
             GameAudio.Play("palanca", 0.6f);
-            GameHUD.Say($"{who.DisplayName} coge {ItemNames.WithArticle(kind)}.", 2f);
+            GameHUD.Say(L.F("{0} coge {1}.", who.DisplayName, ItemNames.WithArticle(kind)), 2f);
             Destroy(gameObject);
         }
     }

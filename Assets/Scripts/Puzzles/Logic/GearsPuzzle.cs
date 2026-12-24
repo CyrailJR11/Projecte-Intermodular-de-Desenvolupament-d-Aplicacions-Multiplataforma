@@ -44,11 +44,11 @@ namespace EntreDosMons.Puzzles
         }
 
         public override string Instructions =>
-            "Arriba/abajo giran un engranaje... y los de al lado giran al revés. " +
-            "Deja las marcas como en el plano del otro personaje.";
+            L.T("Arriba/abajo giran un engranaje... y los de al lado giran al revés. ") +
+            L.T("Deja las marcas como en el plano del otro personaje.");
 
-        public override string Status => IsSolved ? "¡El mecanismo encaja!" :
-            Difficulty == Difficulty.Dificil ? "" : "Marcas como en el plano: " + Aligned + " de " + Target.Length;
+        public override string Status => IsSolved ? L.T("¡El mecanismo encaja!") :
+            Difficulty == Difficulty.Dificil ? "" : L.T("Marcas como en el plano: ") + Aligned + L.T(" de ") + Target.Length;
 
         public override void Adjust(int x, int y, int delta)
         {
@@ -72,7 +72,7 @@ namespace EntreDosMons.Puzzles
         {
             get
             {
-                var sb = new System.Text.StringBuilder("Plano del mecanismo (marca de cada engranaje, de izquierda a derecha): ");
+                var sb = new System.Text.StringBuilder(L.T("Plano del mecanismo (marca de cada engranaje, de izquierda a derecha): "));
                 foreach (int t in Target) sb.Append(t + 1).Append(' ');
                 return sb.ToString().TrimEnd();
             }
@@ -116,8 +116,8 @@ namespace EntreDosMons.Puzzles
         public override string Hint()
         {
             int[] m = BestMove();
-            if (m == null) return "Ya está como en el plano.";
-            return "Gira el engranaje " + (m[0] + 1) + (m[1] > 0 ? " hacia arriba." : " hacia abajo.");
+            if (m == null) return L.T("Ya está como en el plano.");
+            return L.T("Gira el engranaje ") + (m[0] + 1) + (m[1] > 0 ? L.T(" hacia arriba.") : L.T(" hacia abajo."));
         }
     }
 }

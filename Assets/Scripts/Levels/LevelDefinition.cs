@@ -117,15 +117,18 @@ namespace EntreDosMons.Levels
     {
         public readonly char Channel;
         public readonly PuzzleKind Kind;
-        public readonly string Title;     // título de la ventana ("Candado del cobertizo")
-        public readonly string Story;     // una frase que explica por qué está ahí
+        public readonly string RawTitle;  // título de la ventana en castellano ("Candado del cobertizo")
+        public readonly string RawStory;  // una frase que explica por qué está ahí
+        // Traducidos al idioma elegido (el castellano es la clave de la tabla de idiomas).
+        public string Title => L.T(RawTitle);
+        public string Story => L.T(RawStory);
 
         public PuzzleSpot(char channel, PuzzleKind kind, string title, string story = "")
         {
             Channel = channel;
             Kind = kind;
-            Title = title;
-            Story = story ?? "";
+            RawTitle = title;
+            RawStory = story ?? "";
         }
     }
 
