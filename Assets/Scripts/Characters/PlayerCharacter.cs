@@ -286,6 +286,7 @@ namespace EntreDosMons
                 bufferTimer = 0f;
                 coyoteTimer = 0f;
                 GameAudio.Play("salto");
+                Effects.Dust(Center - new Vector2(0f, 0.45f * gravityDir), gravityDir);   // idea 2: polvo al saltar
             }
             if (canAct && input.jumpUp && v.y * gravityDir > 0f && !IsInWater)
                 v.y *= jumpCutMultiplier;
