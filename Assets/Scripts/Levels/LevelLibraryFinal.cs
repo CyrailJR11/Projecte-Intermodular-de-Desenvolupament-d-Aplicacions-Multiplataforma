@@ -216,7 +216,7 @@ namespace EntreDosMons.Levels
             },
             new PuzzleSpot[]
             {
-                new PuzzleSpot('a', PuzzleKind.Luces, "Paneles de luz de la galería", "Cada panel cambia también los de al lado. Apágalos todos."),
+                new PuzzleSpot('a', PuzzleKind.Luces, "Paneles de luz de la galería", "Cada panel cambia también los de al lado. Enciéndelos todos."),
             },
             "Mines de Cristall"),
 
@@ -711,7 +711,7 @@ namespace EntreDosMons.Levels
             {
                 new PuzzleSpot('a', PuzzleKind.Candado, "Candado de la Sala de Control", "Papá dejó el código en su diario."),
                 new PuzzleSpot('b', PuzzleKind.Memoria, "Memoria de los espejos", "Repite el orden en que se encienden los espejos."),
-                new PuzzleSpot('c', PuzzleKind.Luces, "Luces del eje central", "Apaga todos los paneles del eje."),
+                new PuzzleSpot('c', PuzzleKind.Luces, "Luces del eje central", "Enciende todos los paneles del eje."),
                 new PuzzleSpot('d', PuzzleKind.Radio, "Antena del observatorio", "Sintoniza la frecuencia que encuentre Nil."),
                 new PuzzleSpot('e', PuzzleKind.Engranajes, "Motor de la cúpula", "Coloca los engranajes como en el plano."),
                 new PuzzleSpot('f', PuzzleKind.Deslizante, "Mapa del valle", "Ordena las piezas del mapa del valle."),

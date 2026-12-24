@@ -89,6 +89,8 @@ namespace EntreDosMons.Puzzles
             panel.gameObject.SetActive(true);
             transform.GetChild(0).gameObject.SetActive(true);
             title.text = windowTitle.ToUpperInvariant();
+            // Press Start 2P es ancha (1 letra = 1 em): los títulos largos bajan de tamaño para no salirse de la ventana.
+            title.fontSize = title.text.Length <= 28 ? 16 : title.text.Length <= 38 ? 12 : 8;
             story.text = windowStory;
             body.gameObject.SetActive(asText);
             instructions.gameObject.SetActive(!asText);
@@ -119,10 +121,11 @@ namespace EntreDosMons.Puzzles
 
             panel = UIKit.Panel("Ventana", transform, UIKit.Center, Vector2.zero, new Vector2(480f, 320f), UIKit.Sky, UIKit.Deep);
             title = UIKit.Text("Titulo", panel, "", GameFonts.Pixel, 16, TextAnchor.MiddleCenter, UIKit.Gold, UIKit.Top, new Vector2(0f, -18f), new Vector2(460f, 20f));
-            story = UIKit.Text("Historia", panel, "", GameFonts.Body, 12, TextAnchor.MiddleCenter, UIKit.Mist, UIKit.Top, new Vector2(0f, -40f), new Vector2(450f, 16f), true);
-            instructions = UIKit.Text("Instrucciones", panel, "", GameFonts.Bold, 12, TextAnchor.UpperCenter, UIKit.Ink, UIKit.Top, new Vector2(0f, -58f), new Vector2(450f, 30f), true);
+            // La historia puede ocupar dos líneas: tiene sitio de sobra antes de las instrucciones.
+            story = UIKit.Text("Historia", panel, "", GameFonts.Body, 12, TextAnchor.MiddleCenter, UIKit.Mist, UIKit.Top, new Vector2(0f, -34f), new Vector2(450f, 30f), true);
+            instructions = UIKit.Text("Instrucciones", panel, "", GameFonts.Bold, 12, TextAnchor.UpperCenter, UIKit.Ink, UIKit.Top, new Vector2(0f, -66f), new Vector2(450f, 30f), true);
             body = UIKit.Text("Texto", panel, "", GameFonts.Bold, 16, TextAnchor.MiddleCenter, UIKit.Ink, UIKit.Center, new Vector2(0f, 0f), new Vector2(420f, 180f), true);
-            grid = UIKit.Rect("Casillas", panel, UIKit.Center, new Vector2(0f, -14f), new Vector2(300f, 170f));
+            grid = UIKit.Rect("Casillas", panel, UIKit.Center, new Vector2(0f, -20f), new Vector2(300f, 150f));
             status = UIKit.Text("Estado", panel, "", GameFonts.Bold, 12, TextAnchor.MiddleCenter, UIKit.Gold, UIKit.Bottom, new Vector2(0f, 40f), new Vector2(450f, 16f));
             hintText = UIKit.Text("Pista", panel, "", GameFonts.Bold, 12, TextAnchor.MiddleCenter, UIKit.Green, UIKit.Bottom, new Vector2(0f, 24f), new Vector2(450f, 16f), true);
             footer = UIKit.Text("Teclas", panel, "", GameFonts.Body, 10, TextAnchor.MiddleCenter, UIKit.Mist, UIKit.Bottom, new Vector2(0f, 9f), new Vector2(460f, 12f));
@@ -142,7 +145,7 @@ namespace EntreDosMons.Puzzles
         {
             ClearGrid();
             int cols = puzzle.Columns, rows = puzzle.Rows;
-            float size = Mathf.Floor(Mathf.Min(40f, 280f / cols, 160f / rows));
+            float size = Mathf.Floor(Mathf.Min(40f, 280f / cols, 140f / rows));
             float gap = 4f;
             float w = cols * size + (cols - 1) * gap, h = rows * size + (rows - 1) * gap;
             grid.sizeDelta = new Vector2(w, h);

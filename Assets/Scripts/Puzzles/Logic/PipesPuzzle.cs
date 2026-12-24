@@ -56,8 +56,8 @@ namespace EntreDosMons.Puzzles
         }
 
         public override string Instructions =>
-            "Pulsa una pieza para girarla. Lleva el agua desde la entrada (izquierda, fila " + (EntryRow + 1) +
-            ") hasta la salida (derecha, fila " + (ExitRow + 1) + ").";
+            "Pulsa una pieza para girarla. Conecta la entrada (izquierda, fila " + (EntryRow + 1) +
+            ") con la salida (derecha, fila " + (ExitRow + 1) + ").";
 
         public override string Status => IsSolved ? "¡El agua llega a la salida!" : "Giros: " + Moves;
 

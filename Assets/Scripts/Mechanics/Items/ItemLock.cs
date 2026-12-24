@@ -4,7 +4,7 @@ using EntreDosMons.UI;
 
 namespace EntreDosMons.Mechanics
 {
-    // Cerradura vieja del bosque ('Y', se abre con una llave) o cuadro eléctrico de la estación ('U', con un fusible).
+    // Cerradura vieja ('Y', se abre con una llave) o cuadro eléctrico ('U', con un fusible). Puede estar en cualquiera de los dos mundos.
     // Al usar el objeto se gasta y el canal se queda encendido para siempre.
     public class ItemLock : SignalSource, IInteractable
     {

@@ -248,7 +248,7 @@ L.channel('b', "Palanca de la vagoneta (Nil) → abre la compuerta de Volt")
 L.channel('c', "Cerradura de la mina (Volt, con la llave que baja Nil) → abre la verja de Nil")
 L.channel('d', "Cuadro eléctrico (Nil, con el fusible que sube Volt) → abre la compuerta final de Volt")
 L.puzzle('a', "Luces", "Paneles de luz de la galería",
-         "Cada panel cambia también los de al lado. Apágalos todos.")
+         "Cada panel cambia también los de al lado. Enciéndelos todos.")
 
 # =====================================================================================================
 # Nivel 5 · Donde se volvió. Pistas cruzadas: la frecuencia de la radio está en el bosque y el plano de los
@@ -487,7 +487,7 @@ L.channel('g', "Tuberías (Nil) → abren la compuerta de Volt")
 L.channel('h', "Palanca de Nil Y terminal de Volt a la vez → abren la cúpula y la Sala de Control", require_all=True)
 L.puzzle('a', "Candado", "Candado de la Sala de Control", "Papá dejó el código en su diario.")
 L.puzzle('b', "Memoria", "Memoria de los espejos", "Repite el orden en que se encienden los espejos.")
-L.puzzle('c', "Luces", "Luces del eje central", "Apaga todos los paneles del eje.")
+L.puzzle('c', "Luces", "Luces del eje central", "Enciende todos los paneles del eje.")
 L.puzzle('d', "Radio", "Antena del observatorio", "Sintoniza la frecuencia que encuentre Nil.")
 L.puzzle('e', "Engranajes", "Motor de la cúpula", "Coloca los engranajes como en el plano.")
 L.puzzle('f', "Deslizante", "Mapa del valle", "Ordena las piezas del mapa del valle.")

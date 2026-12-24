@@ -113,6 +113,7 @@ namespace EntreDosMons.UI
             titleBox.gameObject.SetActive(showTitle);
             heading.text = headingText;
             body.text = bodyText;
+            body.fontSize = 14;   // las pantallas con mucho texto lo bajan después de Open (ver ShowHowTo)
             onBack = back;
             openedFrame = Time.frameCount;
             ClearItems();
@@ -298,11 +299,12 @@ namespace EntreDosMons.UI
                 "<b>F</b>: linterna de Volt · <b>Q</b>: botas magnéticas (andar por el techo) · <b>R</b>: reiniciar nivel · <b>Esc</b>: pausa\n\n" +
                 "Nil vive en el bosque y Volt en la estación. Ninguno puede entrar en el mundo del otro: se ayudan.\n" +
                 "<color=#FFD34E>Consola</color>: abre un puzle en pantalla. Si es difícil, la pista está en el otro mundo.\n" +
-                "<color=#FFD34E>Llave</color> abre cerraduras del bosque · <color=#62B56B>Fusible</color> enciende cuadros de la estación.\n" +
+                "<color=#FFD34E>Llave</color> abre cerraduras · <color=#62B56B>Fusible</color> enciende cuadros eléctricos (si están en el otro mundo, usa el tubo).\n" +
                 "<color=#4B89A6>Tubo neumático</color>: manda un objeto al otro mundo · <color=#F5F0D8>Páginas</color>: la historia de papá.",
                 false, back);
+            body.fontSize = 12;   // es el texto más largo: así no pisa el botón "Volver"
             Add("Volver", back);
-            Layout(-70f);
+            Layout(-85f);
         }
 
         void ShowCredits(Action back)
@@ -418,7 +420,7 @@ namespace EntreDosMons.UI
                 false, ShowTitle);
             Add("Ver créditos", () => ShowCredits(() => ShowEndScreen(secret)));
             Add("Menú principal", ShowTitle);
-            Layout(-90f);
+            Layout(-60f);
         }
 
         // ================================================================================================

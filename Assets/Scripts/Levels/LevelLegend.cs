@@ -48,8 +48,8 @@ namespace EntreDosMons.Levels
         // ---------- Versión final: puzles, pistas, objetos e inventario ----------
         // Fuentes nuevas (también encienden un canal):
         public const char PuzzleConsole = 'Z'; // consola de puzle: abre una ventana con un puzle (candado, tuberías...)
-        public const char KeyLock = 'Y';       // cerradura vieja del bosque: se abre con una llave 'K'
-        public const char FuseBox = 'U';       // cuadro eléctrico de la estación: se enciende con un fusible 'F'
+        public const char KeyLock = 'Y';       // cerradura vieja: se abre con una llave 'K' (si la llave está en el otro mundo, va por el tubo 'J')
+        public const char FuseBox = 'U';       // cuadro eléctrico: se enciende con un fusible 'F' (si el fusible está en el otro mundo, va por el tubo 'J')
         // Objetos que se cogen con E (van al inventario del personaje):
         public const char KeyItem = 'K';       // llave oxidada
         public const char FuseItem = 'F';      // fusible de la estación
