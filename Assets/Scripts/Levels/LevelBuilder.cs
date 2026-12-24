@@ -73,6 +73,11 @@ namespace EntreDosMons.Levels
 
         void Update()
         {
+            // El reloj del nivel corre mientras se juega (también con una ventana de puzle abierta: pensar cuenta),
+            // pero no en los menús de pausa ni en la pantalla de resultados.
+            if (Application.isPlaying && (GameFlow.Instance == null || GameFlow.Instance.Current == GameFlow.State.Playing))
+                LevelRun.Tick(Time.unscaledDeltaTime);
+
             if (GameInput.RestartPressed() && !DialogueManager.IsCinematicPlaying && !PuzzleWindow.IsOpen && Time.timeScale > 0f)
             {
                 GameHUD.Say("Reiniciando el nivel...", 1f);
@@ -108,8 +113,13 @@ namespace EntreDosMons.Levels
                 return;
             }
             changingLevel = true;
-            NextLevel();
+            LevelResult result = LevelRun.Finish();
+            if (LevelCompleted != null) LevelCompleted.Invoke(result);   // GameFlow enseña los resultados y luego llama a NextLevel
+            else NextLevel();
         }
+
+        // Al terminar un nivel (los dos han llegado): tiempo, muertes y medalla.
+        public static event System.Action<LevelResult> LevelCompleted;
 
         // Clic derecho en el componente > "Construir nivel" para verlo sin darle a Play.
         [ContextMenu("Construir nivel")]
@@ -121,6 +131,7 @@ namespace EntreDosMons.Levels
         {
             if (FindAnyObjectByType<GameHUD>() == null) new GameObject("HUD").AddComponent<GameHUD>();
             if (GetComponent<LevelLighting>() == null) gameObject.AddComponent<LevelLighting>();
+            if (FindAnyObjectByType<GameMusic>() == null) new GameObject("Musica").AddComponent<GameMusic>();
             if (FindAnyObjectByType<CharacterSwitcher>() == null) new GameObject("Cambio de personaje").AddComponent<CharacterSwitcher>();
 
             // Diálogos: gestor + panel creado por código (si no habéis montado un DialogueUI con TextMeshPro).
@@ -156,10 +167,14 @@ namespace EntreDosMons.Levels
             CreateSignalObjects();
             CreateWater(level);
             CreateClimbables(level);
+            // El mundo del nivel (cielo, horizonte, colores, partículas, luz y música): ver WorldThemes.cs.
+            WorldThemeView.Apply(WorldThemes.Use(level.Zone), generated, level.Width, level.Height, model.CaveTop,
+                ground, decoration, background, oneWay);
             CreateBorders(level.Width, level.Height);
             FitCamera(level.Width, level.Height);
             if (Application.isPlaying)
             {
+                LevelRun.Begin(CurrentLevel);   // cronómetro y muertes del nivel (medallas)
                 StartCharacters();
                 GameHUD.Say(level.Name, 3.5f);
             }
@@ -211,6 +226,10 @@ namespace EntreDosMons.Levels
                     decoration.SetTile(cell, Find("ext_corda_ancoratge"));
                     break;
                 case LevelLegend.Spikes: CreateSpikes(level, x, row, cell, center); break;
+                case LevelLegend.MovingTrack:
+                case LevelLegend.Crumbling:
+                case LevelLegend.Stalactite:
+                    CreateDynamic(level, c, x, row, center); break;
                 case LevelLegend.KeyItem: Spawn(PrefabIds.Key, center); break;
                 case LevelLegend.FuseItem: Spawn(PrefabIds.Fuse, center); break;
                 case LevelLegend.Clue: Spawn(PrefabIds.Clue, center).GetComponent<ClueBoard>().Connect(level.WireAt(x, row)); break;
@@ -328,6 +347,40 @@ namespace EntreDosMons.Levels
             bool hanging = IsSolid(level.At(x, row - 1)) && !IsSolid(level.At(x, row + 1));
             if (hanging) decoration.SetTransformMatrix(cell, Matrix4x4.Rotate(Quaternion.Euler(0f, 0f, 180f)));
             Spawn(PrefabIds.Spikes, center + new Vector3(0f, hanging ? 0.25f : -0.25f, 0f));
+        }
+
+        // Elementos dinámicos ('_' 'u' 'i'). [POO · Polimorfismo] Los tres son un DynamicObject; aquí solo
+        // se elige la subclase y su aspecto según el mundo.
+        void CreateDynamic(LevelDefinition level, char c, int x, int row, Vector3 center)
+        {
+            bool cave = model.WorldOf(row) == World.Cueva;
+            string line = level.Map[row];
+            if (c == LevelLegend.MovingTrack && x > 0 && line[x - 1] == c) return;   // solo una plataforma por recorrido
+            var go = new GameObject(c == LevelLegend.MovingTrack ? "Plataforma movil" : c == LevelLegend.Crumbling ? "Plataforma fragil" : "Estalactita");
+            go.transform.SetParent(generated, false);
+            int layer = ground.gameObject.layer;
+            switch (c)
+            {
+                case LevelLegend.MovingTrack:
+                {
+                    int end = x;
+                    while (end + 1 < line.Length && line[end + 1] == c) end++;
+                    float top = center.y + 0.3f;
+                    go.transform.position = new Vector3(center.x + 0.5f, top, 0f);
+                    var platform = go.AddComponent<MovingPlatform>();
+                    platform.Setup(SpriteOf(cave ? "cova_plataforma_metall" : "ext_plataforma_fusta_mig"), new Vector2(2f, 0.4f), layer);
+                    platform.Route(center.x + 0.5f, CenterOf(end, row).x - 0.5f);
+                    break;
+                }
+                case LevelLegend.Crumbling:
+                    go.transform.position = center + new Vector3(0f, 0.3f, 0f);
+                    go.AddComponent<CrumblingPlatform>().Setup(SpriteOf(cave ? "cova_roca_molsa" : "ext_bloc_pedra"), new Vector2(1f, 0.4f), layer);
+                    break;
+                default:
+                    go.transform.position = center;
+                    go.AddComponent<FallingStalactite>().Setup(SpriteOf("cova_estalactita"), Vector2.one, layer);
+                    break;
+            }
         }
 
         // Agua: un rectángulo por cada tramo horizontal de '~' / 'w'. Si el agua tiene cable, todos sus tramos

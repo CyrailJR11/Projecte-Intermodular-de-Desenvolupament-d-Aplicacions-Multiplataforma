@@ -4,7 +4,7 @@ namespace EntreDosMons.Puzzles
 {
     // Tuberías: girar piezas (Intro / clic) hasta que el agua vaya de la entrada (izquierda) a la salida (derecha).
     // Fácil 4x4 · Normal 5x5 · Difícil 6x6. Se genera primero un camino y luego se giran las piezas al azar.
-    public class PipesPuzzle : PuzzleBase
+    public class PipesPuzzle : PuzzleBase, IEntryExit
     {
         public const int Up = 1, Right = 2, Down = 4, Left = 8;
 
@@ -12,7 +12,8 @@ namespace EntreDosMons.Puzzles
         readonly int[] pipes;      // salidas de cada pieza tal como está ahora
         readonly int[] solution;   // cómo tiene que estar cada pieza del camino (0 = no es del camino)
         readonly bool[] flow;
-        public readonly int EntryRow, ExitRow;
+        public int EntryRow { get; }
+        public int ExitRow { get; }
 
         public PipesPuzzle(Difficulty difficulty, int seed) : base(difficulty, seed)
         {

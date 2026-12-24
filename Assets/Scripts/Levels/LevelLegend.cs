@@ -30,6 +30,13 @@ namespace EntreDosMons.Levels
         public const char SwingAnchor = 'P';   // anclaje de una cuerda-péndulo (solo Nil)
         public const char Ladder = 'e';        // escalera de madera (los dos)
         public const char OneWay = '-';        // plataforma de madera: se atraviesa desde abajo, abajo + saltar para bajar
+        // Elementos dinámicos (los crea el LevelBuilder como objetos que se mueven):
+        public const char MovingTrack = '_';   // recorrido de una plataforma móvil: va y viene de un extremo al otro
+        public const char Crumbling = 'u';     // plataforma que se derrumba poco después de pisarla (y vuelve a salir)
+        public const char Stalactite = 'i';    // estalactita del techo de la cueva: cae cuando alguien pasa debajo
+
+        // Casillas en las que se puede estar de pie como en una plataforma de madera (para el validador).
+        public static bool IsPlatform(char c) => c == OneWay || c == MovingTrack || c == Crumbling;
 
         // ---------- Objetos con función (prefabs) ----------
         public const char Box = 'X';           // caja de madera: solo Nil tiene fuerza para empujarla

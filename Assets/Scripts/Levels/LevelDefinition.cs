@@ -109,6 +109,7 @@ namespace EntreDosMons.Levels
         Memoria,      // repetir la secuencia de símbolos que enseña la consola (o la pista)
         Deslizante,   // puzle de piezas deslizantes: recomponer el dibujo de la flor
         Engranajes,   // girar engranajes hasta alinear las marcas con los símbolos de la pista
+        Espejos,      // girar espejos para que el láser de la linterna de Volt llegue al receptor
     }
 
     // Un puzle de una consola 'Z'. Channel = la letra de cable de la consola (y de su pista 'Q', si tiene).

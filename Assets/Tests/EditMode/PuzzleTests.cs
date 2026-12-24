@@ -38,6 +38,11 @@ namespace EntreDosMons.Tests
                     p.ApplySolution();
                     Assert.IsTrue(p.IsSolved, $"Tuberías {d} {seed}");
 
+                    var mirrors = new MirrorsPuzzle(d, seed);
+                    Assert.IsFalse(mirrors.IsSolved, $"Espejos {d} {seed} (no puede empezar resuelto)");
+                    mirrors.ApplySolution();
+                    Assert.IsTrue(mirrors.IsSolved, $"Espejos {d} {seed}");
+
                     var mem = new MemoryPuzzle(d, seed);
                     for (int t = 0; t < 300 && mem.IsShowing; t++) mem.Tick(0.1f);
                     foreach (int i in mem.Sequence) mem.Press(i % mem.Columns, i / mem.Columns);

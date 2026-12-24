@@ -494,6 +494,228 @@ L.puzzle('f', "Deslizante", "Mapa del valle", "Ordena las piezas del mapa del va
 L.puzzle('g', "Tuberias", "Refrigeración de los espejos", "Lleva el agua fría de la entrada a la salida.")
 
 
+
+# =====================================================================================================
+# Tramos de recorrido: hacen cada nivel más largo y más movido. Se INSERTAN columnas en dos sitios del
+# nivel (hacia el 40 % y justo antes de la salida) y en ellas se dibuja un recorrido distinto para cada
+# personaje según el mundo (zona) del nivel. Elementos dinámicos nuevos:
+#   '_'  recorrido de una plataforma móvil (va y viene por encima de los pinchos)
+#   'u'  plataforma que se derrumba un momento después de pisarla (y vuelve a salir)
+#   'i'  estalactita que cae cuando alguien pasa debajo (y vuelve a crecer)
+# El tramo del final, además, tiene una "puerta doble": una palanca de Nil abre la compuerta de Volt y una
+# consola de espejos (o un terminal) de Volt abre la puerta de Nil.
+# =====================================================================================================
+DEFAULT_COL = ['.'] * 9 + ['=', '#', '#', 'R'] + ['.'] * 7 + ['r', 'R']
+SOLID = set('#BRrmM=')
+
+
+def default_col(L):
+    """La columna 'normal' de este nivel: en cada fila, el terreno que más se repite (aire, hierba, tierra, roca)."""
+    if getattr(L, '_default', None) is None or len(L._default) != len(L.g):
+        cols = []
+        for row in L.g:
+            counts = {}
+            for c in row:
+                if c in '.=#Rr':
+                    counts[c] = counts.get(c, 0) + 1
+            best = max(counts, key=counts.get) if counts else '.'
+            cols.append(best if best == '.' or counts[best] >= 0.7 * len(row) else '.')
+        L._default = cols
+    return L._default
+
+
+def standard_column(L, x):
+    """Columna 'normal': suelo, tierra y roca donde tocan y nada sólido en el aire ni en la cueva
+    (la decoración y los números de diálogo no molestan)."""
+    d = default_col(L)
+    for r in range(len(L.g)):
+        c = L.g[r][x]
+        if d[r] != '.':
+            if c != d[r]:
+                return False
+        elif c in SOLID or c in 'DH:~w|TPe-':
+            return False
+    return True
+
+
+def crosses(L, x):
+    """¿Hay algo horizontal (agua, montacargas, trampilla, cable, decoración ancha) que cruce entre x-1 y x?"""
+    for r in range(len(L.g)):
+        a, b = L.g[r][x - 1], L.g[r][x]
+        if a == b and a not in '.=#Rr':
+            return True
+        wa, wb = L.wires[r][x - 1], L.wires[r][x]
+        if wa != '.' and wa == wb:
+            return True
+    return False
+
+
+def insert_cols(L, x, n):
+    """Mete n columnas 'normales' antes de la columna x (todo lo de la derecha se desplaza)."""
+    d = default_col(L)
+    for r in range(len(L.g)):
+        L.g[r][x:x] = [d[r]] * n
+        L.wires[r][x:x] = ['.'] * n
+    L.w += n
+
+
+def nil_floor(L, x):
+    for r in range(0, 12):
+        if L.g[r][x] in '=#B':
+            return r
+    return 9
+
+
+def cave_floor(L, x):
+    for r in range(13, len(L.g)):
+        if L.g[r][x] in 'rRMm':
+            return r
+    return 20
+
+
+# ---- piezas del bosque (Nil). f = fila del suelo (hierba), Nil anda por f-1 ----
+def n_spike_gap(L, x, f):          # zanja con pinchos: se salta (3 de ancho)
+    L.put(x + 1, f, '^^^'); return 5
+
+def n_pool(L, x, f):               # poza: Nil la cruza nadando
+    L.put(x + 1, f, '~~~~~~').put(x + 1, f + 1, 'wwwwww'); return 8
+
+def n_crumble(L, x, f):            # puente que se derrumba: hay que correr
+    L.put(x + 1, f, '^^^^^^').put(x + 1, f - 1, 'uuuuuu'); return 8
+
+def n_moving(L, x, f):             # plataforma móvil sobre pinchos
+    L.put(x + 1, f, '^^^^^^^^^').put(x + 1, f - 1, '_________'); return 11
+
+def n_stairs(L, x, f):             # escalones de piedra y plataforma de madera sobre pinchos
+    L.put(x + 1, f - 1, 'B').vput(x + 2, f - 2, 'BB').vput(x + 3, f - 3, 'BBB')
+    L.put(x + 4, f - 4, '---').put(x + 4, f, '^^^'); return 9
+
+def n_rope(L, x, f):               # muro alto: se sube por la cuerda
+    L.vput(x + 2, f - 5, 'T||||').rect(x + 3, x + 4, f - 4, f - 1, 'B'); return 7
+
+def n_checkpoint(L, x, f):
+    L.put(x + 1, f - 1, 'C'); return 3
+
+
+# ---- piezas de la estación (Volt). f = fila del suelo de la cueva, Volt anda por f-1 ----
+def v_ceiling(L, x, f):            # suelo de pinchos: Volt cruza por el techo
+    L.put(x + 1, f - 1, '^^^^^^'); return 8
+
+def v_moving(L, x, f):             # plataforma móvil (con pinchos arriba y abajo: no vale el techo)
+    L.put(x + 1, f - 1, '^^^^^^^^^').put(x + 1, f - 2, '_________').put(x + 1, 13, '^^^^^^^^^'); return 11
+
+def v_crumble(L, x, f):            # pasarela que se derrumba
+    L.put(x + 1, f - 1, '^^^^^^').put(x + 1, f - 2, 'uuuuuu').put(x + 1, 13, '^^^^^^'); return 8
+
+def v_ladder(L, x, f):             # muro de metal con escalera
+    L.vput(x + 3, f - 6, 'eeeeee').rect(x + 4, x + 5, f - 5, f - 1, 'M'); return 8
+
+def v_stalactites(L, x, f):        # estalactitas que caen al pasar
+    L.put(x + 1, 13, 'i.i.i.i'); return 9
+
+def v_charger(L, x, f):
+    L.put(x + 1, f - 1, 'c'); return 3
+
+
+NIL_SETS = {
+    'bosque':  [n_spike_gap, n_pool, n_crumble, n_stairs, n_moving],
+    'cresta':  [n_rope, n_spike_gap, n_moving, n_crumble, n_stairs],
+    'minas':   [n_pool, n_stairs, n_crumble, n_moving, n_spike_gap],
+    'cima':    [n_crumble, n_spike_gap, n_rope, n_moving, n_stairs],
+    'nucli':   [n_stairs, n_moving, n_spike_gap, n_crumble, n_rope],
+    'observatori': [n_moving, n_rope, n_crumble, n_stairs, n_spike_gap],
+}
+VOLT_SETS = {
+    'bosque':  [v_ceiling, v_ladder, v_moving, v_stalactites, v_crumble],
+    'cresta':  [v_stalactites, v_ceiling, v_crumble, v_ladder, v_moving],
+    'minas':   [v_stalactites, v_moving, v_ceiling, v_crumble, v_ladder],
+    'cima':    [v_ceiling, v_crumble, v_stalactites, v_moving, v_ladder],
+    'nucli':   [v_moving, v_ladder, v_crumble, v_ceiling, v_stalactites],
+    'observatori': [v_crumble, v_moving, v_ladder, v_stalactites, v_ceiling],
+}
+
+
+def theme_of(L):
+    z = L.zone
+    for key, name in (('Bosc', 'bosque'), ('Carena', 'cresta'), ('Mines', 'minas'), ('Cim', 'cima'),
+                      ('Sala', 'observatori'), ('Observatori', 'observatori'), ('Nucli', 'nucli')):
+        if key in z:
+            return name
+    return 'bosque'
+
+
+def measure(pieces):
+    """Ancho de una lista de piezas (se dibujan en un nivel de prueba)."""
+    test = Level('prueba', 200, '')
+    x, total = 2, 0
+    for piece in pieces:
+        w = piece(test, x, 9 if piece.__name__.startswith('n_') else 20)
+        x += w; total += w
+    return total
+
+
+def draw_row(L, x, pieces, floor_of):
+    for piece in pieces:
+        x += piece(L, x, floor_of(L, x))
+    return x
+
+
+def find_clean(L, lo, hi, prefer):
+    cands = [x for x in range(max(lo, 2), min(hi, L.w - 1))
+             if standard_column(L, x - 1) and not crosses(L, x)]
+    if not cands:
+        raise SystemExit('No hay sitio para insertar un tramo en ' + L.name)
+    return min(cands, key=lambda x: abs(x - prefer))
+
+
+def exit_col(L):
+    return min(x for r in range(len(L.g)) for x in range(L.w) if L.g[r][x] == 'E')
+
+
+def add_courses(L, index, gate_kind, exit_window=26):
+    theme = theme_of(L)
+    nset, vset = NIL_SETS[theme], VOLT_SETS[theme]
+    pick = lambda lst, k: lst[(index + k) % len(lst)]
+
+    # ---- Tramo 1 (hacia el 40 % del nivel) ----
+    nil1 = [n_checkpoint, pick(nset, 0), pick(nset, 1), pick(nset, 2)]
+    volt1 = [v_charger, pick(vset, 0), pick(vset, 1), pick(vset, 2)]
+    n = max(measure(nil1), measure(volt1)) + 2
+    x = find_clean(L, 8, exit_col(L) - 4, int(L.w * 0.4))
+    insert_cols(L, x, n)
+    draw_row(L, x, nil1, nil_floor)
+    draw_row(L, x, volt1, cave_floor)
+
+    # ---- Tramo 2 (antes de la salida), con la puerta doble ----
+    nil2 = [pick(nset, 3), pick(nset, 4)]
+    volt2 = [pick(vset, 3), pick(vset, 4)]
+    # Nil: palanca (t) · recorrido · puerta (s).   Volt: consola/terminal (s) · recorrido · compuerta (t)
+    body = max(measure(nil2), measure(volt2))
+    n = body + 12
+    ex = exit_col(L)
+    x = find_clean(L, ex - exit_window, ex, ex - 2)
+    insert_cols(L, x, n)
+    fn, fv = nil_floor(L, x), cave_floor(L, x)
+    L.put(x + 1, fn - 1, 'C').obj(x + 3, fn - 1, 'p', 't')
+    draw_row(L, x + 4, nil2, nil_floor)
+    L.door(x + n - 4, fn - 4, fn - 1, 's')
+    L.put(x + 1, fv - 1, 'c').obj(x + 3, fv - 1, 'Z' if gate_kind == 'espejos' else 'G', 's')
+    draw_row(L, x + 4, volt2, cave_floor)
+    L.door(x + n - 4, 13, fv - 1, 't')
+    if gate_kind == 'espejos':
+        L.channel('s', "Consola de espejos (Volt guía el láser de la linterna) → abre la última puerta de Nil")
+        L.puzzle('s', "Espejos", "Espejos del láser",
+                 "Volt apunta la linterna al primer espejo. Gira los espejos para que la luz llegue al receptor.")
+    else:
+        L.channel('s', "Terminal de Volt → abre la última puerta de Nil")
+    L.channel('t', "Palanca de Nil → abre la última compuerta de Volt")
+
+
+GATES = ['terminal', 'espejos', 'espejos', 'terminal', 'espejos', 'terminal', 'espejos', 'terminal', 'espejos', 'espejos']
+for i, lv in enumerate(LEVELS):
+    add_courses(lv, i, GATES[i])
+
+
 def write(path):
     head = '''// ARCHIVO GENERADO por Tools/niveles_finales.py: no lo edites a mano, cambia el script y vuelve a ejecutarlo.
 // Niveles nuevos de la versión final (del 2 en adelante). Los dos primeros siguen en LevelLibrary.cs.

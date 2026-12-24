@@ -69,11 +69,13 @@ namespace EntreDosMons.UI
             GameAudio.volume = GameSettings.Volume;
             Build();
             LevelBuilder.GameFinished += OnGameFinished;
+            LevelBuilder.LevelCompleted += ShowResults;
         }
 
         void OnDestroy()
         {
             LevelBuilder.GameFinished -= OnGameFinished;
+            LevelBuilder.LevelCompleted -= ShowResults;
             if (Instance == this) { Instance = null; Time.timeScale = 1f; }
         }
 
@@ -186,7 +188,8 @@ namespace EntreDosMons.UI
                 () => SaveSystem.HasGame);
             Add("Nueva partida", ShowNewGame, () => "Empezar la historia desde el principio.");
             Add("Capítulos", ShowChapters, () => "Volver a jugar cualquier nivel al que ya hayas llegado.", () => SaveSystem.HasGame);
-            Add("Opciones", () => ShowOptions(ShowTitle), () => "Dificultad, volumen y pantalla completa.");
+            Add("Logros", () => ShowAchievements(ShowTitle), () => $"Conseguidos: {Achievements.UnlockedCount}/{Achievements.All.Count}");
+            Add("Opciones", () => ShowOptions(ShowTitle), () => "Dificultad, volumen, música y pantalla completa.");
             Add("Cuaderno de papá", () => ShowNotebook(ShowTitle, 0), () => $"Páginas encontradas: {SaveSystem.Data.pages.Count}/{NotebookPages.Total}");
             Add("Cómo se juega", () => ShowHowTo(ShowTitle), () => "Controles y objetos.");
             Add("Créditos", () => ShowCredits(ShowTitle), () => "Quién ha hecho el juego.");
@@ -230,8 +233,12 @@ namespace EntreDosMons.UI
             {
                 int level = i;
                 bool open = level <= unlocked;
-                Add(open ? Short(LevelLibrary.Levels[level].Name) : "· · ·", () => { if (open) Play(level); },
-                    () => open ? LevelLibrary.Levels[level].Name : "Todavía no has llegado aquí.", () => open);
+                LevelRecord rec = SaveSystem.Record(level);
+                string medal = rec.medal != Medal.Ninguna ? $"  <color={LevelRun.MedalColor(rec.medal)}>[{LevelRun.MedalName(rec.medal)}]</color>" : "";
+                Add(open ? Short(LevelLibrary.Levels[level].Name) + medal : "· · ·", () => { if (open) Play(level); },
+                    () => !open ? "Todavía no has llegado aquí." : LevelLibrary.Levels[level].Name +
+                        (rec.bestTime >= 0f ? $" · Medalla: {LevelRun.MedalName(rec.medal)} · Mejor tiempo: {SaveSystem.FormatTime(rec.bestTime)}"
+                                            : $" · Tiempo para el oro: {SaveSystem.FormatTime(LevelRun.ParTime(level))}"), () => open);
             }
             Add("Volver", ShowTitle);
             Layout(120f);
@@ -251,6 +258,9 @@ namespace EntreDosMons.UI
                 GameSettings.Volume = Mathf.Clamp01(Mathf.Round(GameSettings.Volume * 10f + dir) / 10f);
                 GameAudio.Play("palanca", 0.6f);
             }, () => "Izquierda y derecha para cambiarlo.");
+            AddOption("Música", () => Mathf.RoundToInt(GameSettings.MusicVolume * 10f) * 10 + " %", dir =>
+                GameSettings.MusicVolume = Mathf.Clamp01(Mathf.Round(GameSettings.MusicVolume * 10f + dir) / 10f),
+                () => "Cada mundo tiene su música: una para el bosque de Nil y otra para la estación de Volt.");
             AddOption("Pantalla completa", () => GameSettings.Fullscreen ? "Sí" : "No", dir => GameSettings.Fullscreen = !GameSettings.Fullscreen);
             if (Current == State.Title)
                 Add("Borrar partida guardada", () => ShowConfirm("¿Seguro que quieres borrar la partida? Se pierde el progreso y las páginas.",
@@ -300,9 +310,11 @@ namespace EntreDosMons.UI
                 "Nil vive en el bosque y Volt en la estación. Ninguno puede entrar en el mundo del otro: se ayudan.\n" +
                 "<color=#FFD34E>Consola</color>: abre un puzle en pantalla. Si es difícil, la pista está en el otro mundo.\n" +
                 "<color=#FFD34E>Llave</color> abre cerraduras · <color=#62B56B>Fusible</color> enciende cuadros eléctricos (si están en el otro mundo, usa el tubo).\n" +
-                "<color=#4B89A6>Tubo neumático</color>: manda un objeto al otro mundo · <color=#F5F0D8>Páginas</color>: la historia de papá.",
+                "<color=#4B89A6>Tubo neumático</color>: manda un objeto al otro mundo · <color=#F5F0D8>Páginas</color>: la historia de papá.\n" +
+                "Cuidado con las <color=#EE6C2F>plataformas que se caen</color>, las <color=#EE6C2F>estalactitas</color> y las plataformas que se mueven.\n" +
+                "Arriba ves el tiempo y las vidas perdidas: <color=#FFD34E>oro</color> = sin perder vidas y a tiempo · <color=#D7E0E6>plata</color> · <color=#E08A4A>bronce</color>.",
                 false, back);
-            body.fontSize = 12;   // es el texto más largo: así no pisa el botón "Volver"
+            body.fontSize = 11;   // es el texto más largo: así no pisa el botón "Volver"
             Add("Volver", back);
             Layout(-85f);
         }
@@ -324,7 +336,7 @@ namespace EntreDosMons.UI
         {
             Current = State.Paused;
             Open("pausa", "PAUSA", builder != null ? builder.Current.Name : "", false, Resume);
-            body.text = builder != null ? builder.Current.Name + $"\n<size=12><color=#A8BDC7>Dificultad: {GameSettings.Name(GameSettings.Difficulty)} · Tiempo: {SaveSystem.FormatTime(SaveSystem.Data.playSeconds)}</color></size>" : "";
+            body.text = builder != null ? builder.Current.Name + $"\n<size=12><color=#A8BDC7>Dificultad: {GameSettings.Name(GameSettings.Difficulty)} · Este nivel: {SaveSystem.FormatTime(LevelRun.Time)}, {LevelRun.Deaths} vidas perdidas (oro: menos de {SaveSystem.FormatTime(LevelRun.ParTime(LevelRun.Level))} sin perder ninguna)</color></size>" : "";
             Add("Continuar", Resume);
             Add("Reiniciar nivel", () => { Resume(); builder.RestartLevel(); }, () => "El nivel vuelve a empezar (los puzles resueltos también).");
             Add("Opciones", () => ShowOptions(ShowPause));
@@ -354,6 +366,58 @@ namespace EntreDosMons.UI
             }));
         }
 
+        // ---------- Resultados del nivel (idea 1: tiempo, muertes y medallas) ----------
+        void ShowResults(LevelResult r)
+        {
+            Current = State.Paused;
+            GameAudio.Play("carga");
+            string medalColor = LevelRun.MedalColor(r.Medal);
+            string next = r.Medal == Medal.Oro ? "<color=#62B56B>¡Perfecto!</color>"
+                : r.Deaths > 0 ? "<color=#A8BDC7>Para el oro: sin perder ninguna vida y en menos de " + SaveSystem.FormatTime(r.ParTime) + ".</color>"
+                : "<color=#A8BDC7>Para el oro: termínalo en menos de " + SaveSystem.FormatTime(r.ParTime) + ".</color>";
+            Open("resultados", "¡NIVEL SUPERADO!",
+                LevelName(r.Level) + "\n\n" +
+                $"Medalla: <color={medalColor}>{LevelRun.MedalName(r.Medal)}</color>" + (r.NewMedal && r.Medal > Medal.Bronce ? "  <color=#FFD34E>¡NUEVA!</color>" : "") + "\n" +
+                $"Tiempo: <color=#FFD34E>{SaveSystem.FormatTime(r.Time)}</color>" + (r.NewBestTime ? "  <color=#FFD34E>¡Récord!</color>" : "") +
+                $"  ·  Objetivo: {SaveSystem.FormatTime(r.ParTime)}\n" +
+                $"Vidas perdidas: <color=#FFD34E>{r.Deaths}</color>  ·  Pistas: <color=#FFD34E>{r.HintsUsed}</color>\n\n" + next,
+                false, null);
+            bool last = r.Level + 1 >= LevelLibrary.Levels.Length;
+            Add(last ? "Ver el final" : "Siguiente nivel", () =>
+            {
+                StartCoroutine(FadeThen(() =>
+                {
+                    Time.timeScale = 1f;
+                    Current = State.Playing;
+                    root.gameObject.SetActive(false);
+                    builder.NextLevel();
+                }));
+            });
+            Add("Repetir este nivel", () => { SaveSystem.ReachLevel(r.Level + (last ? 0 : 1)); Play(r.Level); },
+                () => "Vuelve a intentarlo para mejorar la medalla.");
+            Add("Menú principal", () => { SaveSystem.ReachLevel(Mathf.Min(r.Level + 1, LevelLibrary.Levels.Length - 1)); ShowTitle(); },
+                () => "Se guarda: seguirás por el siguiente nivel.");
+            Layout(-70f);
+        }
+
+        // ---------- Logros (idea 5) ----------
+        void ShowAchievements(Action back)
+        {
+            Open("logros", "LOGROS", "", false, back);
+            var sb = new System.Text.StringBuilder();
+            foreach (Achievement a in Achievements.All)
+            {
+                bool got = a.Unlocked;
+                string desc = got || !a.Secret ? a.Description : "Logro secreto.";
+                sb.Append(got ? "<color=#FFD34E>[X] " + a.Title + "</color>" : "<color=#4B6374>[  ] " + a.Title + "</color>");
+                sb.Append("  <color=#A8BDC7>" + desc + "</color>\n");
+            }
+            body.text = sb.ToString();
+            body.fontSize = 11;
+            Add("Volver", back, () => $"Conseguidos: {Achievements.UnlockedCount} de {Achievements.All.Count}.");
+            Layout(-120f);
+        }
+
         // ---------- Final ----------
         void OnGameFinished() => StartCoroutine(Ending());
 
@@ -362,6 +426,7 @@ namespace EntreDosMons.UI
             Current = State.Ending;
             busy = true;
             SaveSystem.Data.timesFinished++;
+            Achievements.OnGameFinished();
             bool secret = NotebookPages.AllFound;
             if (secret) SaveSystem.Data.secretEnding = true;
             SaveSystem.Save();

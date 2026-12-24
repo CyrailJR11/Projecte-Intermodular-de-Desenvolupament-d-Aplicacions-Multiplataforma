@@ -19,6 +19,8 @@ namespace EntreDosMons
         public float playSeconds;
         public int timesFinished;
         public bool secretEnding;       // ha visto el final con todas las páginas
+        public List<LevelRecord> records = new List<LevelRecord>();   // mejor tiempo, muertes y medalla de cada nivel
+        public List<string> achievements = new List<string>();        // logros conseguidos (ver Achievements.cs)
     }
 
     // Guardado automático: al empezar cada nivel, al coger una página y al terminar el juego.
@@ -49,6 +51,8 @@ namespace EntreDosMons
             }
             if (data == null) data = new SaveData();
             if (data.pages == null) data.pages = new List<string>();
+            if (data.records == null) data.records = new List<LevelRecord>();
+            if (data.achievements == null) data.achievements = new List<string>();
         }
 
         public static void Save()
@@ -57,15 +61,17 @@ namespace EntreDosMons
             PlayerPrefs.Save();
         }
 
-        // Partida nueva: se borra el progreso (pero se recuerda si ya se había terminado alguna vez).
+        // Partida nueva: se borra el progreso (pero se recuerdan las veces que se ha terminado, las medallas y los logros).
         public static void NewGame()
         {
-            int finished = Data.timesFinished;
+            SaveData old = Data;
             data = new SaveData
             {
                 hasGame = true,
                 seed = UnityEngine.Random.Range(1, int.MaxValue),
-                timesFinished = finished,
+                timesFinished = old.timesFinished,
+                records = old.records,
+                achievements = old.achievements,
             };
             Save();
         }
@@ -79,6 +85,15 @@ namespace EntreDosMons
         }
 
         public static bool HasPage(string id) => Data.pages.Contains(id);
+
+        // Récord de un nivel (se crea vacío la primera vez).
+        public static LevelRecord Record(int level)
+        {
+            foreach (LevelRecord r in Data.records) if (r.level == level) return r;
+            var rec = new LevelRecord { level = level };
+            Data.records.Add(rec);
+            return rec;
+        }
 
         public static bool CollectPage(string id)
         {

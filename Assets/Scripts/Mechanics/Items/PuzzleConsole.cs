@@ -66,6 +66,7 @@ namespace EntreDosMons.Mechanics
             if (IsActive) return;
             SaveSystem.Data.puzzlesSolved++;
             SaveSystem.Save();
+            Achievements.OnPuzzleSolved(spot.Kind);
             GameHUD.Say("¡Resuelto! " + spot.Title + " ya funciona.", 3f);
             SetActive(true);
         }

@@ -10,10 +10,12 @@ namespace EntreDosMons
         const string KeyDifficulty = "EntreDosMons.Dificultad";
         const string KeyVolume = "EntreDosMons.Volumen";
         const string KeyFullscreen = "EntreDosMons.PantallaCompleta";
+        const string KeyMusic = "EntreDosMons.Musica";
 
         static bool loaded;
         static Difficulty difficulty = Difficulty.Normal;
         static float volume = 0.7f;
+        static float music = 0.5f;
 
         public static event Action Changed;
 
@@ -27,6 +29,13 @@ namespace EntreDosMons
         {
             get { Load(); return volume; }
             set { Load(); volume = Mathf.Clamp01(value); GameAudio.volume = volume; Save(); }
+        }
+
+        // Volumen de la música (aparte de los efectos).
+        public static float MusicVolume
+        {
+            get { Load(); return music; }
+            set { Load(); music = Mathf.Clamp01(value); Save(); }
         }
 
         public static bool Fullscreen
@@ -67,6 +76,7 @@ namespace EntreDosMons
             loaded = true;
             difficulty = (Difficulty)Mathf.Clamp(PlayerPrefs.GetInt(KeyDifficulty, (int)Difficulty.Normal), 0, 2);
             volume = PlayerPrefs.GetFloat(KeyVolume, 0.7f);
+            music = PlayerPrefs.GetFloat(KeyMusic, 0.5f);
             GameAudio.volume = volume;
         }
 
@@ -74,6 +84,7 @@ namespace EntreDosMons
         {
             PlayerPrefs.SetInt(KeyDifficulty, (int)difficulty);
             PlayerPrefs.SetFloat(KeyVolume, volume);
+            PlayerPrefs.SetFloat(KeyMusic, music);
             PlayerPrefs.Save();
             Changed?.Invoke();
         }

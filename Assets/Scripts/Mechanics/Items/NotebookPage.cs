@@ -28,6 +28,7 @@ namespace EntreDosMons.Mechanics
         protected override void Use(PlayerCharacter who)
         {
             SaveSystem.CollectPage(pageId);
+            Achievements.OnPageFound();
             int found = SaveSystem.Data.pages.Count, total = NotebookPages.Total;
             GameAudio.Play("carga", 0.6f);
             PuzzleWindow.OpenText($"Página del cuaderno ({found}/{total})", NotebookPages.Text(pageId));

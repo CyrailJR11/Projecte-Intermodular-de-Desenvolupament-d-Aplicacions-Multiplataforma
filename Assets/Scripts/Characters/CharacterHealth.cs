@@ -61,6 +61,7 @@ namespace EntreDosMons
 
             Lives = Mathf.Max(0, Lives - 1);
             SaveSystem.Data.deaths++;
+            LevelRun.AddDeath();
             GameAudio.Play(Lives > 0 ? "dano" : "sin_vidas");
             Changed?.Invoke(this);
             LifeLost?.Invoke(this, type);

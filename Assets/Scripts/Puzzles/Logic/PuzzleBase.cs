@@ -21,6 +21,7 @@ namespace EntreDosMons.Puzzles
         public int Pipes;          // tuberías: bits de las salidas (1 = arriba, 2 = derecha, 4 = abajo, 8 = izquierda)
         public bool Flow;          // tuberías: por esta pieza ya pasa el agua
         public bool Hidden;        // casilla vacía (hueco del puzle deslizante)
+        public bool Laser;         // espejos: lo que se ve encendido es luz (se pinta dorado), no agua
 
         public static PuzzleCell Of(string text, CellTone tone) => new PuzzleCell { Text = text, Tone = tone };
     }
@@ -84,6 +85,7 @@ namespace EntreDosMons.Puzzles
                 case EntreDosMons.Levels.PuzzleKind.Radio: return new RadioPuzzle(difficulty, seed);
                 case EntreDosMons.Levels.PuzzleKind.Memoria: return new MemoryPuzzle(difficulty, seed);
                 case EntreDosMons.Levels.PuzzleKind.Deslizante: return new SlidingPuzzle(difficulty, seed);
+                case EntreDosMons.Levels.PuzzleKind.Espejos: return new MirrorsPuzzle(difficulty, seed);
                 default: return new GearsPuzzle(difficulty, seed);
             }
         }
@@ -101,6 +103,7 @@ namespace EntreDosMons.Puzzles
                 case EntreDosMons.Levels.PuzzleKind.Radio: return "Radio";
                 case EntreDosMons.Levels.PuzzleKind.Memoria: return "Memoria";
                 case EntreDosMons.Levels.PuzzleKind.Deslizante: return "Piezas deslizantes";
+                case EntreDosMons.Levels.PuzzleKind.Espejos: return "Espejos y láser";
                 default: return "Engranajes";
             }
         }

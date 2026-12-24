@@ -50,7 +50,10 @@ namespace EntreDosMons.UI
         CharacterPanel nilPanel, voltPanel;
         UnityEngine.UI.Text message;
         UnityEngine.UI.Text prompt;
-        float messageTimer;
+        UnityEngine.UI.Text clock;     // tiempo del nivel y vidas perdidas (para las medallas)
+        UnityEngine.UI.Text toast;     // aviso de logro conseguido
+        float messageTimer, toastTimer;
+        readonly System.Collections.Generic.Queue<string> toasts = new System.Collections.Generic.Queue<string>();
 
         void Awake()
         {
@@ -67,13 +70,17 @@ namespace EntreDosMons.UI
             instance = this;
             CharacterHealth.LifeLost += OnLifeLost;
             CharacterHealth.OutOfLives += OnOutOfLives;
+            Achievements.Unlocked += OnAchievement;
         }
+
+        void OnAchievement(Achievement a) => toasts.Enqueue("LOGRO: " + a.Title);
 
         void OnDisable()
         {
             if (instance == this) instance = null;
             CharacterHealth.LifeLost -= OnLifeLost;
             CharacterHealth.OutOfLives -= OnOutOfLives;
+            Achievements.Unlocked -= OnAchievement;
         }
 
         void OnLifeLost(CharacterHealth who, DamageType type)
@@ -123,6 +130,20 @@ namespace EntreDosMons.UI
             pr.anchoredPosition = new Vector2(0f, 10f);
             pr.sizeDelta = new Vector2(420f, 20f);
             prompt.enabled = false;
+
+            clock = MakeText("Reloj", transform, 8, TextAnchor.MiddleCenter);
+            RectTransform cr = clock.rectTransform;
+            cr.anchorMin = cr.anchorMax = cr.pivot = new Vector2(0.5f, 1f);
+            cr.anchoredPosition = new Vector2(0f, -10f);
+            cr.sizeDelta = new Vector2(200f, 12f);
+
+            toast = MakeText("Logro", transform, 8, TextAnchor.MiddleCenter);
+            toast.color = Highlight;
+            RectTransform tr = toast.rectTransform;
+            tr.anchorMin = tr.anchorMax = tr.pivot = new Vector2(0.5f, 1f);
+            tr.anchoredPosition = new Vector2(0f, -28f);
+            tr.sizeDelta = new Vector2(300f, 12f);
+            toast.enabled = false;
         }
 
         CharacterPanel BuildPanel(string name, Vector2 corner, Vector2 position, string title, Sprite icon, Color barColor)
@@ -181,6 +202,25 @@ namespace EntreDosMons.UI
             UpdateBar(nilPanel, nil);
             UpdateBar(voltPanel, volt);
             UpdatePrompt();
+
+            // Reloj: tiempo del nivel y vidas perdidas. Se pone dorado mientras aún se puede conseguir el oro.
+            bool goldPossible = LevelRun.Deaths == 0 && LevelRun.Time <= LevelRun.ParTime(LevelRun.Level);
+            clock.enabled = LevelRun.Running;
+            clock.text = $"{(int)LevelRun.Time / 60}:{(int)LevelRun.Time % 60:00}   x{LevelRun.Deaths}";
+            clock.color = goldPossible ? Highlight : Ink;
+
+            if (toastTimer > 0f)
+            {
+                toastTimer -= Time.unscaledDeltaTime;
+                if (toastTimer <= 0f) toast.enabled = false;
+            }
+            else if (toasts.Count > 0)
+            {
+                toast.text = toasts.Dequeue();
+                toast.enabled = true;
+                toastTimer = 3.5f;
+                GameAudio.Play("carga", 0.7f);
+            }
 
             if (messageTimer > 0f)
             {

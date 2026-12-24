@@ -121,7 +121,7 @@ namespace EntreDosMons.Levels.Validation
             {
                 char c = m.Grid[i];
                 terrain[i] = LevelLegend.IsSolidTerrain(c);
-                oneWay[i] = c == LevelLegend.OneWay;
+                oneWay[i] = LevelLegend.IsPlatform(c);
                 spikes[i] = c == LevelLegend.Spikes;
                 ladder[i] = c == LevelLegend.Ladder;
                 rope[i] = c == LevelLegend.Rope || c == LevelLegend.RopeAnchor;

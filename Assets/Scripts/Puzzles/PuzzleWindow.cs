@@ -96,6 +96,7 @@ namespace EntreDosMons.Puzzles
             instructions.gameObject.SetActive(!asText);
             status.gameObject.SetActive(!asText);
             hintText.text = "";
+            hintShown = false;
             GameAudio.Play("linterna", 0.5f);
         }
 
@@ -172,11 +173,11 @@ namespace EntreDosMons.Puzzles
                     cells.Add(view);
                 }
 
-            // Tuberías: flechas de entrada y salida.
-            if (puzzle is PipesPuzzle pipes)
+            // Tuberías y espejos: flechas de entrada y salida (cualquier puzle con IEntryExit).
+            if (puzzle is IEntryExit ends)
             {
-                float yIn = h / 2f - size / 2f - pipes.EntryRow * (size + gap);
-                float yOut = h / 2f - size / 2f - pipes.ExitRow * (size + gap);
+                float yIn = h / 2f - size / 2f - ends.EntryRow * (size + gap);
+                float yOut = h / 2f - size / 2f - ends.ExitRow * (size + gap);
                 markers.Add(UIKit.Image("Entrada", grid, UIKit.Sky, UIKit.Center, new Vector2(-w / 2f - 10f, yIn), new Vector2(14f, size * 0.26f)));
                 markers.Add(UIKit.Image("Salida", grid, UIKit.Green, UIKit.Center, new Vector2(w / 2f + 10f, yOut), new Vector2(14f, size * 0.26f)));
             }
@@ -282,8 +283,11 @@ namespace EntreDosMons.Puzzles
             float wait = HintWait;
             if (wait < 0f) { hintText.text = "En Difícil no hay pistas. ¡Tú puedes!"; return; }
             if (wait > 0f) { hintText.text = "La pista estará lista en " + Mathf.CeilToInt(wait) + " s."; return; }
+            if (!hintShown) { hintShown = true; LevelRun.AddHint(); }   // cuenta para el logro "Sin pistas"
             hintText.text = puzzle.Hint();
         }
+
+        bool hintShown;
 
         // ---------- Dibujar ----------
         void Refresh()
@@ -313,7 +317,7 @@ namespace EntreDosMons.Puzzles
                 v.label.text = c.Text ?? "";
                 v.label.color = c.Tone == CellTone.Encendido || c.Tone == CellTone.Boton ? UIKit.Night : UIKit.Ink;
                 bool hasPipes = c.Pipes != 0;
-                Color pipe = c.Flow ? UIKit.Sky : UIKit.Mist;
+                Color pipe = c.Flow ? (c.Laser ? UIKit.Gold : UIKit.Sky) : UIKit.Mist;
                 for (int d = 0; d < 4; d++)
                 {
                     v.pipes[d].enabled = (c.Pipes & (1 << d)) != 0;
@@ -321,7 +325,7 @@ namespace EntreDosMons.Puzzles
                 }
                 v.hub.enabled = hasPipes;
                 v.hub.color = pipe;
-                if (hasPipes) v.back.color = UIKit.Night;
+                if (hasPipes && !c.Laser) v.back.color = UIKit.Night;
             }
         }
 
