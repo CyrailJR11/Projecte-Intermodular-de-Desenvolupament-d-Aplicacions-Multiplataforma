@@ -73,7 +73,19 @@ def collect():
                     add(unescape(m.group(1)), rel)
                 for m in re.finditer(r'\?\s*t\s*:\s*' + STR, src):
                     add(unescape(m.group(1)), rel)
-            if f == "WorldInteractable.cs" or f == "GameSettings.cs":
+            if f == "CustomLevels.cs":   # editor de niveles: nombres de herramientas y motivos de error
+                for m in re.finditer(r"T\('.',\s*" + STR + r"\)", src):
+                    add(unescape(m.group(1)), rel + " (herramienta)")
+                for m in re.finditer(r"\b(?:reason|error)\s*=\s*" + STR, src):
+                    add(unescape(m.group(1)), rel + " (aviso)")
+            if f == "LevelEditor.cs":
+                for m in re.finditer(r"\?\?\s*" + STR, src):
+                    add(unescape(m.group(1)), rel)
+            # Textos dentro de L.T(a ? "x" : "y"): también se traducen.
+            for m in re.finditer(r"\bL\.T\([^;\n]*?\?\s*" + STR + r"\s*:\s*" + STR, src):
+                add(unescape(m.group(1)), rel)
+                add(unescape(m.group(2)), rel)
+            for m in re.finditer(r":\s*" + STR + r"\s*\)\s*;", src):
                 pass
 
     dlg = json.load(open(os.path.join(ROOT, "Assets", "Resources", "Dialogues", "dialogos_es.json"), encoding="utf-8"))
