@@ -22,6 +22,7 @@ namespace EntreDosMons.Levels.Validation
         {
             public int JumpHeight = 2;          // casillas que sube un salto normal
             public int ClimbJumpHeight = 1;     // saltando desde una cuerda o escalera
+            public int SpringJumpHeight = 5;    // encima de un muelle 'q'
             public int MaxHorizontalJump = 4;   // distancia para caer a la misma altura (hueco de 3)
             public int MaxStates = 60000;
             public readonly HashSet<int> DisabledSources = new HashSet<int>();     // nunca se activan
@@ -50,6 +51,9 @@ namespace EntreDosMons.Levels.Validation
             public readonly HashSet<int> NilCells = new HashSet<int>();      // casillas donde ha podido estar Nil
             public readonly HashSet<int> VoltCells = new HashSet<int>();
             public readonly HashSet<int> SwingsUsed = new HashSet<int>();
+            public readonly HashSet<int> PickedItems = new HashSet<int>();   // objetos (llaves, fusibles) que alguien coge
+            public readonly HashSet<int> UsedTubes = new HashSet<int>();     // tubos neumáticos por los que se manda algo
+            public readonly HashSet<int> ReadClues = new HashSet<int>();     // pistas que alguien lee
             public int SoftlockStates;
             public string SoftlockExample;
         }
@@ -61,7 +65,9 @@ namespace EntreDosMons.Levels.Validation
             public int Nil;           // casilla
             public int Volt;          // casilla * 2 + (1 si va boca abajo)
             public int[] Boxes;       // casilla de cada caja (en el orden de las cajas iniciales)
-            public ulong Toggles;     // bit por fuente: palanca/terminal encendido o cristal cargado
+            public ulong Toggles;     // bit por fuente: palanca/terminal encendido, cristal cargado, puzle resuelto, cerradura abierta
+            public int[] Items;       // dónde está cada objeto: casilla (>= 0), HeldNil, HeldVolt o Used
+            public ulong Seen;        // bit por pista 'Q' que ya se ha leído
             public int Done;          // bit 0 = Nil ha llegado, bit 1 = Volt ha llegado
             public string Key;
             public State Parent;
@@ -70,13 +76,15 @@ namespace EntreDosMons.Levels.Validation
 
             public State Clone()
             {
-                return new State { Nil = Nil, Volt = Volt, Boxes = (int[])Boxes.Clone(), Toggles = Toggles, Done = Done };
+                return new State { Nil = Nil, Volt = Volt, Boxes = (int[])Boxes.Clone(), Toggles = Toggles, Done = Done,
+                    Items = (int[])Items.Clone(), Seen = Seen };
             }
 
             public void MakeKey()
             {
                 var sb = new StringBuilder();
-                sb.Append(Nil).Append('|').Append(Volt).Append('|').Append(Toggles).Append('|').Append(Done);
+                sb.Append(Nil).Append('|').Append(Volt).Append('|').Append(Toggles).Append('|').Append(Done).Append('|').Append(Seen);
+                foreach (int it in Items) sb.Append('i').Append(it);
                 // Las cajas son iguales entre sí: se ordenan para no repetir estados.
                 var sorted = (int[])Boxes.Clone();
                 Array.Sort(sorted);
@@ -96,9 +104,11 @@ namespace EntreDosMons.Levels.Validation
 
         enum Who { Nil, Volt }
 
+        const int HeldNil = -1, HeldVolt = -2, Used = -3;
+
         readonly LevelModel m;
         readonly Options opt;
-        readonly bool[] terrain, oneWay, spikes, ladder, rope, waterStatic;
+        readonly bool[] terrain, oneWay, spikes, ladder, rope, waterStatic, spring;
         readonly int[] boxStart;
 
         public LevelSolver(LevelModel model, Options options = null)
@@ -107,16 +117,17 @@ namespace EntreDosMons.Levels.Validation
             opt = options ?? new Options();
             int n = m.W * m.H;
             terrain = new bool[n]; oneWay = new bool[n]; spikes = new bool[n];
-            ladder = new bool[n]; rope = new bool[n]; waterStatic = new bool[n];
+            ladder = new bool[n]; rope = new bool[n]; waterStatic = new bool[n]; spring = new bool[n];
             for (int i = 0; i < n; i++)
             {
                 char c = m.Grid[i];
                 terrain[i] = LevelLegend.IsSolidTerrain(c);
-                oneWay[i] = c == LevelLegend.OneWay;
+                oneWay[i] = LevelLegend.IsPlatform(c);
                 spikes[i] = c == LevelLegend.Spikes;
                 ladder[i] = c == LevelLegend.Ladder;
                 rope[i] = c == LevelLegend.Rope || c == LevelLegend.RopeAnchor;
                 waterStatic[i] = LevelLegend.IsWater(c);
+                spring[i] = c == LevelLegend.Spring;
             }
             var boxes = new List<int>();
             foreach (int b in m.Boxes) if (!opt.RemovedBoxes.Contains(b)) boxes.Add(b);
@@ -132,7 +143,9 @@ namespace EntreDosMons.Levels.Validation
             var result = new Result();
             if (m.NilSpawn < 0 || m.VoltSpawn < 0) return result;
 
-            var start = new State { Nil = m.NilSpawn, Volt = m.VoltSpawn * 2, Boxes = (int[])boxStart.Clone() };
+            var items = new int[m.Items.Count];
+            for (int i = 0; i < items.Length; i++) items[i] = m.Items[i].Cell;
+            var start = new State { Nil = m.NilSpawn, Volt = m.VoltSpawn * 2, Boxes = (int[])boxStart.Clone(), Items = items };
             if (!Normalize(start, null)) return result;
             start.MakeKey();
 
@@ -494,7 +507,7 @@ namespace EntreDosMons.Levels.Validation
 
             // Saltar.
             int jump = 0;
-            if (sup) jump = opt.JumpHeight;
+            if (sup) jump = spring[cell] && g == 1 ? opt.SpringJumpHeight : opt.JumpHeight;
             else if (climb) jump = opt.ClimbJumpHeight;
             else if (swim && Free(env, x, row - 1) && !env.Water[m.Index(x, row - 1)]) jump = opt.JumpHeight;
             if (jump > 0) Jump(who, x, row, g, jump, env, rests, air);
@@ -637,6 +650,8 @@ namespace EntreDosMons.Levels.Validation
             foreach (var src in m.Sources)
                 if (src.Kind == LevelLegend.Plate && Array.IndexOf(s.Boxes, m.Index(src.X, src.Row)) >= 0) r.UsedSources.Add(src.Id);
 
+            foreach (var st in FinalVersionActions(who, s, reach, r)) yield return st;
+
             // Subirse a un montacargas (para que lo lleve el otro personaje).
             foreach (var rc in m.Receivers)
             {
@@ -677,6 +692,106 @@ namespace EntreDosMons.Levels.Validation
                 }
             }
         }
+
+        // ---------- Versión final: puzles, pistas, objetos y tubos ----------
+        // Cada personaje solo usa lo que hay en SU mundo (el otro no puede llegar).
+        IEnumerable<State> FinalVersionActions(Who who, State s, HashSet<int> reach, Result r)
+        {
+            string name = who == Who.Nil ? "Nil" : "Volt";
+            int held = who == Who.Nil ? HeldNil : HeldVolt;
+            bool normalOnly = who == Who.Nil;
+
+            // Leer una pista.
+            foreach (var clue in m.Clues)
+            {
+                if (!Mine(who, clue.Cell) || (s.Seen & (1UL << clue.Id)) != 0) continue;
+                int spot = FindNear(reach, m.XOf(clue.Cell), m.RowOf(clue.Cell), normalOnly);
+                if (spot < 0) continue;
+                r.ReadClues.Add(clue.Id);
+                var n = Move(who, s, spot);
+                n.Seen |= 1UL << clue.Id;
+                n.How = StepAt(name, "lee la pista y se la cuenta al otro por el walkie", clue.Cell);
+                yield return n;
+            }
+
+            // Coger un objeto del suelo.
+            for (int i = 0; i < s.Items.Length; i++)
+            {
+                int cell = s.Items[i];
+                if (cell < 0 || !Mine(who, cell)) continue;
+                int spot = FindNear(reach, m.XOf(cell), m.RowOf(cell), normalOnly);
+                if (spot < 0) continue;
+                r.PickedItems.Add(i);
+                var n = Move(who, s, spot);
+                n.Items[i] = held;
+                n.How = StepAt(name, "coge " + m.Items[i].Label, cell);
+                yield return n;
+            }
+
+            // Mandar un objeto por el tubo neumático al otro mundo.
+            for (int i = 0; i < s.Items.Length; i++)
+            {
+                if (s.Items[i] != held) continue;
+                foreach (var tube in m.Tubes)
+                {
+                    if (!Mine(who, tube.Cell)) continue;
+                    var partner = m.PartnerTube(tube);
+                    if (partner == null) continue;
+                    int spot = FindNear(reach, m.XOf(tube.Cell), m.RowOf(tube.Cell), normalOnly);
+                    if (spot < 0) continue;
+                    r.UsedTubes.Add(tube.Id);
+                    var n = Move(who, s, spot);
+                    n.Items[i] = partner.Cell;
+                    n.How = StepAt(name, "manda " + m.Items[i].Label + " por el tubo neumático", tube.Cell);
+                    yield return n;
+                }
+            }
+
+            foreach (var src in m.Sources)
+            {
+                if (opt.DisabledSources.Contains(src.Id)) continue;
+                int cell = m.Index(src.X, src.Row);
+                if (!Mine(who, cell) || (s.Toggles & (1UL << src.Id)) != 0) continue;
+
+                if (src.Kind == LevelLegend.PuzzleConsole)
+                {
+                    // Si el puzle tiene pista, alguien tiene que haberla leído antes.
+                    bool hasClue = false, seen = false;
+                    foreach (var clue in m.Clues)
+                        if (clue.Channel == src.Channel && src.Channel != '\0')
+                        {
+                            hasClue = true;
+                            seen |= (s.Seen & (1UL << clue.Id)) != 0;
+                        }
+                    if (hasClue && !seen) continue;
+                    int spot = FindNear(reach, src.X, src.Row, normalOnly);
+                    if (spot < 0) continue;
+                    r.UsedSources.Add(src.Id);
+                    var n = Move(who, s, spot);
+                    n.Toggles |= 1UL << src.Id;
+                    n.How = StepAt(name, $"resuelve el puzle de la consola → {Describe(src.Channel)}", cell);
+                    yield return n;
+                }
+                else if (src.Kind == LevelLegend.KeyLock || src.Kind == LevelLegend.FuseBox)
+                {
+                    char need = LevelLegend.ItemFor(src.Kind);
+                    int item = -1;
+                    for (int i = 0; i < s.Items.Length; i++)
+                        if (s.Items[i] == held && m.Items[i].Kind == need) { item = i; break; }
+                    if (item < 0) continue;
+                    int spot = FindNear(reach, src.X, src.Row, normalOnly);
+                    if (spot < 0) continue;
+                    r.UsedSources.Add(src.Id);
+                    var n = Move(who, s, spot);
+                    n.Items[item] = Used;
+                    n.Toggles |= 1UL << src.Id;
+                    n.How = StepAt(name, $"usa {m.Items[item].Label} en {LevelModel.LabelOf(src.Kind)} → {Describe(src.Channel)}", cell);
+                    yield return n;
+                }
+            }
+        }
+
+        bool Mine(Who who, int cell) => (int)m.WorldOf(m.RowOf(cell)) == Home(who);
 
         State Move(Who who, State s, int node)
         {

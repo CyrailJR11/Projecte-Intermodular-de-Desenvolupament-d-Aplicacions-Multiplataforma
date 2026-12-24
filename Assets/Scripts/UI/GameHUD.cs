@@ -42,6 +42,7 @@ namespace EntreDosMons.UI
             public UnityEngine.UI.Image barFill;
             public UnityEngine.UI.Image barIcon;
             public UnityEngine.UI.Text barText;
+            public UnityEngine.UI.Text inventory;   // lo que lleva encima (llave, fusible)
         }
 
         Font font;
@@ -49,7 +50,10 @@ namespace EntreDosMons.UI
         CharacterPanel nilPanel, voltPanel;
         UnityEngine.UI.Text message;
         UnityEngine.UI.Text prompt;
-        float messageTimer;
+        UnityEngine.UI.Text clock;     // tiempo del nivel y vidas perdidas (para las medallas)
+        UnityEngine.UI.Text toast;     // aviso de logro conseguido
+        float messageTimer, toastTimer;
+        readonly System.Collections.Generic.Queue<string> toasts = new System.Collections.Generic.Queue<string>();
 
         void Awake()
         {
@@ -66,20 +70,25 @@ namespace EntreDosMons.UI
             instance = this;
             CharacterHealth.LifeLost += OnLifeLost;
             CharacterHealth.OutOfLives += OnOutOfLives;
+            Achievements.Unlocked += OnAchievement;
         }
+
+        void OnAchievement(Achievement a) => toasts.Enqueue("LOGRO: " + a.Title);
 
         void OnDisable()
         {
             if (instance == this) instance = null;
             CharacterHealth.LifeLost -= OnLifeLost;
             CharacterHealth.OutOfLives -= OnOutOfLives;
+            Achievements.Unlocked -= OnAchievement;
         }
 
         void OnLifeLost(CharacterHealth who, DamageType type)
         {
             if (who.Lives <= 0) return;
             string cause = type == DamageType.Pinchos ? "pinchos" : type == DamageType.Ahogado ? "sin aire"
-                : type == DamageType.Cortocircuito ? "cortocircuito" : "fuera de su mundo";
+                : type == DamageType.Cortocircuito ? "cortocircuito" : type == DamageType.Trampa ? "trampa"
+                : type == DamageType.Enemigo ? "enemigo" : "fuera de su mundo";
             ShowMessage($"{who.Character.DisplayName}: -1 vida ({cause})", 1.5f);
         }
 
@@ -122,6 +131,20 @@ namespace EntreDosMons.UI
             pr.anchoredPosition = new Vector2(0f, 10f);
             pr.sizeDelta = new Vector2(420f, 20f);
             prompt.enabled = false;
+
+            clock = MakeText("Reloj", transform, 8, TextAnchor.MiddleCenter);
+            RectTransform cr = clock.rectTransform;
+            cr.anchorMin = cr.anchorMax = cr.pivot = new Vector2(0.5f, 1f);
+            cr.anchoredPosition = new Vector2(0f, -10f);
+            cr.sizeDelta = new Vector2(200f, 12f);
+
+            toast = MakeText("Logro", transform, 8, TextAnchor.MiddleCenter);
+            toast.color = Highlight;
+            RectTransform tr = toast.rectTransform;
+            tr.anchorMin = tr.anchorMax = tr.pivot = new Vector2(0.5f, 1f);
+            tr.anchoredPosition = new Vector2(0f, -28f);
+            tr.sizeDelta = new Vector2(300f, 12f);
+            toast.enabled = false;
         }
 
         CharacterPanel BuildPanel(string name, Vector2 corner, Vector2 position, string title, Sprite icon, Color barColor)
@@ -160,6 +183,11 @@ namespace EntreDosMons.UI
             p.barFill.fillOrigin = right ? 1 : 0;
             p.barText = MakeText("Valor", barRect, 8, right ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft);
             Place(p.barText.rectTransform, a, new Vector2(dir * 86f, 0f), new Vector2(40f, 10f));
+
+            p.inventory = MakeText("Inventario", root, 12, align);
+            p.inventory.font = GameFonts.Bold;
+            p.inventory.color = Highlight;
+            Place(p.inventory.rectTransform, anchor, new Vector2(side, -47f), new Vector2(160f, 16f));
             return p;
         }
 
@@ -175,6 +203,25 @@ namespace EntreDosMons.UI
             UpdateBar(nilPanel, nil);
             UpdateBar(voltPanel, volt);
             UpdatePrompt();
+
+            // Reloj: tiempo del nivel y vidas perdidas. Se pone dorado mientras aún se puede conseguir el oro.
+            bool goldPossible = LevelRun.Deaths == 0 && LevelRun.Time <= LevelRun.ParTime(LevelRun.Level);
+            clock.enabled = LevelRun.Running;
+            clock.text = $"{(int)LevelRun.Time / 60}:{(int)LevelRun.Time % 60:00}   x{LevelRun.Deaths}";
+            clock.color = goldPossible ? Highlight : Ink;
+
+            if (toastTimer > 0f)
+            {
+                toastTimer -= Time.unscaledDeltaTime;
+                if (toastTimer <= 0f) toast.enabled = false;
+            }
+            else if (toasts.Count > 0)
+            {
+                toast.text = toasts.Dequeue();
+                toast.enabled = true;
+                toastTimer = 3.5f;
+                GameAudio.Play("carga", 0.7f);
+            }
 
             if (messageTimer > 0f)
             {
@@ -223,6 +270,8 @@ namespace EntreDosMons.UI
                 panel.hearts[i].enabled = i < max;
                 panel.hearts[i].color = health != null && i < health.Lives ? HeartColor : Dim;
             }
+            var inv = player != null ? player.GetComponent<Mechanics.CharacterInventory>() : null;
+            panel.inventory.text = inv != null && !inv.IsEmpty ? "Lleva: " + inv.Describe() : "";
         }
 
         void FindCharacters()

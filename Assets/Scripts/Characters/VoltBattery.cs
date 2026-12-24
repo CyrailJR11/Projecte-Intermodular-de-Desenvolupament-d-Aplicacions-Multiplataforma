@@ -81,6 +81,7 @@ namespace EntreDosMons
             float drain = 0f;
             if (flashlight != null && flashlight.IsLit) drain += flashlightDrain;
             if (Character.IsInWater) drain += waterDrain;
+            drain *= GameSettings.BatteryDrainMultiplier;   // Fácil gasta la mitad, Difícil un 50 % más
             if (!IsCharging) Charge = Mathf.Max(0f, Charge - drain * Time.deltaTime);
 
             if (!lowWarned && IsLow)

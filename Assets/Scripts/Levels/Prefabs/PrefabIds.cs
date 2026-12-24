@@ -19,10 +19,20 @@ namespace EntreDosMons.Levels
         public const string Exit = "Salida";
         public const string Swing = "CuerdaPendulo";
         public const string Spikes = "Pinchos";
+        // Versión final: puzles, objetos e inventario.
+        public const string Console = "ConsolaPuzle";
+        public const string KeyLock = "Cerradura";
+        public const string FuseBox = "CuadroElectrico";
+        public const string Key = "Llave";
+        public const string Fuse = "Fusible";
+        public const string Clue = "Pista";
+        public const string Tube = "TuboNeumatico";
+        public const string Page = "PaginaCuaderno";
 
         public static readonly string[] All =
         {
             Nil, Volt, Box, Lever, Terminal, Plate, Crystal, Door, Lift, Charger, Checkpoint, Exit, Swing, Spikes,
+            Console, KeyLock, FuseBox, Key, Fuse, Clue, Tube, Page,
         };
     }
 }

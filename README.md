@@ -11,10 +11,13 @@
 [![URP 2D](https://img.shields.io/badge/URP-2D_Pixel_Perfect-4B89A6)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.3/manual/index.html)
 [![itch.io](https://img.shields.io/badge/itch.io-Entre_Dos_Mundos-FA5C5C?logo=itchdotio&logoColor=white)](https://pabloabaad25.itch.io/entre-dos-mundos)
 [![Instagram](https://img.shields.io/badge/Instagram-@pcpixelstudio__oficial-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/pcpixelstudio_oficial/)
-![Estado](https://img.shields.io/badge/estado-en_desarrollo-FFD34E)
+![Estado](https://img.shields.io/badge/estado-versión_final_(en_pruebas)-FFD34E)
+![Niveles](https://img.shields.io/badge/niveles-12-6BBF59)
+![Puzles](https://img.shields.io/badge/puzles_en_ventana-8-4B89A6)
 
 [Jugar en itch.io](https://pabloabaad25.itch.io/entre-dos-mundos) ·
 [Instagram](https://www.instagram.com/pcpixelstudio_oficial/) ·
+[Versión final](#-qué-trae-la-versión-final) ·
 [Cómo cooperan](#-cómo-cooperan-nil-y-volt) ·
 [Arquitectura](#-arquitectura-poo) ·
 [Ramas](#-ramas-del-repositorio) ·
@@ -30,7 +33,7 @@ Una vieja estación de investigación escondida bajo la montaña ha dejado de fu
 
 **Nil**, un joven explorador, sube a la montaña con el cuaderno de su padre para descubrir qué ha pasado. Al mismo tiempo, en las cuevas, **Volt**, un pequeño robot de mantenimiento, despierta en la oscuridad con la batería casi vacía.
 
-Los dos avanzan por separado, pero lo que hace uno abre el camino al otro: si Nil tira un tronco al río, el agua deja de entrar en la cueva de Volt; si Volt reactiva un generador, fuera se enciende un ascensor para Nil. El objetivo es llegar al núcleo de la estación y volver a ponerla en marcha en un puzle final donde, por fin, los dos se encuentran.
+Los dos avanzan por separado, pero lo que hace uno abre el camino al otro: si Nil tira un tronco al río, el agua deja de entrar en la cueva de Volt; si Volt reactiva un generador, fuera se enciende un ascensor para Nil. El objetivo es llegar a la Sala de Control de la estación y volver a ponerla en marcha en un puzle final donde, por fin, los dos se encuentran. El juego tiene **12 niveles**, un **final** y un **epílogo secreto** para quien encuentre todas las páginas del cuaderno.
 
 <div align="center">
 <img src="docs/img/nil_y_volt.jpg" alt="Nil y Volt" width="85%">
@@ -44,11 +47,66 @@ Los dos avanzan por separado, pero lo que hace uno abre el camino al otro: si Ni
 | 🌍 **Un mundo afecta al otro** | Lo que pasa fuera cambia las cuevas y al revés. Los puzles se piensan con los dos a la vez. |
 | 🧲 **Gravedad invertida** | Las botas magnéticas de Volt le dejan caminar por el techo. |
 | 🔦 **La luz es un recurso** | En las cuevas no se ve nada sin la linterna de Volt, y la linterna gasta batería. |
-| 🪢 **Física divertida** | Cuerdas, péndulos y plataformas para Nil en el bosque. |
-| 🕊️ **Difícil pero justo, sin violencia** | El reto es el entorno, no los enemigos. |
+| 🪢 **Física divertida** | Cuerdas, péndulos, muelles, plataformas móviles y puentes que se caen. |
+| 🧩 **Puzles en ventana** | Algunas consolas abren una pestaña en pantalla con un puzle: candado, tuberías, luces, radio, memoria, deslizante, engranajes y espejos. |
+| ⚠️ **Trampas que matan** | Sierras, láseres, prensas y llamaradas con su ritmo, y escarabajos y drones que patrullan. Difícil pero justo: todo avisa antes. |
 | 🤝 **Ninguno termina solo** | Cada nivel solo se supera si los dos se ayudan. Un solucionador automático lo comprueba. |
 
 Inspirado en *Celeste*, *Brothers: A Tale of Two Sons*, *Limbo* y *Hollow Knight*.
+
+---
+
+## 🏁 Qué trae la versión final
+
+> Las imágenes de este apartado son **vistas previas generadas desde el código** (los mismos mapas y menús que monta el juego), no capturas hechas dentro de Unity.
+
+| | |
+|---|---|
+| 🗺️ **12 niveles largos** | Del Prólogo a la Sala de Control, de 145 a 175 casillas de ancho cada uno. Todos se generan por código. |
+| 🌍 **6 mundos** | Bosque, Cresta del viento, Minas de cristal, Cima helada, Observatorio y Núcleo, cada uno con sus colores y su música. |
+| 🧩 **8 puzles en ventana** | Candado, Tuberías, Luces, Radio, Memoria, Deslizante, Engranajes y Espejos. La pista de algunos está en el otro mundo. Cada partida cambia las soluciones. |
+| 🔑 **Objetos con sentido** | Llaves y cerraduras, fusibles y cuadros eléctricos, tubos neumáticos para pasar objetos de un mundo al otro, pistas y 10 páginas del cuaderno de papá. |
+| ⚠️ **Trampas y enemigos** | Sierras, láseres, prensas, llamaradas y estalactitas; escarabajos (se pueden pisar) y drones; muelles que lanzan muy alto. |
+| 🎚️ **3 dificultades** | Fácil, Normal y Difícil: cambian las vidas (5 / 3 / 2), el aire de Nil, la batería de Volt y las pistas (en Difícil no hay). |
+| 🏅 **Medallas y logros** | Tiempo y medalla por nivel, y 12 logros. |
+| 📋 **Menús para todo** | Título, nueva partida (pregunta antes de borrar la anterior), continuar, capítulos, opciones, pausa, cuaderno, cómo se juega, resultados, logros, créditos y final. La partida se guarda sola. |
+
+<div align="center">
+<img src="docs/img/version_final/menu_01_titulo.png" alt="Menú de título" width="49%">
+<img src="docs/img/version_final/menu_02_dificultad.png" alt="Elegir dificultad" width="49%">
+<br>
+<img src="docs/img/version_final/puzle_1_candado.png" alt="Puzle del candado" width="49%">
+<img src="docs/img/version_final/puzle_2_tuberias.png" alt="Puzle de tuberías" width="49%">
+<br>
+<img src="docs/img/version_final/puzle_7_engranajes.png" alt="Puzle de engranajes" width="49%">
+<img src="docs/img/version_final/puzle_10_espejos.png" alt="Puzle de espejos" width="49%">
+<br>
+<img src="docs/img/version_final/objetos_nuevos.png" alt="Objetos nuevos" width="49%">
+<img src="docs/img/version_final/menu_11_logros.png" alt="Logros" width="49%">
+<br>
+<img src="docs/img/version_final/trampas_00_dibujos.png" alt="Trampas y enemigos" width="100%"><br>
+<sub>Trampas y enemigos: sierra, láser, prensa, llamarada, escarabajo, dron y muelle.</sub>
+<br><br>
+<img src="docs/img/version_final/mundos_6.png" alt="Los 6 mundos" width="70%"><br>
+<sub>Los 6 mundos.</sub>
+</div>
+
+### Los 12 niveles
+
+| # | Nivel |
+|---|---|
+| 0 | Prólogo · El refugio y la estación |
+| 1 | Capítulo 1 · Bosc de les Arrels / Coves Humides |
+| 2 | Capítulo 1 · El invernadero de la estación |
+| 3 | Capítulo 2 · La cresta del viento |
+| 4 | Capítulo 2 · Mines de Cristall |
+| 5 | Capítulo 2 · Donde se volvió |
+| 6 | Capítulo 3 · Cim Glaçat |
+| 7 | Capítulo 3 · Batería crítica |
+| 8 | Capítulo 3 · El Nucli |
+| 9 | Capítulo 3 · Comunicaciones |
+| 10 | Capítulo 3 · La cúpula |
+| 11 | Final · La Sala de Control |
 
 ---
 
@@ -79,10 +137,12 @@ Robot de mantenimiento de la estación. Botas magnéticas, linterna y una bater�
 | Saltar | `Espacio` o `W` |
 | Trepar cuerdas y escaleras | `W` / `S` |
 | Cambiar entre Nil y Volt | `Q` |
-| Girar válvula (Nil) / usar terminal (Volt) / avanzar diálogo | `E` |
+| Girar válvula, usar terminal o consola, coger objetos, avanzar diálogo | `E` |
 | Invertir la gravedad (solo Volt) | `F` |
 | Encender la linterna (solo Volt) | `L` |
 | Reiniciar el nivel | `R` |
+| Pausa | `Esc` o `P` |
+| Mando | También se puede jugar con mando |
 
 ---
 
@@ -105,11 +165,13 @@ Lo que acciona uno abre el camino del otro. Los objetos se conectan con una **ca
 
 **Capítulo 1:** Volt apaga la valla eléctrica del bosque; Nil vacía la galería inundada de Volt; Nil deja una caja sobre una trampilla, Volt la abre y la caja cae sobre una placa de la cueva que abre la puerta de Volt; Volt enciende el generador que sube a Nil.
 
+**Niveles siguientes:** la pista de una consola está en el mundo del otro personaje, la llave que encuentra Nil viaja por un tubo neumático hasta la cerradura de Volt, y al final los dos abren a la vez la puerta doble de la Sala de Control.
+
 ---
 
 ## 🗺️ Niveles generados por código
 
-Los niveles **no se pintan a mano** con la Tile Palette: se escriben como texto en C# y el juego los construye al arrancar. Cada carácter es una casilla de 32×32 px.
+Los niveles **no se pintan a mano** con la Tile Palette: se escriben como texto en C# y el juego los construye al arrancar. Cada carácter es una casilla de 32×32 px. Los niveles 0 y 1 están escritos a mano en `LevelLibrary.cs`; los niveles 2 a 11 los escribe el script `Tools/niveles_finales.py` en `LevelLibraryFinal.cs`, a base de tramos (trampas, puzles, cuerdas…) que se encadenan.
 
 ```csharp
 // Assets/Scripts/Levels/LevelLibrary.cs (fragmento del Prólogo)
@@ -133,16 +195,24 @@ Cada nivel tiene además una **capa de cables** con las mismas medidas, donde un
 | `D` / `H` `:` | Compuerta o trampilla / montacargas y su recorrido (receptores) |
 | `c` | Cargador de batería de Volt (y su checkpoint) |
 | `^` `P` `e` | Pinchos, cuerda-péndulo, escalera |
+| `_` `u` `i` | Plataforma móvil, puente que se cae, estalactita |
+| `x` `l` `z` `j` `y` `q` | Sierra, láser, prensa, llamarada, enemigo (escarabajo o dron), muelle |
+| `Z` / `Q` | Consola de puzle en ventana / su pista (en el otro mundo) |
+| `K` → `Y`, `F` → `U` | Llave → cerradura, fusible → cuadro eléctrico |
+| `J` / `n` | Tubo neumático entre mundos / página del cuaderno |
 | `~` `w` `\|` `T` `L` … | Agua, cuerda, farol, cristales, tuberías, engranajes… (decoración) |
 
 La leyenda completa está en `LevelLegend.cs`. `LevelBuilder` coloca los tiles en las capas *Fondo*, *Suelo* (con colisión) y *Decoración*, pone los personajes, checkpoints, salida, diálogos, paredes y límites de cámara.
 
 <div align="center">
-<img src="Docs/niveles/prologo.png" alt="Nivel 0, Prólogo" width="100%"><br>
-<sub><b>Nivel 0 · Prólogo</b>: el bosque de Nil arriba y las cuevas de Volt abajo, con la solución numerada.</sub>
+<img src="docs/img/version_final/nivel_00.png" alt="Nivel 0, Prólogo" width="100%"><br>
+<sub><b>Nivel 0 · Prólogo</b>: el bosque de Nil arriba y las cuevas de Volt abajo (vista previa generada desde el código).</sub>
 <br><br>
-<img src="Docs/niveles/capitulo1.png" alt="Nivel 1, Capítulo 1" width="100%"><br>
-<sub><b>Nivel 1 · Capítulo 1</b></sub>
+<img src="docs/img/version_final/nivel_05.png" alt="Nivel 5" width="100%"><br>
+<sub><b>Nivel 5 · Donde se volvió</b></sub>
+<br><br>
+<img src="docs/img/version_final/nivel_11.png" alt="Nivel 11, Final" width="100%"><br>
+<sub><b>Nivel 11 · La Sala de Control</b></sub>
 </div>
 
 ---
@@ -161,19 +231,40 @@ SignalSource (abstracta)             SignalReceiver (abstracta)
  │   ├─ Lever     (solo Nil)          ├─ Lift  (montacargas)
  │   └─ Terminal  (solo Volt)         └─ DrainableWater
  ├─ PressurePlate
- └─ Crystal
+ ├─ Crystal
+ ├─ PuzzleConsole (abre un puzle en ventana)
+ └─ ItemLock      (cerradura / cuadro eléctrico)
+
+DynamicObject (abstracta)            PuzzleBase (abstracta)
+ ├─ MovingPlatform                    ├─ CodeLockPuzzle   (candado)
+ ├─ CrumblingPlatform                 ├─ PipesPuzzle      (tuberías)
+ ├─ FallingStalactite                 ├─ LightsPuzzle     (luces)
+ ├─ Spring        (muelle)            ├─ RadioPuzzle      (radio)
+ └─ DeadlyObject (abstracta)          ├─ MemoryPuzzle     (memoria)
+     ├─ SawBlade  (sierra)            ├─ SlidingPuzzle    (deslizante)
+     ├─ LaserBeam (láser)             ├─ GearsPuzzle      (engranajes)
+     ├─ Crusher   (prensa)            └─ MirrorsPuzzle    (espejos)
+     ├─ FireJet   (llamarada)
+     └─ Enemy (abstracta)            WorldInteractable (abstracta)
+         ├─ Beetle (escarabajo)       ├─ ItemPickup   (llave, fusible)
+         └─ Drone  (dron)             ├─ ClueBoard    (pista)
+                                      ├─ PneumaticTube
+CharacterTrigger (abstracta)          └─ NotebookPage
+ ├─ Checkpoint, LevelExit
+ ├─ Hazard, BatteryCharger           WorldTheme (abstracta) → 6 mundos
+                                     WorldArea<T> (genérica) → WaterZone, Climbable
 ```
 
 - **Herencia:** lo común (moverse, saltar, cuerdas, agua) está en `PlayerCharacter`; Nil y Volt solo añaden lo suyo.
 - **Abstracción:** las clases base son `abstract` y cada personaje declara sus habilidades con el enum `[Flags] CharacterAbility`.
-- **Polimorfismo:** el HUD pinta cualquier `CharacterResource`; interfaces `IInteractable`, `ISignalReceiver`, `IPushable`, `IDamageable`, `ILightReceiver` e `IInputSource`.
+- **Polimorfismo:** el HUD pinta cualquier `CharacterResource`; la ventana de puzles abre cualquier `PuzzleBase`; cada trampa decide cuándo mata con `IsDeadly`; interfaces `IInteractable`, `ISignalReceiver`, `IPushable`, `IDamageable`, `ILightReceiver`, `IEntryExit` e `IInputSource`.
 - **Encapsulamiento:** campos privados con propiedades de solo lectura; un `LevelDefinition` no se puede modificar después de crearlo.
 - **Prefabs:** `Assets/Resources/Prefabs`, creados por código (`PrefabFactory`) e instanciados por el `LevelBuilder`.
 
 ### ✅ Pruebas
 
-- `LevelSolver` recorre todos los estados de cada nivel y comprueba que tiene solución, que **ningún objeto sobra** y que **Nil y Volt se necesitan**.
-- Tests **EditMode** (flujo de niveles, prefabs, red de señales) y **PlayMode** (empujar cajas, placas, válvulas, montacargas) en *Window › General › Test Runner*.
+- `LevelSolver` recorre todos los estados de cada nivel y comprueba que tiene solución, que **ningún objeto sobra** y que **Nil y Volt se necesitan**. Los 12 niveles pasan.
+- Tests **EditMode** (flujo de niveles, arquitectura POO, puzles y seguridad: una partida guardada manipulada o dañada se corrige sola) y **PlayMode** (empujar cajas, placas, válvulas, montacargas) en *Window › General › Test Runner*.
 
 ---
 
@@ -194,9 +285,9 @@ Pixel art a 32 px por unidad, con cámara *Pixel Perfect* a 640×360. Dos juegos
 
 | Rama | Contenido |
 |---|---|
-| [`main`](../../tree/main) | **Versión actual del juego.** Proyecto de Unity 6.3 LTS completo: arquitectura POO, prefabs, puzles cooperativos, pruebas y pantalla 2560×1440. Usa esta. |
+| [`main`](../../tree/main) | **Versión actual del juego.** Proyecto de Unity 6.3 LTS completo: 12 niveles, 6 mundos, puzles en ventana, trampas, menús, dificultades, arquitectura POO y pruebas. Usa esta. |
 | [`upload/entre-dos-mons`](../../tree/upload/entre-dos-mons) | Primera subida del proyecto completo (niveles por código, paletas, escena). Ya fusionada en `main`. |
-| `claude/*` | Ramas de trabajo de cada cambio (mecánicas, diálogos, refactor POO, pantalla…). Todas fusionadas en `main` mediante pull requests. |
+| `claude/*` | Ramas de trabajo de cada cambio (mecánicas, diálogos, refactor POO, pantalla, versión final…). Fusionadas en `main` mediante pull requests. |
 
 ```mermaid
 gitGraph
@@ -210,6 +301,8 @@ gitGraph
     commit id: "Diálogos y fuentes"
     commit id: "Refactor POO y puzles"
     commit id: "Pantalla 2560x1440"
+    commit id: "Versión final: 12 niveles"
+    commit id: "Mundos, trampas y pruebas"
 ```
 
 > Para probar el juego tal y como está ahora, usa la rama `main`.
@@ -232,7 +325,9 @@ git clone https://github.com/CyrailJR11/Projecte-Intermodular-de-Desenvolupament
    - **3. Usar niveles por código**: monta el nivel a partir de `LevelLibrary`.
    - **4. Crear prefabs**: rehace los prefabs (se crean solos al abrir el proyecto).
    - **5. Validar niveles**: escribe en la Consola la solución de cada nivel.
-4. Pulsa ▶️ **Play**.
+4. Pulsa ▶️ **Play**. El juego empieza en el menú de título.
+
+> **Para probar un nivel sin pasar por los menús:** selecciona el objeto que tiene el `LevelBuilder` en la escena y desmarca **Show Menus** en el Inspector.
 
 ### 🖥️ Pantalla (2560×1440 y otras)
 
@@ -263,17 +358,23 @@ Assets/
 │   ├── Dialogues/    dialogos_es.json (guion de Nil y Volt)
 │   └── Prefabs/      Nil, Volt, Caja, Valvula, Terminal, PlacaPresion… (los crea el menú 4)
 ├── Scenes/           SampleScene (sin personajes fijos: el LevelBuilder los instancia)
-├── Tests/            EditMode (flujo de niveles) y PlayMode (físicas de cajas, placas, montacargas)
+├── Tests/            EditMode (niveles, arquitectura, puzles, seguridad) y PlayMode (cajas, placas, montacargas)
 └── Scripts/          ensamblado EntreDosMons.asmdef
-    ├── Core/         interfaces (IInteractable, ISignalReceiver, IPushable…), WorldMap, entrada
+    ├── Core/         interfaces, partida guardada, opciones, logros, medallas, mundos, entrada
     ├── Characters/   PlayerCharacter (abstracta) → NilCharacter / VoltCharacter, vidas, aire, batería
-    ├── Mechanics/    Signals/ (válvula, terminal, placa, cristal → compuerta, montacargas, desagüe), cajas…
-    ├── Levels/       LevelLibrary, LevelBuilder, Prefabs/ y Validation/ (solucionador automático)
+    ├── Mechanics/    Signals/, Items/ (llaves, fusibles, tubos, páginas), Traps.cs, plataformas móviles…
+    ├── Puzzles/      PuzzleWindow y los 8 puzles en ventana (Logic/)
+    ├── Levels/       LevelLibrary, LevelLibraryFinal, LevelBuilder, WorldThemes y Validation/ (solucionador)
+    ├── UI/           GameFlow (todos los menús), GameHUD, UIKit
+    ├── Audio/        efectos y música de cada mundo
     ├── Dialogue/     DialogueManager, DialogueUI, DialogueTrigger…
-    └── Player/       CharacterSwitcher, CameraFollow2D, GameInput…
+    └── Player/       CharacterSwitcher, CameraFollow2D, GameInput, MenuInput…
+
+Tools/                scripts de Python: niveles_finales.py (genera los niveles 2-11),
+                      musica_chiptune.py (música) y sprites_trampas.py (dibujos de las trampas)
 ```
 
-Vistas previas de los niveles con su solución: [`Docs/niveles/`](Docs/niveles).
+Vistas previas de la versión final: [`docs/img/version_final/`](docs/img/version_final). Las del Prólogo y el Capítulo 1 con su solución numerada: [`Docs/niveles/`](Docs/niveles).
 
 ---
 
@@ -291,12 +392,12 @@ Vistas previas de los niveles con su solución: [`Docs/niveles/`](Docs/niveles).
 
 <img src="docs/img/pc_pixel_studio.png" alt="PC Pixel Studio" width="120" align="right">
 
-Somos **Pablo Abad Ortega** y **Carlos Rodríguez**, un pequeño estudio indie de Girona. *Entre Dos Mundos* es nuestro Projecte Intermodular del **CFGS de Desarrollo de Aplicaciones Multiplataforma (DAM)**, curso 2026-2027.
+Somos **Pablo Abad Ortega** y **Carlos Rodriguez**, un pequeño estudio indie de Girona. *Entre Dos Mundos* es nuestro Projecte Intermodular del **CFGS de Desarrollo de Aplicaciones Multiplataforma (DAM)**, curso 2026-2027.
 
 | | Rol |
 |---|---|
 | **Pablo Abad Ortega** ([@pabloabaad25](https://github.com/pabloabaad25)) | Diseño, arte e interfaz |
-| **Carlos Rodríguez** ([@CyrailJR11](https://github.com/CyrailJR11)) | Programación, producción y sonido |
+| **Carlos Rodriguez** ([@CyrailJR11](https://github.com/CyrailJR11)) | Programación, producción y sonido |
 
 📸 Síguenos en Instagram: [@pcpixelstudio_oficial](https://www.instagram.com/pcpixelstudio_oficial/)<br>
 🕹️ Página del juego: [pabloabaad25.itch.io/entre-dos-mundos](https://pabloabaad25.itch.io/entre-dos-mundos)

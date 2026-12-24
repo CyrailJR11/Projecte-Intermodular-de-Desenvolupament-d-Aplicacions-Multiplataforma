@@ -26,6 +26,14 @@ namespace EntreDosMons.Tests
         [TestCase(PrefabIds.Door, typeof(Door))]
         [TestCase(PrefabIds.Lift, typeof(Lift))]
         [TestCase(PrefabIds.Charger, typeof(BatteryCharger))]
+        [TestCase(PrefabIds.Console, typeof(PuzzleConsole))]
+        [TestCase(PrefabIds.KeyLock, typeof(ItemLock))]
+        [TestCase(PrefabIds.FuseBox, typeof(ItemLock))]
+        [TestCase(PrefabIds.Key, typeof(ItemPickup))]
+        [TestCase(PrefabIds.Fuse, typeof(ItemPickup))]
+        [TestCase(PrefabIds.Clue, typeof(ClueBoard))]
+        [TestCase(PrefabIds.Tube, typeof(PneumaticTube))]
+        [TestCase(PrefabIds.Page, typeof(NotebookPage))]
         public void ElPrefabTieneSuComponente(string id, System.Type component)
         {
             GameObject prefab = Resources.Load<GameObject>(PrefabIds.Folder + "/" + id);

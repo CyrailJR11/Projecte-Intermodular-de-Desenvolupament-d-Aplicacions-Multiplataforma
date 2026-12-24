@@ -30,6 +30,22 @@ namespace EntreDosMons.Levels
         public const char SwingAnchor = 'P';   // anclaje de una cuerda-péndulo (solo Nil)
         public const char Ladder = 'e';        // escalera de madera (los dos)
         public const char OneWay = '-';        // plataforma de madera: se atraviesa desde abajo, abajo + saltar para bajar
+        // Elementos dinámicos (los crea el LevelBuilder como objetos que se mueven):
+        public const char MovingTrack = '_';   // recorrido de una plataforma móvil: va y viene de un extremo al otro
+        public const char Crumbling = 'u';     // plataforma que se derrumba poco después de pisarla (y vuelve a salir)
+        public const char Stalactite = 'i';    // estalactita del techo de la cueva: cae cuando alguien pasa debajo
+        // Trampas que matan (quitan una vida y devuelven al último punto de control). Todas van por turnos:
+        // se cruzan mirando el ritmo, así que el validador las trata como casillas por las que se puede pasar.
+        public const char SawTrack = 'x';      // recorrido de una sierra que rueda por el suelo, de un extremo a otro
+        public const char Laser = 'l';         // columna de láser: el emisor va arriba; se enciende y se apaga
+        public const char Crusher = 'z';       // prensa colgada: cae de golpe hasta el suelo y vuelve a subir
+        public const char FireJet = 'j';       // boquilla en el suelo que lanza una llamarada de 3 casillas
+        public const char EnemyPath = 'y';     // recorrido de un enemigo: escarabajo en el bosque (se puede pisar), dron en la estación
+        // Ayuda de movimiento:
+        public const char Spring = 'q';        // muelle: lanza muy alto (5 casillas) a quien lo pisa
+
+        // Casillas en las que se puede estar de pie como en una plataforma de madera (para el validador).
+        public static bool IsPlatform(char c) => c == OneWay || c == MovingTrack || c == Crumbling;
 
         // ---------- Objetos con función (prefabs) ----------
         public const char Box = 'X';           // caja de madera: solo Nil tiene fuerza para empujarla
@@ -44,6 +60,20 @@ namespace EntreDosMons.Levels
         public const char Lift = 'H';          // montacargas: posición de abajo; ':' encima marca el recorrido hasta arriba
         public const char LiftPath = ':';      // recorrido del montacargas (vacío)
         // El agua ('~' 'w') también puede ser receptor: si tiene cable, se vacía cuando el canal se activa.
+
+        // ---------- Versión final: puzles, pistas, objetos e inventario ----------
+        // Fuentes nuevas (también encienden un canal):
+        public const char PuzzleConsole = 'Z'; // consola de puzle: abre una ventana con un puzle (candado, tuberías...)
+        public const char KeyLock = 'Y';       // cerradura vieja: se abre con una llave 'K' (si la llave está en el otro mundo, va por el tubo 'J')
+        public const char FuseBox = 'U';       // cuadro eléctrico: se enciende con un fusible 'F' (si el fusible está en el otro mundo, va por el tubo 'J')
+        // Objetos que se cogen con E (van al inventario del personaje):
+        public const char KeyItem = 'K';       // llave oxidada
+        public const char FuseItem = 'F';      // fusible de la estación
+        // Ayudas:
+        public const char Clue = 'Q';          // pista (pizarra, nota o pantalla): la misma letra de cable que su consola 'Z'
+        public const char Tube = 'J';          // tubo neumático: dos 'J' con la misma letra de cable (una en cada mundo)
+                                               // mandan objetos de un mundo al otro
+        public const char Page = 'n';          // página perdida del cuaderno de papá (coleccionable, opcional)
 
         // ---------- Tiles de los objetos (los busca el LevelBuilder por nombre) ----------
         public const string SpikesExterior = "ext_punxes";
@@ -92,7 +122,13 @@ namespace EntreDosMons.Levels
         }
 
         public static bool IsWater(char c) => c == WaterSurface || c == WaterFill;
-        public static bool IsSignalSource(char c) => c == Lever || c == Terminal || c == Plate || c == Crystal;
+        public static bool IsSignalSource(char c) => c == Lever || c == Terminal || c == Plate || c == Crystal
+            || c == PuzzleConsole || c == KeyLock || c == FuseBox;
+        public static bool IsItem(char c) => c == KeyItem || c == FuseItem;
+        // Qué objeto abre cada cerradura ('Y' → llave, 'U' → fusible).
+        public static char ItemFor(char lockKind) => lockKind == KeyLock ? KeyItem : lockKind == FuseBox ? FuseItem : '\0';
+        // Casillas que llevan cable pero no son ni fuentes ni receptores (pistas y tubos).
+        public static bool IsWiredHelper(char c) => c == Clue || c == Tube;
         public static bool IsSignalReceiver(char c) => c == Door || c == Lift || IsWater(c);
         public static bool IsDialogue(char c) => c >= '1' && c <= '9';
     }

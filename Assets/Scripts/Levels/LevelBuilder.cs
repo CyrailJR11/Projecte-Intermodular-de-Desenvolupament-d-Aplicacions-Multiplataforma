@@ -5,6 +5,7 @@ using UnityEngine.Tilemaps;
 using EntreDosMons.Dialogue;
 using EntreDosMons.Levels.Validation;
 using EntreDosMons.Mechanics;
+using EntreDosMons.Puzzles;
 using EntreDosMons.UI;
 
 namespace EntreDosMons.Levels
@@ -35,6 +36,8 @@ namespace EntreDosMons.Levels
         [Tooltip("Número del nivel con el que empieza la partida (0 = Prólogo).")]
         [SerializeField] int startLevel;
         [SerializeField] bool createLights = true;
+        [Tooltip("Enseña el menú principal al darle a Play (desmárcalo para probar un nivel directamente).")]
+        [SerializeField] bool showMenus = true;
 
         public int CurrentLevel { get; private set; }
         public LevelDefinition Current => LevelLibrary.Levels[CurrentLevel];
@@ -56,16 +59,26 @@ namespace EntreDosMons.Levels
         Transform generated;
         LevelModel model;
         bool changingLevel;
+        int pageIndex;
+
+        // Se avisa al terminar el último nivel (lo escucha GameFlow para enseñar el final).
+        public static event System.Action GameFinished;
 
         void Start()
         {
             SetupGameplay();
             Build(startLevel);
+            if (showMenus) GameFlow.Ensure(this);
         }
 
         void Update()
         {
-            if (GameInput.RestartPressed() && !DialogueManager.IsCinematicPlaying)
+            // El reloj del nivel corre mientras se juega (también con una ventana de puzle abierta: pensar cuenta),
+            // pero no en los menús de pausa ni en la pantalla de resultados.
+            if (Application.isPlaying && (GameFlow.Instance == null || GameFlow.Instance.Current == GameFlow.State.Playing))
+                LevelRun.Tick(Time.unscaledDeltaTime);
+
+            if (GameInput.RestartPressed() && !DialogueManager.IsCinematicPlaying && !PuzzleWindow.IsOpen && Time.timeScale > 0f)
             {
                 GameHUD.Say("Reiniciando el nivel...", 1f);
                 RestartLevel();
@@ -74,8 +87,13 @@ namespace EntreDosMons.Levels
 
         public void NextLevel()
         {
-            if (CurrentLevel + 1 < LevelLibrary.Levels.Length) Build(CurrentLevel + 1);
-            else GameHUD.Say("¡Fin de la demo! Nil y Volt lo han conseguido juntos.", 5f);
+            if (CurrentLevel + 1 < LevelLibrary.Levels.Length)
+            {
+                SaveSystem.ReachLevel(CurrentLevel + 1);
+                Build(CurrentLevel + 1);
+            }
+            else if (GameFinished != null) GameFinished.Invoke();   // el final (GameFlow)
+            else GameHUD.Say("¡Fin! Nil y Volt lo han conseguido juntos.", 5f);
         }
 
         // Al quedarse sin vidas o al pulsar R: el mismo nivel desde el principio.
@@ -95,8 +113,13 @@ namespace EntreDosMons.Levels
                 return;
             }
             changingLevel = true;
-            NextLevel();
+            LevelResult result = LevelRun.Finish();
+            if (LevelCompleted != null) LevelCompleted.Invoke(result);   // GameFlow enseña los resultados y luego llama a NextLevel
+            else NextLevel();
         }
+
+        // Al terminar un nivel (los dos han llegado): tiempo, muertes y medalla.
+        public static event System.Action<LevelResult> LevelCompleted;
 
         // Clic derecho en el componente > "Construir nivel" para verlo sin darle a Play.
         [ContextMenu("Construir nivel")]
@@ -108,6 +131,7 @@ namespace EntreDosMons.Levels
         {
             if (FindAnyObjectByType<GameHUD>() == null) new GameObject("HUD").AddComponent<GameHUD>();
             if (GetComponent<LevelLighting>() == null) gameObject.AddComponent<LevelLighting>();
+            if (FindAnyObjectByType<GameMusic>() == null) new GameObject("Musica").AddComponent<GameMusic>();
             if (FindAnyObjectByType<CharacterSwitcher>() == null) new GameObject("Cambio de personaje").AddComponent<CharacterSwitcher>();
 
             // Diálogos: gestor + panel creado por código (si no habéis montado un DialogueUI con TextMeshPro).
@@ -135,14 +159,25 @@ namespace EntreDosMons.Levels
             characters.Clear();
             arrived.Clear();
             changingLevel = false;
+            pageIndex = 0;
+            PneumaticTube.SpawnItem = (item, position) =>
+                Spawn(item == LevelLegend.FuseItem ? PrefabIds.Fuse : PrefabIds.Key, position);
 
             PlaceTilesAndObjects(level);
             CreateSignalObjects();
             CreateWater(level);
             CreateClimbables(level);
+            // El mundo del nivel (cielo, horizonte, colores, partículas, luz y música): ver WorldThemes.cs.
+            WorldThemeView.Apply(WorldThemes.Use(level.Zone), generated, level.Width, level.Height, model.CaveTop,
+                ground, decoration, background, oneWay);
             CreateBorders(level.Width, level.Height);
             FitCamera(level.Width, level.Height);
-            if (Application.isPlaying) StartCharacters();
+            if (Application.isPlaying)
+            {
+                LevelRun.Begin(CurrentLevel);   // cronómetro y muertes del nivel (medallas)
+                StartCharacters();
+                GameHUD.Say(level.Name, 3.5f);
+            }
             Debug.Log($"Entre Dos Mons: nivel {CurrentLevel} construido ({level.Name}, {level.Width}×{level.Height}).");
         }
 
@@ -191,6 +226,32 @@ namespace EntreDosMons.Levels
                     decoration.SetTile(cell, Find("ext_corda_ancoratge"));
                     break;
                 case LevelLegend.Spikes: CreateSpikes(level, x, row, cell, center); break;
+                case LevelLegend.MovingTrack:
+                case LevelLegend.Crumbling:
+                case LevelLegend.Stalactite:
+                    CreateDynamic(level, c, x, row, center); break;
+                case LevelLegend.SawTrack:
+                case LevelLegend.Laser:
+                case LevelLegend.Crusher:
+                case LevelLegend.FireJet:
+                case LevelLegend.EnemyPath:
+                case LevelLegend.Spring:
+                    CreateTrap(level, c, x, row, center); break;
+                case LevelLegend.KeyItem: Spawn(PrefabIds.Key, center); break;
+                case LevelLegend.FuseItem: Spawn(PrefabIds.Fuse, center); break;
+                case LevelLegend.Clue: Spawn(PrefabIds.Clue, center).GetComponent<ClueBoard>().Connect(level.WireAt(x, row)); break;
+                case LevelLegend.Tube: Spawn(PrefabIds.Tube, center).GetComponent<PneumaticTube>().Connect(level.WireAt(x, row)); break;
+                case LevelLegend.Page:
+                {
+                    // Las páginas ya encontradas en esta partida no vuelven a salir.
+                    int index = pageIndex++;
+                    if (Application.isPlaying && SaveSystem.HasPage(NotebookPages.Id(CurrentLevel, index))) break;
+                    Spawn(PrefabIds.Page, center).GetComponent<NotebookPage>().Setup(CurrentLevel, index);
+                    break;
+                }
+                case LevelLegend.PuzzleConsole:
+                case LevelLegend.KeyLock:
+                case LevelLegend.FuseBox:
                 case LevelLegend.Door:
                 case LevelLegend.Lift:
                 case LevelLegend.Lever:
@@ -226,10 +287,25 @@ namespace EntreDosMons.Levels
         {
             foreach (LevelModel.Source s in model.Sources)
             {
-                string id = s.Kind == LevelLegend.Lever ? PrefabIds.Lever
-                    : s.Kind == LevelLegend.Terminal ? PrefabIds.Terminal
-                    : s.Kind == LevelLegend.Plate ? PrefabIds.Plate : PrefabIds.Crystal;
-                Spawn(id, CenterOf(s.X, s.Row)).GetComponent<SignalSource>().Connect(s.Channel);
+                string id;
+                switch (s.Kind)
+                {
+                    case LevelLegend.Lever: id = PrefabIds.Lever; break;
+                    case LevelLegend.Terminal: id = PrefabIds.Terminal; break;
+                    case LevelLegend.Plate: id = PrefabIds.Plate; break;
+                    case LevelLegend.PuzzleConsole: id = PrefabIds.Console; break;
+                    case LevelLegend.KeyLock: id = PrefabIds.KeyLock; break;
+                    case LevelLegend.FuseBox: id = PrefabIds.FuseBox; break;
+                    default: id = PrefabIds.Crystal; break;
+                }
+                GameObject go = Spawn(id, CenterOf(s.X, s.Row));
+                go.GetComponent<SignalSource>().Connect(s.Channel);
+                if (s.Kind == LevelLegend.PuzzleConsole)
+                {
+                    if (!Current.TryGetPuzzle(s.Channel, out PuzzleSpot spot))
+                        spot = new PuzzleSpot(s.Channel, PuzzleKind.Candado, "Consola", "");
+                    go.GetComponent<PuzzleConsole>().Setup(spot, CurrentLevel);
+                }
             }
 
             foreach (LevelModel.Receiver r in model.Receivers)
@@ -278,6 +354,128 @@ namespace EntreDosMons.Levels
             bool hanging = IsSolid(level.At(x, row - 1)) && !IsSolid(level.At(x, row + 1));
             if (hanging) decoration.SetTransformMatrix(cell, Matrix4x4.Rotate(Quaternion.Euler(0f, 0f, 180f)));
             Spawn(PrefabIds.Spikes, center + new Vector3(0f, hanging ? 0.25f : -0.25f, 0f));
+        }
+
+        // Elementos dinámicos ('_' 'u' 'i'). [POO · Polimorfismo] Los tres son un DynamicObject; aquí solo
+        // se elige la subclase y su aspecto según el mundo.
+        void CreateDynamic(LevelDefinition level, char c, int x, int row, Vector3 center)
+        {
+            bool cave = model.WorldOf(row) == World.Cueva;
+            string line = level.Map[row];
+            if (c == LevelLegend.MovingTrack && x > 0 && line[x - 1] == c) return;   // solo una plataforma por recorrido
+            var go = new GameObject(c == LevelLegend.MovingTrack ? "Plataforma movil" : c == LevelLegend.Crumbling ? "Plataforma fragil" : "Estalactita");
+            go.transform.SetParent(generated, false);
+            int layer = ground.gameObject.layer;
+            switch (c)
+            {
+                case LevelLegend.MovingTrack:
+                {
+                    int end = x;
+                    while (end + 1 < line.Length && line[end + 1] == c) end++;
+                    float top = center.y + 0.3f;
+                    go.transform.position = new Vector3(center.x + 0.5f, top, 0f);
+                    var platform = go.AddComponent<MovingPlatform>();
+                    platform.Setup(SpriteOf(cave ? "cova_plataforma_metall" : "ext_plataforma_fusta_mig"), new Vector2(2f, 0.4f), layer);
+                    platform.Route(center.x + 0.5f, CenterOf(end, row).x - 0.5f);
+                    break;
+                }
+                case LevelLegend.Crumbling:
+                    go.transform.position = center + new Vector3(0f, 0.3f, 0f);
+                    go.AddComponent<CrumblingPlatform>().Setup(SpriteOf(cave ? "cova_roca_molsa" : "ext_bloc_pedra"), new Vector2(1f, 0.4f), layer);
+                    break;
+                default:
+                    go.transform.position = center;
+                    go.AddComponent<FallingStalactite>().Setup(SpriteOf("cova_estalactita"), Vector2.one, layer);
+                    break;
+            }
+        }
+
+        // Trampas que matan, enemigos y muelles (Mechanics/Traps.cs). Los recorridos ('x' 'y') y las columnas ('l')
+        // ocupan varias casillas: el objeto se crea solo en la primera.
+        void CreateTrap(LevelDefinition level, char c, int x, int row, Vector3 center)
+        {
+            bool cave = model.WorldOf(row) == World.Cueva;
+            string line = level.Map[row];
+            bool run = c == LevelLegend.SawTrack || c == LevelLegend.EnemyPath;
+            if (run && x > 0 && line[x - 1] == c) return;
+            if (c == LevelLegend.Laser && row > 0 && level.Map[row - 1][x] == c) return;
+            int layer = ground.gameObject.layer;
+            float offset = Mathf.Repeat(x * 0.37f, 1f);   // cada trampa con su ritmo
+            int end = x;
+            if (run) while (end + 1 < line.Length && line[end + 1] == c) end++;
+            float left = center.x, right = CenterOf(end, row).x;
+
+            var go = new GameObject(c.ToString());
+            go.transform.SetParent(generated, false);
+            go.transform.position = center;
+            switch (c)
+            {
+                case LevelLegend.SawTrack:
+                {
+                    go.name = "Sierra";
+                    var saw = go.AddComponent<SawBlade>();
+                    saw.Setup(SpriteOf("trampa_serra"), new Vector2(0.9f, 0.9f), layer);
+                    saw.Route(left, right, offset);
+                    break;
+                }
+                case LevelLegend.Laser:
+                {
+                    int bottom = row;
+                    while (bottom + 1 < level.Height && level.Map[bottom + 1][x] == c) bottom++;
+                    int length = bottom - row + 1;
+                    go.name = "Laser";
+                    go.transform.position = (center + CenterOf(x, bottom)) / 2f;
+                    var laser = go.AddComponent<LaserBeam>();
+                    laser.Setup(null, new Vector2(0.3f, length), layer);
+                    laser.Beam(SpriteOf("trampa_laser_emissor"), SpriteOf("trampa_laser_raig"), length, offset * 3f);
+                    break;
+                }
+                case LevelLegend.Crusher:
+                {
+                    int floor = row + 1;   // baja hasta justo encima del suelo
+                    while (floor < level.Height && !LevelLegend.IsSolidTerrain(level.Map[floor][x]) && level.Map[floor][x] != LevelLegend.Spikes) floor++;
+                    go.name = "Prensa";
+                    var crusher = go.AddComponent<Crusher>();
+                    crusher.Setup(SpriteOf("trampa_premsa"), Vector2.one, layer);
+                    crusher.Travel(floor - 1 - row, SpriteOf("trampa_premsa_barra"), offset * 2f);
+                    break;
+                }
+                case LevelLegend.FireJet:
+                {
+                    go.name = "Llamarada";
+                    var jet = go.AddComponent<FireJet>();
+                    jet.Setup(SpriteOf("trampa_foc_bec"), Vector2.one, layer);
+                    jet.Fire(new[] { SpriteOf("trampa_foc_flama"), SpriteOf("trampa_foc_flama_1") }, offset * 3f);
+                    break;
+                }
+                case LevelLegend.EnemyPath:
+                {
+                    Enemy enemy;
+                    if (cave)
+                    {
+                        go.name = "Dron";
+                        enemy = go.AddComponent<Drone>();
+                        enemy.Setup(SpriteOf("enemic_dron_0"), new Vector2(0.9f, 0.9f), layer);
+                        enemy.Patrol(left, right, new[] { SpriteOf("enemic_dron_0"), SpriteOf("enemic_dron_1") }, offset);
+                    }
+                    else
+                    {
+                        go.name = "Escarabajo";
+                        enemy = go.AddComponent<Beetle>();
+                        enemy.Setup(SpriteOf("enemic_escarabat_0"), new Vector2(0.9f, 0.9f), layer);
+                        enemy.Patrol(left, right, new[] { SpriteOf("enemic_escarabat_0"), SpriteOf("enemic_escarabat_1") }, offset);
+                    }
+                    break;
+                }
+                default:
+                {
+                    go.name = "Muelle";
+                    var spring = go.AddComponent<Spring>();
+                    spring.Setup(SpriteOf("obj_molla"), Vector2.one, layer);
+                    spring.Sprites(SpriteOf("obj_molla"), SpriteOf("obj_molla_premuda"));
+                    break;
+                }
+            }
         }
 
         // Agua: un rectángulo por cada tramo horizontal de '~' / 'w'. Si el agua tiene cable, todos sus tramos
