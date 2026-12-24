@@ -38,7 +38,7 @@ namespace EntreDosMons.Levels.Validation
     // decoración está en un sitio coherente. Lo usan los tests EditMode y el menú Entre Dos Mons > Validar niveles.
     public static class LevelValidator
     {
-        const string Known = ".NVCE^~w|TPe-XcpGokDH:=#BLafRmMbvhtgrZYUKFQJn_ui";
+        const string Known = ".NVCE^~w|TPe-XcpGokDH:=#BLafRmMbvhtgrZYUKFQJn_uixlzjyq";
 
         public static List<ValidationReport> ValidateAll()
         {

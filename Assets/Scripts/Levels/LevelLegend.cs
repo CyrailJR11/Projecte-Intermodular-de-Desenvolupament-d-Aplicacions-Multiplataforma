@@ -34,6 +34,15 @@ namespace EntreDosMons.Levels
         public const char MovingTrack = '_';   // recorrido de una plataforma móvil: va y viene de un extremo al otro
         public const char Crumbling = 'u';     // plataforma que se derrumba poco después de pisarla (y vuelve a salir)
         public const char Stalactite = 'i';    // estalactita del techo de la cueva: cae cuando alguien pasa debajo
+        // Trampas que matan (quitan una vida y devuelven al último punto de control). Todas van por turnos:
+        // se cruzan mirando el ritmo, así que el validador las trata como casillas por las que se puede pasar.
+        public const char SawTrack = 'x';      // recorrido de una sierra que rueda por el suelo, de un extremo a otro
+        public const char Laser = 'l';         // columna de láser: el emisor va arriba; se enciende y se apaga
+        public const char Crusher = 'z';       // prensa colgada: cae de golpe hasta el suelo y vuelve a subir
+        public const char FireJet = 'j';       // boquilla en el suelo que lanza una llamarada de 3 casillas
+        public const char EnemyPath = 'y';     // recorrido de un enemigo: escarabajo en el bosque (se puede pisar), dron en la estación
+        // Ayuda de movimiento:
+        public const char Spring = 'q';        // muelle: lanza muy alto (5 casillas) a quien lo pisa
 
         // Casillas en las que se puede estar de pie como en una plataforma de madera (para el validador).
         public static bool IsPlatform(char c) => c == OneWay || c == MovingTrack || c == Crumbling;

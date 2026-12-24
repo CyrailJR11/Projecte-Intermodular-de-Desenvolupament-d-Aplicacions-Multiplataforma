@@ -230,6 +230,13 @@ namespace EntreDosMons.Levels
                 case LevelLegend.Crumbling:
                 case LevelLegend.Stalactite:
                     CreateDynamic(level, c, x, row, center); break;
+                case LevelLegend.SawTrack:
+                case LevelLegend.Laser:
+                case LevelLegend.Crusher:
+                case LevelLegend.FireJet:
+                case LevelLegend.EnemyPath:
+                case LevelLegend.Spring:
+                    CreateTrap(level, c, x, row, center); break;
                 case LevelLegend.KeyItem: Spawn(PrefabIds.Key, center); break;
                 case LevelLegend.FuseItem: Spawn(PrefabIds.Fuse, center); break;
                 case LevelLegend.Clue: Spawn(PrefabIds.Clue, center).GetComponent<ClueBoard>().Connect(level.WireAt(x, row)); break;
@@ -380,6 +387,94 @@ namespace EntreDosMons.Levels
                     go.transform.position = center;
                     go.AddComponent<FallingStalactite>().Setup(SpriteOf("cova_estalactita"), Vector2.one, layer);
                     break;
+            }
+        }
+
+        // Trampas que matan, enemigos y muelles (Mechanics/Traps.cs). Los recorridos ('x' 'y') y las columnas ('l')
+        // ocupan varias casillas: el objeto se crea solo en la primera.
+        void CreateTrap(LevelDefinition level, char c, int x, int row, Vector3 center)
+        {
+            bool cave = model.WorldOf(row) == World.Cueva;
+            string line = level.Map[row];
+            bool run = c == LevelLegend.SawTrack || c == LevelLegend.EnemyPath;
+            if (run && x > 0 && line[x - 1] == c) return;
+            if (c == LevelLegend.Laser && row > 0 && level.Map[row - 1][x] == c) return;
+            int layer = ground.gameObject.layer;
+            float offset = Mathf.Repeat(x * 0.37f, 1f);   // cada trampa con su ritmo
+            int end = x;
+            if (run) while (end + 1 < line.Length && line[end + 1] == c) end++;
+            float left = center.x, right = CenterOf(end, row).x;
+
+            var go = new GameObject(c.ToString());
+            go.transform.SetParent(generated, false);
+            go.transform.position = center;
+            switch (c)
+            {
+                case LevelLegend.SawTrack:
+                {
+                    go.name = "Sierra";
+                    var saw = go.AddComponent<SawBlade>();
+                    saw.Setup(SpriteOf("trampa_serra"), new Vector2(0.9f, 0.9f), layer);
+                    saw.Route(left, right, offset);
+                    break;
+                }
+                case LevelLegend.Laser:
+                {
+                    int bottom = row;
+                    while (bottom + 1 < level.Height && level.Map[bottom + 1][x] == c) bottom++;
+                    int length = bottom - row + 1;
+                    go.name = "Laser";
+                    go.transform.position = (center + CenterOf(x, bottom)) / 2f;
+                    var laser = go.AddComponent<LaserBeam>();
+                    laser.Setup(null, new Vector2(0.3f, length), layer);
+                    laser.Beam(SpriteOf("trampa_laser_emissor"), SpriteOf("trampa_laser_raig"), length, offset * 3f);
+                    break;
+                }
+                case LevelLegend.Crusher:
+                {
+                    int floor = row + 1;   // baja hasta justo encima del suelo
+                    while (floor < level.Height && !LevelLegend.IsSolidTerrain(level.Map[floor][x]) && level.Map[floor][x] != LevelLegend.Spikes) floor++;
+                    go.name = "Prensa";
+                    var crusher = go.AddComponent<Crusher>();
+                    crusher.Setup(SpriteOf("trampa_premsa"), Vector2.one, layer);
+                    crusher.Travel(floor - 1 - row, SpriteOf("trampa_premsa_barra"), offset * 2f);
+                    break;
+                }
+                case LevelLegend.FireJet:
+                {
+                    go.name = "Llamarada";
+                    var jet = go.AddComponent<FireJet>();
+                    jet.Setup(SpriteOf("trampa_foc_bec"), Vector2.one, layer);
+                    jet.Fire(new[] { SpriteOf("trampa_foc_flama"), SpriteOf("trampa_foc_flama_1") }, offset * 3f);
+                    break;
+                }
+                case LevelLegend.EnemyPath:
+                {
+                    Enemy enemy;
+                    if (cave)
+                    {
+                        go.name = "Dron";
+                        enemy = go.AddComponent<Drone>();
+                        enemy.Setup(SpriteOf("enemic_dron_0"), new Vector2(0.9f, 0.9f), layer);
+                        enemy.Patrol(left, right, new[] { SpriteOf("enemic_dron_0"), SpriteOf("enemic_dron_1") }, offset);
+                    }
+                    else
+                    {
+                        go.name = "Escarabajo";
+                        enemy = go.AddComponent<Beetle>();
+                        enemy.Setup(SpriteOf("enemic_escarabat_0"), new Vector2(0.9f, 0.9f), layer);
+                        enemy.Patrol(left, right, new[] { SpriteOf("enemic_escarabat_0"), SpriteOf("enemic_escarabat_1") }, offset);
+                    }
+                    break;
+                }
+                default:
+                {
+                    go.name = "Muelle";
+                    var spring = go.AddComponent<Spring>();
+                    spring.Setup(SpriteOf("obj_molla"), Vector2.one, layer);
+                    spring.Sprites(SpriteOf("obj_molla"), SpriteOf("obj_molla_premuda"));
+                    break;
+                }
             }
         }
 

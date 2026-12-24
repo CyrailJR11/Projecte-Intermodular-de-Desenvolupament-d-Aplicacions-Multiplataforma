@@ -43,7 +43,7 @@ namespace EntreDosMons
         void Illuminate(PlayerCharacter source, float deltaTime);
     }
 
-    public enum DamageType { Pinchos, Ahogado, Cortocircuito, Caida }
+    public enum DamageType { Pinchos, Ahogado, Cortocircuito, Caida, Trampa, Enemigo }
 
     // Habilidades de cada personaje. [Flags] permite combinarlas: Nil = Nadar | Trepar | ...
     // Las comprueban los objetos para saber si un personaje puede usarlos (palanca → FuerzaManual, etc.).

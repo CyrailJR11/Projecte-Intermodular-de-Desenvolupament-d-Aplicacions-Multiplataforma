@@ -87,7 +87,8 @@ namespace EntreDosMons.UI
         {
             if (who.Lives <= 0) return;
             string cause = type == DamageType.Pinchos ? "pinchos" : type == DamageType.Ahogado ? "sin aire"
-                : type == DamageType.Cortocircuito ? "cortocircuito" : "fuera de su mundo";
+                : type == DamageType.Cortocircuito ? "cortocircuito" : type == DamageType.Trampa ? "trampa"
+                : type == DamageType.Enemigo ? "enemigo" : "fuera de su mundo";
             ShowMessage($"{who.Character.DisplayName}: -1 vida ({cause})", 1.5f);
         }
 

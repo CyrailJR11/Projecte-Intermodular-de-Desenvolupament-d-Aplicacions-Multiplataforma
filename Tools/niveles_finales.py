@@ -617,6 +617,43 @@ def v_charger(L, x, f):
     L.put(x + 1, f - 1, 'c'); return 3
 
 
+# ---- trampas que matan, enemigos y muelles (Mechanics/Traps.cs) ----
+# Bosque (Nil)
+def n_saws(L, x, f):               # sierra que rueda por el suelo: hay que saltarla a tiempo
+    L.put(x + 1, f - 1, 'xxxxxx'); return 8
+
+def n_fire(L, x, f):               # boquillas de fuego: pasar cuando se apagan
+    L.put(x + 1, f - 1, 'j...j...j'); return 11
+
+def n_crusher(L, x, f):            # prensas colgadas de una viga: tiemblan y caen
+    L.put(x + 1, f - 5, 'BBBBBBB')
+    L.put(x + 2, f - 4, 'z').put(x + 5, f - 4, 'z'); return 9
+
+def n_beetle(L, x, f):             # escarabajo que patrulla: se le pisa la cabeza o se salta
+    L.put(x + 1, f - 1, 'yyyyyyy'); return 9
+
+def n_spring(L, x, f):             # muro alto: solo se sube con el muelle
+    L.put(x + 2, f - 1, 'q').rect(x + 3, x + 4, f - 4, f - 1, 'B'); return 7
+
+
+# Estación (Volt)
+def v_lasers(L, x, f):             # láseres de techo a suelo: pasar cuando se apagan
+    L.vput(x + 2, 13, 'l' * (f - 13)).vput(x + 5, 13, 'l' * (f - 13)); return 8
+
+def v_saw(L, x, f):                # sierra por el suelo (o se pasa por el techo... si no hay pinchos)
+    L.put(x + 1, f - 1, 'xxxxxx').put(x + 1, 13, '^^^^^^'); return 8
+
+def v_crusher(L, x, f):            # prensas que bajan del techo hasta el suelo
+    L.put(x + 2, 13, 'z').put(x + 5, 13, 'z'); return 8
+
+def v_drone(L, x, f):              # dron que vuela de un lado a otro, subiendo y bajando
+    L.put(x + 1, f - 2, 'yyyyyyy'); return 9
+
+
+NIL_TRAPS = [n_saws, n_beetle, n_fire, n_spring, n_crusher]
+VOLT_TRAPS = [v_lasers, v_drone, v_saw, v_crusher]
+
+
 NIL_SETS = {
     'bosque':  [n_spike_gap, n_pool, n_crumble, n_stairs, n_moving],
     'cresta':  [n_rope, n_spike_gap, n_moving, n_crumble, n_stairs],
@@ -660,9 +697,9 @@ def draw_row(L, x, pieces, floor_of):
     return x
 
 
-def find_clean(L, lo, hi, prefer):
+def find_clean(L, lo, hi, prefer, ok=None):
     cands = [x for x in range(max(lo, 2), min(hi, L.w - 1))
-             if standard_column(L, x - 1) and not crosses(L, x)]
+             if standard_column(L, x - 1) and not crosses(L, x) and (ok is None or ok(x))]
     if not cands:
         raise SystemExit('No hay sitio para insertar un tramo en ' + L.name)
     return min(cands, key=lambda x: abs(x - prefer))
@@ -711,9 +748,27 @@ def add_courses(L, index, gate_kind, exit_window=26):
     L.channel('t', "Palanca de Nil → abre la última compuerta de Volt")
 
 
+def add_traps(L, index, where, count, hi=None):
+    """Tramo de trampas: punto de control y cargador al principio, luego `count` piezas peligrosas en cada mundo."""
+    pick = lambda lst, k: lst[(index + k) % len(lst)]
+    nil = [n_checkpoint] + [pick(NIL_TRAPS, k) for k in range(count)]
+    volt = [v_charger] + [pick(VOLT_TRAPS, k) for k in range(count)]
+    n = max(measure(nil), measure(volt)) + 2
+    # Sin puertas ni objetos importantes justo después: desde lo alto del muro del muelle se podría saltar una puerta.
+    clear = lambda x: not any(L.g[r][c] in 'DH:' for r in range(0, 9) for c in range(x, min(x + 12, L.w)))
+    x = find_clean(L, 8, hi if hi is not None else exit_col(L) - 4, int(L.w * where), clear)
+    insert_cols(L, x, n)
+    draw_row(L, x, nil, nil_floor)
+    draw_row(L, x, volt, cave_floor)
+    return x
+
+
 GATES = ['terminal', 'espejos', 'espejos', 'terminal', 'espejos', 'terminal', 'espejos', 'terminal', 'espejos', 'espejos']
 for i, lv in enumerate(LEVELS):
     add_courses(lv, i, GATES[i])
+    gate = exit_col(lv) - 40          # el tramo de la puerta doble queda a la derecha: no se toca
+    add_traps(lv, i, 0.22, 2, hi=gate)
+    add_traps(lv, i + 2, 0.68, 3, hi=exit_col(lv) - 40)
 
 
 def write(path):

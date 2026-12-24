@@ -22,6 +22,7 @@ namespace EntreDosMons.Levels.Validation
         {
             public int JumpHeight = 2;          // casillas que sube un salto normal
             public int ClimbJumpHeight = 1;     // saltando desde una cuerda o escalera
+            public int SpringJumpHeight = 5;    // encima de un muelle 'q'
             public int MaxHorizontalJump = 4;   // distancia para caer a la misma altura (hueco de 3)
             public int MaxStates = 60000;
             public readonly HashSet<int> DisabledSources = new HashSet<int>();     // nunca se activan
@@ -107,7 +108,7 @@ namespace EntreDosMons.Levels.Validation
 
         readonly LevelModel m;
         readonly Options opt;
-        readonly bool[] terrain, oneWay, spikes, ladder, rope, waterStatic;
+        readonly bool[] terrain, oneWay, spikes, ladder, rope, waterStatic, spring;
         readonly int[] boxStart;
 
         public LevelSolver(LevelModel model, Options options = null)
@@ -116,7 +117,7 @@ namespace EntreDosMons.Levels.Validation
             opt = options ?? new Options();
             int n = m.W * m.H;
             terrain = new bool[n]; oneWay = new bool[n]; spikes = new bool[n];
-            ladder = new bool[n]; rope = new bool[n]; waterStatic = new bool[n];
+            ladder = new bool[n]; rope = new bool[n]; waterStatic = new bool[n]; spring = new bool[n];
             for (int i = 0; i < n; i++)
             {
                 char c = m.Grid[i];
@@ -126,6 +127,7 @@ namespace EntreDosMons.Levels.Validation
                 ladder[i] = c == LevelLegend.Ladder;
                 rope[i] = c == LevelLegend.Rope || c == LevelLegend.RopeAnchor;
                 waterStatic[i] = LevelLegend.IsWater(c);
+                spring[i] = c == LevelLegend.Spring;
             }
             var boxes = new List<int>();
             foreach (int b in m.Boxes) if (!opt.RemovedBoxes.Contains(b)) boxes.Add(b);
@@ -505,7 +507,7 @@ namespace EntreDosMons.Levels.Validation
 
             // Saltar.
             int jump = 0;
-            if (sup) jump = opt.JumpHeight;
+            if (sup) jump = spring[cell] && g == 1 ? opt.SpringJumpHeight : opt.JumpHeight;
             else if (climb) jump = opt.ClimbJumpHeight;
             else if (swim && Free(env, x, row - 1) && !env.Water[m.Index(x, row - 1)]) jump = opt.JumpHeight;
             if (jump > 0) Jump(who, x, row, g, jump, env, rests, air);

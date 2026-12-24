@@ -190,7 +190,7 @@ namespace EntreDosMons.Mechanics
             if (state != State.Cayendo) return;
             var who = other.GetComponentInParent<PlayerCharacter>();
             if (who == null) return;
-            who.GetComponent<IDamageable>()?.Damage(DamageType.Caida);
+            who.GetComponent<IDamageable>()?.Damage(DamageType.Trampa);
             Break();
         }
     }

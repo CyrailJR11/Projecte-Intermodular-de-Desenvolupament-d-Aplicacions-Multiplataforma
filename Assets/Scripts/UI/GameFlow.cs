@@ -311,7 +311,8 @@ namespace EntreDosMons.UI
                 "<color=#FFD34E>Consola</color>: abre un puzle en pantalla. Si es difícil, la pista está en el otro mundo.\n" +
                 "<color=#FFD34E>Llave</color> abre cerraduras · <color=#62B56B>Fusible</color> enciende cuadros eléctricos (si están en el otro mundo, usa el tubo).\n" +
                 "<color=#4B89A6>Tubo neumático</color>: manda un objeto al otro mundo · <color=#F5F0D8>Páginas</color>: la historia de papá.\n" +
-                "Cuidado con las <color=#EE6C2F>plataformas que se caen</color>, las <color=#EE6C2F>estalactitas</color> y las plataformas que se mueven.\n" +
+                "<color=#EE6C2F>Trampas que matan</color>: sierras, láseres, prensas, llamaradas, estalactitas y puentes que se caen. Mira su ritmo.\n" +
+                "<color=#EE6C2F>Escarabajos</color>: sáltales encima · <color=#EE6C2F>Drones</color>: esquívalos · <color=#62B56B>Muelles</color>: lanzan muy alto.\n" +
                 "Arriba ves el tiempo y las vidas perdidas: <color=#FFD34E>oro</color> = sin perder vidas y a tiempo · <color=#D7E0E6>plata</color> · <color=#E08A4A>bronce</color>.",
                 false, back);
             body.fontSize = 11;   // es el texto más largo: así no pisa el botón "Volver"
