@@ -38,7 +38,7 @@ namespace EntreDosMons.Levels.Validation
     // decoración está en un sitio coherente. Lo usan los tests EditMode y el menú Entre Dos Mons > Validar niveles.
     public static class LevelValidator
     {
-        const string Known = ".NVCE^~w|TPe-XcpGokDH:=#BLafRmMbvhtgrZYUKFQJn_uixlzjyq";
+        const string Known = ".NVCE^~w|TPe-XcpGokDH:=#BLafRmMbvhtgrZYUKFQJn_uixlzjyqOA";
 
         public static List<ValidationReport> ValidateAll()
         {
@@ -120,6 +120,12 @@ namespace EntreDosMons.Levels.Validation
                     int dx = System.Math.Abs(m.XOf(a) - m.XOf(b)), dr = System.Math.Abs(m.RowOf(a) - m.RowOf(b));
                     if (dx + dr == 1) r.Errors.Add($"Dos cajas pegadas en ({m.XOf(a)},{m.RowOf(a)}) y ({m.XOf(b)},{m.RowOf(b)}): sepáralas.");
                 }
+            foreach (int ring in m.HookRings)
+                if (m.WorldOf(m.RowOf(ring)) != World.Exterior)
+                    r.Errors.Add($"Anilla 'O' en la cueva ({m.XOf(ring)},{m.RowOf(ring)}): el gancho es de Nil.");
+            foreach (int b in m.MetalBoxes)
+                if (m.WorldOf(m.RowOf(b)) != World.Cueva)
+                    r.Errors.Add($"Caja de metal 'A' en el exterior ({m.XOf(b)},{m.RowOf(b)}): el imán es de Volt (en el bosque usa 'X').");
             foreach (var src in m.Sources)
             {
                 World w = m.WorldOf(src.Row);
@@ -322,6 +328,10 @@ namespace EntreDosMons.Levels.Validation
                 if (!res.VoltCells.Contains(c)) r.Errors.Add($"Volt no puede llegar al cargador de ({m.XOf(c)},{m.RowOf(c)}).");
             foreach (int c in m.Checkpoints)
                 if (!res.NilCells.Contains(c)) r.Errors.Add($"Nil no puede llegar a la hoguera de ({m.XOf(c)},{m.RowOf(c)}).");
+            foreach (int ring in m.HookRings)
+                if (!res.HooksUsed.Contains(ring)) r.Errors.Add($"Nil no puede engancharse nunca a la anilla de ({m.XOf(ring)},{m.RowOf(ring)}).");
+            foreach (int b in m.MetalBoxes)
+                if (!res.MagnetBoxes.Contains(b)) r.Warnings.Add($"La caja de metal de ({m.XOf(b)},{m.RowOf(b)}) no se atrae nunca con el imán.");
             foreach (int s in m.Swings)
                 if (!res.SwingsUsed.Contains(s)) r.Errors.Add($"Nil no puede agarrarse nunca a la cuerda-péndulo de ({m.XOf(s)},{m.RowOf(s)}).");
             for (int i = 0; i < m.Grid.Length; i++)

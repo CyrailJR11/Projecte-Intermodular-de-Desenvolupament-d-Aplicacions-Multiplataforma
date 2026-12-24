@@ -23,6 +23,8 @@ namespace EntreDosMons.Levels.Validation
             public int JumpHeight = 2;          // casillas que sube un salto normal
             public int ClimbJumpHeight = 1;     // saltando desde una cuerda o escalera
             public int SpringJumpHeight = 5;    // encima de un muelle 'q'
+            public float HookRange = 5.5f;      // alcance del gancho de Nil (casillas, en línea recta)
+            public int MagnetRange = 6;         // alcance del imán de Volt (casillas, en la misma fila)
             public int MaxHorizontalJump = 4;   // distancia para caer a la misma altura (hueco de 3)
             public int MaxStates = 60000;
             public readonly HashSet<int> DisabledSources = new HashSet<int>();     // nunca se activan
@@ -54,6 +56,8 @@ namespace EntreDosMons.Levels.Validation
             public readonly HashSet<int> PickedItems = new HashSet<int>();   // objetos (llaves, fusibles) que alguien coge
             public readonly HashSet<int> UsedTubes = new HashSet<int>();     // tubos neumáticos por los que se manda algo
             public readonly HashSet<int> ReadClues = new HashSet<int>();     // pistas que alguien lee
+            public readonly HashSet<int> HooksUsed = new HashSet<int>();     // anillas a las que Nil se engancha
+            public readonly HashSet<int> MagnetBoxes = new HashSet<int>();   // casilla inicial de cada caja de metal atraída con el imán
             public int SoftlockStates;
             public string SoftlockExample;
         }
@@ -80,15 +84,20 @@ namespace EntreDosMons.Levels.Validation
                     Items = (int[])Items.Clone(), Seen = Seen };
             }
 
-            public void MakeKey()
+            public void MakeKey(bool[] metal)
             {
                 var sb = new StringBuilder();
                 sb.Append(Nil).Append('|').Append(Volt).Append('|').Append(Toggles).Append('|').Append(Done).Append('|').Append(Seen);
                 foreach (int it in Items) sb.Append('i').Append(it);
-                // Las cajas son iguales entre sí: se ordenan para no repetir estados.
-                var sorted = (int[])Boxes.Clone();
-                Array.Sort(sorted);
-                foreach (int b in sorted) sb.Append('|').Append(b);
+                // Las cajas del mismo tipo son iguales entre sí: se ordenan para no repetir estados
+                // (las de madera y las de metal por separado, porque el imán solo atrae las de metal).
+                var wood = new List<int>();
+                var iron = new List<int>();
+                for (int i = 0; i < Boxes.Length; i++) (metal[i] ? iron : wood).Add(Boxes[i]);
+                wood.Sort(); iron.Sort();
+                foreach (int b in wood) sb.Append('|').Append(b);
+                sb.Append('#');
+                foreach (int b in iron) sb.Append('|').Append(b);
                 Key = sb.ToString();
             }
         }
@@ -108,8 +117,10 @@ namespace EntreDosMons.Levels.Validation
 
         readonly LevelModel m;
         readonly Options opt;
-        readonly bool[] terrain, oneWay, spikes, ladder, rope, waterStatic, spring;
+        readonly bool[] terrain, oneWay, spikes, ladder, rope, waterStatic, spring, hang;
         readonly int[] boxStart;
+        readonly bool[] boxMetal;
+        readonly Dictionary<int, int> ringOfHang = new Dictionary<int, int>();   // casilla de colgarse → anilla
 
         public LevelSolver(LevelModel model, Options options = null)
         {
@@ -117,7 +128,7 @@ namespace EntreDosMons.Levels.Validation
             opt = options ?? new Options();
             int n = m.W * m.H;
             terrain = new bool[n]; oneWay = new bool[n]; spikes = new bool[n];
-            ladder = new bool[n]; rope = new bool[n]; waterStatic = new bool[n]; spring = new bool[n];
+            ladder = new bool[n]; rope = new bool[n]; waterStatic = new bool[n]; spring = new bool[n]; hang = new bool[n];
             for (int i = 0; i < n; i++)
             {
                 char c = m.Grid[i];
@@ -129,9 +140,17 @@ namespace EntreDosMons.Levels.Validation
                 waterStatic[i] = LevelLegend.IsWater(c);
                 spring[i] = c == LevelLegend.Spring;
             }
+            // Gancho: Nil se queda colgado en la casilla de debajo de cada anilla.
+            foreach (int ring in m.HookRings)
+            {
+                int below = ring + m.W;
+                if (below < n) { hang[below] = true; ringOfHang[below] = ring; }
+            }
             var boxes = new List<int>();
             foreach (int b in m.Boxes) if (!opt.RemovedBoxes.Contains(b)) boxes.Add(b);
             boxStart = boxes.ToArray();
+            boxMetal = new bool[boxStart.Length];
+            for (int i = 0; i < boxStart.Length; i++) boxMetal[i] = m.MetalBoxes.Contains(boxStart[i]);
         }
 
         public static Result Solve(LevelDefinition level, Options options = null) => new LevelSolver(new LevelModel(level), options).Run();
@@ -147,7 +166,7 @@ namespace EntreDosMons.Levels.Validation
             for (int i = 0; i < items.Length; i++) items[i] = m.Items[i].Cell;
             var start = new State { Nil = m.NilSpawn, Volt = m.VoltSpawn * 2, Boxes = (int[])boxStart.Clone(), Items = items };
             if (!Normalize(start, null)) return result;
-            start.MakeKey();
+            start.MakeKey(boxMetal);
 
             var all = new List<State>();
             var byKey = new Dictionary<string, State>();
@@ -170,8 +189,8 @@ namespace EntreDosMons.Levels.Validation
                 // (si no, podría "aguantar" una compuerta abierta mientras la cruza).
                 Env env = BuildEnv(s);
                 Env nilEnv = BuildEnv(s, Who.Nil), voltEnv = BuildEnv(s, Who.Volt);
-                var nilReach = Reach(Who.Nil, s.Nil * 2, nilEnv, out var nilSwings);
-                var voltReach = Reach(Who.Volt, s.Volt, voltEnv, out _);
+                var nilReach = Reach(Who.Nil, s.Nil * 2, nilEnv, out var nilSwings, result);
+                var voltReach = Reach(Who.Volt, s.Volt, voltEnv, out _, null);
                 foreach (int node in nilReach) result.NilCells.Add(node / 2);
                 foreach (int node in voltReach) result.VoltCells.Add(node / 2);
                 foreach (int sw in nilSwings) result.SwingsUsed.Add(sw);
@@ -179,7 +198,7 @@ namespace EntreDosMons.Levels.Validation
                 foreach (var next in Actions(s, nilEnv, voltEnv, nilReach, voltReach, result))
                 {
                     if (!Normalize(next, env)) continue;
-                    next.MakeKey();
+                    next.MakeKey(boxMetal);
                     if (byKey.TryGetValue(next.Key, out State known))
                     {
                         edges[s.Index].Add(known.Index);
@@ -416,7 +435,8 @@ namespace EntreDosMons.Levels.Validation
 
         bool Climbable(Who who, int cell, int g) => g == 1 && (ladder[cell] || (who == Who.Nil && rope[cell]));
         bool Swims(Who who, int cell, Env env) => who == Who.Nil && env.Water[cell];
-        bool IsRest(Who who, int cell, int g, Env env) => Supported(cell, g, env) || Climbable(who, cell, g) || Swims(who, cell, env);
+        bool Hangs(Who who, int cell, int g) => who == Who.Nil && g == 1 && hang[cell];   // colgado del gancho
+        bool IsRest(Who who, int cell, int g, Env env) => Supported(cell, g, env) || Climbable(who, cell, g) || Swims(who, cell, env) || Hangs(who, cell, g);
 
         // Caer desde una casilla libre: añade a "rests" cada sitio donde puede quedarse (agarrarse a una escalera
         // al pasar, el agua o el suelo donde aterriza). "air" recoge las casillas por las que pasa en el aire.
@@ -437,7 +457,7 @@ namespace EntreDosMons.Levels.Validation
         }
 
         // Todas las posiciones a las que puede llegar un personaje sin cambiar nada del mapa.
-        HashSet<int> Reach(Who who, int startNode, Env env, out HashSet<int> swings)
+        HashSet<int> Reach(Who who, int startNode, Env env, out HashSet<int> swings, Result result)
         {
             var seen = new HashSet<int>();
             swings = new HashSet<int>();
@@ -454,6 +474,7 @@ namespace EntreDosMons.Levels.Validation
                 air.Clear();
                 Moves(who, node, env, rests, air);
                 if (who == Who.Nil) CheckSwings(air, env, rests, swings);
+                if (who == Who.Nil) Hook(node, env, rests, result);
                 foreach (int r in rests)
                     if (seen.Add(r)) queue.Enqueue(r);
             }
@@ -467,6 +488,7 @@ namespace EntreDosMons.Levels.Validation
             bool sup = Supported(cell, g, env);
             bool climb = Climbable(who, cell, g);
             bool swim = Swims(who, cell, env);
+            bool hanging = Hangs(who, cell, g) && !sup;
 
             // Andar (o nadar / soltarse de lado).
             for (int dir = -1; dir <= 1; dir += 2)
@@ -509,8 +531,12 @@ namespace EntreDosMons.Levels.Validation
             int jump = 0;
             if (sup) jump = spring[cell] && g == 1 ? opt.SpringJumpHeight : opt.JumpHeight;
             else if (climb) jump = opt.ClimbJumpHeight;
+            else if (hanging) jump = opt.JumpHeight;   // desde el gancho, salto completo
             else if (swim && Free(env, x, row - 1) && !env.Water[m.Index(x, row - 1)]) jump = opt.JumpHeight;
             if (jump > 0) Jump(who, x, row, g, jump, env, rests, air);
+
+            // Soltarse del gancho (abajo): cae.
+            if (hanging && Free(env, x, row + 1)) Settle(who, m.Index(x, row + 1), 1, env, rests, air);
 
             // Bajar de una plataforma de madera: abajo + saltar.
             if (g == 1 && sup && m.Inside(x, row + 1) && oneWay[m.Index(x, row + 1)] && !env.Solid[m.Index(x, row + 1)])
@@ -585,6 +611,43 @@ namespace EntreDosMons.Levels.Validation
                         }
                 }
             }
+        }
+
+        // Gancho de Nil (F): desde donde está, si hay una anilla a su alcance, más arriba o a su altura, y nada
+        // sólido en medio, el gancho tira de él hasta la casilla de debajo de la anilla, y se queda colgado.
+        void Hook(int node, Env env, List<int> rests, Result result)
+        {
+            if ((node & 1) == 1) return;
+            int cell = node / 2, x = m.XOf(cell), row = m.RowOf(cell);
+            foreach (var pair in ringOfHang)
+            {
+                int target = pair.Key, ring = pair.Value;
+                if (target == cell) continue;
+                int rx = m.XOf(ring), rr = m.RowOf(ring);
+                if (rr > row) continue;                                   // la anilla tiene que estar arriba o a su altura
+                float dx = rx - x, dy = rr - row;
+                if (dx * dx + dy * dy > opt.HookRange * opt.HookRange) continue;
+                if (env.Solid[target] || Deadly(Who.Nil, target, env)) continue;
+                if (!LineClear(env, x, row, rx, rr, ring)) continue;
+                if (result != null) result.HooksUsed.Add(ring);
+                rests.Add(target * 2);
+            }
+        }
+
+        // ¿Hay algo sólido en la línea recta entre dos casillas? (se mira cada cuarto de casilla)
+        bool LineClear(Env env, int x0, int r0, int x1, int r1, int ignore)
+        {
+            float len = (float)Math.Sqrt((x1 - x0) * (x1 - x0) + (r1 - r0) * (r1 - r0));
+            int steps = Math.Max(1, (int)(len * 4f));
+            for (int i = 1; i < steps; i++)
+            {
+                float t = i / (float)steps;
+                int cx = (int)Math.Round(x0 + (x1 - x0) * t), cr = (int)Math.Round(r0 + (r1 - r0) * t);
+                if (!m.Inside(cx, cr)) return false;
+                int c = m.Index(cx, cr);
+                if (c != ignore && env.Solid[c]) return false;
+            }
+            return true;
         }
 
         // ---------- Acciones ----------
@@ -666,6 +729,44 @@ namespace EntreDosMons.Levels.Validation
                     n.How = StepAt(name, "se sube al montacargas y espera", cell);
                     yield return n;
                     break;
+                }
+            }
+
+            // Imán de Volt (G): atrae una caja de metal de su misma fila, a 2..6 casillas y sin nada en medio.
+            // La caja se arrastra por el suelo hasta quedar a su lado (o hasta que se queda sin suelo y cae).
+            if (who == Who.Volt)
+            {
+                for (int b = 0; b < s.Boxes.Length; b++)
+                {
+                    if (!boxMetal[b]) continue;
+                    int bc = s.Boxes[b];
+                    int bx = m.XOf(bc), br = m.RowOf(bc);
+                    if (!Supported(bc, 1, env)) continue;
+                    var tried = new HashSet<int>();
+                    foreach (int node in reach)
+                    {
+                        int vc = node / 2, vx = m.XOf(vc);
+                        if (m.RowOf(vc) != br) continue;
+                        int dist = Math.Abs(bx - vx);
+                        if (dist < 2 || dist > opt.MagnetRange) continue;
+                        int dir = Math.Sign(vx - bx);                       // hacia dónde se mueve la caja
+                        bool clear = true;
+                        for (int cx = bx + dir; cx != vx; cx += dir) if (env.Solid[m.Index(cx, br)]) { clear = false; break; }
+                        if (!clear) continue;
+                        int pos = bx;
+                        while (pos + dir != vx)
+                        {
+                            pos += dir;
+                            if (!Supported(m.Index(pos, br), 1, env)) break;    // sin suelo: cae aquí
+                        }
+                        int dest = m.Index(pos, br);
+                        if (!tried.Add(dest)) continue;
+                        r.MagnetBoxes.Add(boxStart[b]);
+                        var n = Move(Who.Volt, s, node);
+                        n.Boxes[b] = dest;
+                        n.How = StepAt("Volt", $"atrae la caja de metal con el imán hacia la {(dir > 0 ? "derecha" : "izquierda")}", bc);
+                        yield return n;
+                    }
                 }
             }
 

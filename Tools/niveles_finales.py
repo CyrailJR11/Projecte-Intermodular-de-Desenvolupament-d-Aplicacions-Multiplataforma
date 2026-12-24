@@ -650,6 +650,17 @@ def v_drone(L, x, f):              # dron que vuela de un lado a otro, subiendo 
     L.put(x + 1, f - 2, 'yyyyyyy'); return 9
 
 
+# ---- herramientas (idea 4): gancho de Nil (F) e imán de Volt (G) ----
+def n_hook(L, x, f):               # zanja de pinchos demasiado ancha: el gancho a la anilla 'O' y saltar desde ella
+    L.put(x + 1, f, '^' * 7).put(x + 4, f - 4, 'O'); return 10
+
+def n_hook_chain(L, x, f):         # dos anillas seguidas: de una a otra sin tocar el suelo
+    L.put(x + 1, f, '^' * 11).put(x + 3, f - 4, 'O').put(x + 8, f - 4, 'O'); return 14
+
+def v_magnet(L, x, f):             # foso de 4 con pinchos (también en el techo): Volt atrae la caja de metal
+    L.put(x + 2, f, '^^^^').put(x + 2, 13, '^^^^').put(x + 6, f - 1, 'A'); return 9   # y cae al foso: hace de escalón
+
+
 NIL_TRAPS = [n_saws, n_beetle, n_fire, n_spring, n_crusher]
 VOLT_TRAPS = [v_lasers, v_drone, v_saw, v_crusher]
 
@@ -763,12 +774,26 @@ def add_traps(L, index, where, count, hi=None):
     return x
 
 
+def add_tools(L, index, where, hi):
+    """Tramo de herramientas: el gancho de Nil arriba y el imán de Volt abajo."""
+    nil = [n_checkpoint, n_hook if index % 2 == 0 else n_hook_chain]
+    volt = [v_charger, v_magnet]
+    n = max(measure(nil), measure(volt)) + 2
+    clear = lambda x: not any(L.g[r][c] in 'DH:' for r in range(len(L.g)) for c in range(max(0, x - 3), min(x + n + 3, L.w)))
+    x = find_clean(L, 8, hi, int(L.w * where), clear)
+    insert_cols(L, x, n)
+    draw_row(L, x, nil, nil_floor)
+    draw_row(L, x, volt, cave_floor)
+    return x
+
+
 GATES = ['terminal', 'espejos', 'espejos', 'terminal', 'espejos', 'terminal', 'espejos', 'terminal', 'espejos', 'espejos']
 for i, lv in enumerate(LEVELS):
     add_courses(lv, i, GATES[i])
     gate = exit_col(lv) - 40          # el tramo de la puerta doble queda a la derecha: no se toca
     add_traps(lv, i, 0.22, 2, hi=gate)
     add_traps(lv, i + 2, 0.68, 3, hi=exit_col(lv) - 40)
+    add_tools(lv, i, 0.5, exit_col(lv) - 40)
 
 
 def write(path):

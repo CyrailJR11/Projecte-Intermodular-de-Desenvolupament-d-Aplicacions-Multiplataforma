@@ -218,6 +218,8 @@ namespace EntreDosMons.Levels
                 case LevelLegend.NilSpawn: characters.Add(Spawn(PrefabIds.Nil, center).GetComponent<PlayerCharacter>()); break;
                 case LevelLegend.VoltSpawn: characters.Add(Spawn(PrefabIds.Volt, center).GetComponent<PlayerCharacter>()); break;
                 case LevelLegend.Box: Spawn(PrefabIds.Box, center); break;
+                case LevelLegend.MetalBox: Spawn(PrefabIds.MetalBox, center); break;
+                case LevelLegend.HookRing: CreateHookRing(center); break;
                 case LevelLegend.Charger: Spawn(PrefabIds.Charger, center); break;
                 case LevelLegend.Checkpoint: Spawn(PrefabIds.Checkpoint, center); break;
                 case LevelLegend.Exit: Spawn(PrefabIds.Exit, center).GetComponent<LevelExit>().Init(this); break;
@@ -342,7 +344,19 @@ namespace EntreDosMons.Levels
             return left ? "dreta" : "esquerra";
         }
 
-        static bool IsSolid(char c) => LevelLegend.IsSolidTerrain(c) || c == LevelLegend.Box || c == LevelLegend.Door;
+        static bool IsSolid(char c) => LevelLegend.IsSolidTerrain(c) || LevelLegend.IsBox(c) || c == LevelLegend.Door;
+
+        // Anilla del gancho de Nil (idea 4): un sprite y el componente HookRing (no choca con nada).
+        void CreateHookRing(Vector3 center)
+        {
+            var go = new GameObject("Anilla");
+            go.transform.SetParent(generated, false);
+            go.transform.position = center;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = SpriteOf("obj_anella");
+            sr.sortingOrder = 2;
+            go.AddComponent<HookRing>();
+        }
 
         // ---------- Recorrido ----------
 

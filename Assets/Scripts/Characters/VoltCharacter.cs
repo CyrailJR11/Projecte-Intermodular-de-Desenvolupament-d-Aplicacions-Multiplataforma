@@ -1,5 +1,6 @@
 using UnityEngine;
 using EntreDosMons.UI;
+using EntreDosMons.Mechanics;
 
 namespace EntreDosMons
 {
@@ -7,6 +8,7 @@ namespace EntreDosMons
     // [POO · Herencia + Polimorfismo] Volt es un PlayerCharacter con habilidades propias.
     // Sobrescribe (override) los "huecos" de la clase base:
     //   · UpdateAbilities → F invierte la gravedad (botas magnéticas) gastando batería.
+    //                       G usa el IMÁN: atrae las cajas de metal 'A' (idea 4).
     //   · OnEnterWater    → Volt no flota: chispazo y aviso (la batería se gasta en VoltBattery).
     //   · OnPushBlocked   → no tiene fuerza para las cajas: lo dice por el HUD.
     //
@@ -22,6 +24,8 @@ namespace EntreDosMons
     {
         [Tooltip("Batería que gasta cada cambio de gravedad.")]
         [SerializeField] float flipBatteryCost = 5f;
+        [Tooltip("Batería que gasta cada uso del imán.")]
+        [SerializeField] float magnetBatteryCost = 3f;
 
         public override string DisplayName => "Volt";
         public override World HomeWorld => World.Cueva;
@@ -47,6 +51,7 @@ namespace EntreDosMons
             pushWarningCooldown -= Time.deltaTime;
             if (!canAct) return;
             if (SecondaryPressedThisFrame && flashlight != null) flashlight.Toggle();   // L: linterna
+            if (ToolPressedThisFrame) UseMagnet();                                        // G: imán
             if (AbilityPressedThisFrame && IsGrounded && !IsClimbing)                    // F: botas magnéticas
             {
                 if (battery == null || battery.TryConsume(flipBatteryCost))
@@ -56,6 +61,28 @@ namespace EntreDosMons
                 }
                 else GameHUD.Say(L.T("Volt: Batería insuficiente para las botas magnéticas."), 1.5f);
             }
+        }
+
+        void UseMagnet()
+        {
+            MetalBox box = MetalBox.FindFor(this);
+            if (box == null)
+            {
+                if (pushWarningCooldown <= 0f)
+                {
+                    pushWarningCooldown = 2f;
+                    GameHUD.Say(L.T("Volt: Ninguna caja de metal en línea recta (misma altura, 6 casillas)."), 1.5f);
+                }
+                return;
+            }
+            if (battery != null && !battery.TryConsume(magnetBatteryCost))
+            {
+                GameHUD.Say(L.T("Volt: Batería insuficiente para el imán."), 1.5f);
+                return;
+            }
+            box.PullTowards(Center);
+            GameAudio.Play("iman");
+            Effects.Sparks(box.transform.position, new Color32(0x5B, 0xC8, 0xF0, 0xFF));
         }
 
         protected override void OnEnterWater()

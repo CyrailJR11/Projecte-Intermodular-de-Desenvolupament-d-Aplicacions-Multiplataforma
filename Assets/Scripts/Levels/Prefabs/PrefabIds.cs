@@ -8,6 +8,7 @@ namespace EntreDosMons.Levels
         public const string Nil = "Nil";
         public const string Volt = "Volt";
         public const string Box = "Caja";
+        public const string MetalBox = "CajaMetal";
         public const string Lever = "Valvula";
         public const string Terminal = "Terminal";
         public const string Plate = "PlacaPresion";
@@ -32,7 +33,7 @@ namespace EntreDosMons.Levels
         public static readonly string[] All =
         {
             Nil, Volt, Box, Lever, Terminal, Plate, Crystal, Door, Lift, Charger, Checkpoint, Exit, Swing, Spikes,
-            Console, KeyLock, FuseBox, Key, Fuse, Clue, Tube, Page,
+            Console, KeyLock, FuseBox, Key, Fuse, Clue, Tube, Page, MetalBox,
         };
     }
 }

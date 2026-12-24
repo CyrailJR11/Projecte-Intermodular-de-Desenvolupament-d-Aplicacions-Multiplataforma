@@ -43,12 +43,16 @@ namespace EntreDosMons.Levels
         public const char EnemyPath = 'y';     // recorrido de un enemigo: escarabajo en el bosque (se puede pisar), dron en la estación
         // Ayuda de movimiento:
         public const char Spring = 'q';        // muelle: lanza muy alto (5 casillas) a quien lo pisa
+        // Herramientas (idea 4):
+        public const char HookRing = 'O';      // anilla para el GANCHO de Nil (F): tira de él hasta quedar colgado debajo
 
         // Casillas en las que se puede estar de pie como en una plataforma de madera (para el validador).
         public static bool IsPlatform(char c) => c == OneWay || c == MovingTrack || c == Crumbling;
 
         // ---------- Objetos con función (prefabs) ----------
         public const char Box = 'X';           // caja de madera: solo Nil tiene fuerza para empujarla
+        public const char MetalBox = 'A';      // caja de metal (cuevas): el IMÁN de Volt (G) la atrae desde lejos
+        public static bool IsBox(char c) => c == Box || c == MetalBox;
         public const char Charger = 'c';       // cargador de batería de Volt (y su checkpoint)
         // Fuentes de señal (encienden un canal de la capa de cables)
         public const char Lever = 'p';         // palanca/válvula manual oxidada: solo Nil (fuerza)
