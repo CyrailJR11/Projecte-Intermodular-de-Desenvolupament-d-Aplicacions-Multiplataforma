@@ -108,6 +108,7 @@ namespace EntreDosMons
             var r = new LevelResult { Level = Level, Time = Time, Deaths = Deaths, HintsUsed = HintsUsed, ParTime = ParTime(Level) };
             r.Medal = MedalFor(r.Time, r.Deaths, r.ParTime);
             if (GameSettings.Assist && r.Medal == Medal.Oro) r.Medal = Medal.Plata;   // modo asistido: como mucho plata
+            if (Level < 0) return r;   // nivel del editor: no se guardan récords ni logros
 
             LevelRecord rec = SaveSystem.Record(Level);
             if (rec.bestTime < 0f || r.Time < rec.bestTime) { r.NewBestTime = rec.bestTime >= 0f; rec.bestTime = r.Time; }

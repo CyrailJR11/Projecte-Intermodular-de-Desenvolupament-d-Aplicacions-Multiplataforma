@@ -192,6 +192,7 @@ namespace EntreDosMons.UI
                 () => SaveSystem.HasGame);
             Add(L.T("Nueva partida"), ShowNewGame, () => L.T("Empezar la historia desde el principio."));
             Add(L.T("Capítulos"), ShowChapters, () => L.T("Volver a jugar cualquier nivel al que ya hayas llegado."), () => SaveSystem.HasGame);
+            Add(L.T("Editor de niveles"), ShowEditor, () => L.T("Construye tus propios niveles, compruébalos con el simulador y juégalos."));
             Add(L.T("Logros"), () => ShowAchievements(ShowTitle), () => L.F("Conseguidos: {0}/{1}", Achievements.UnlockedCount, Achievements.All.Count));
             Add(L.T("Opciones"), () => ShowOptions(ShowTitle), () => L.T("Idioma, dificultad, volumen, controles y accesibilidad."));
             Add(L.T("Cuaderno de papá"), () => ShowNotebook(ShowTitle, 0), () => L.F("Páginas encontradas: {0}/{1}", SaveSystem.Data.pages.Count, NotebookPages.Total));
@@ -422,7 +423,8 @@ namespace EntreDosMons.UI
             Add(L.T("Opciones"), () => ShowOptions(ShowPause));
             Add(L.T("Cuaderno de papá"), () => ShowNotebook(ShowPause, 0));
             Add(L.T("Cómo se juega"), () => ShowHowTo(ShowPause));
-            Add(L.T("Menú principal"), () => { SaveSystem.Save(); ShowTitle(); }, () => L.T("Se guarda el nivel en el que estás."));
+            if (builder != null && builder.IsCustom) Add(L.T("Volver al editor"), BackToEditor);
+            else Add(L.T("Menú principal"), () => { SaveSystem.Save(); ShowTitle(); }, () => L.T("Se guarda el nivel en el que estás."));
             Add(L.T("Salir del juego"), Quit);
             Layout();
         }
@@ -437,6 +439,43 @@ namespace EntreDosMons.UI
         void Play(int level) => StartCoroutine(EnterLevel(level));
 
         // Fundido a negro → viñeta de historia si empieza capítulo (idea 3) → cartel con el nombre → nivel.
+        // ---------- Editor de niveles (idea 7) ----------
+        void ShowEditor()
+        {
+            Current = State.Title;
+            root.gameObject.SetActive(false);
+            LevelEditor.Open(CloseEditor, PlayCustom);
+        }
+
+        void CloseEditor()
+        {
+            // Detrás del menú vuelve a estar el nivel de la partida, no el del editor.
+            if (builder != null && builder.IsCustom) builder.Build(Mathf.Clamp(SaveSystem.Data.currentLevel, 0, LevelLibrary.Levels.Length - 1));
+            ShowTitle();
+        }
+
+        void PlayCustom(LevelDefinition def) => StartCoroutine(EnterCustomLevel(def));
+
+        IEnumerator EnterCustomLevel(LevelDefinition def)
+        {
+            busy = true;
+            yield return FadeTo(1f);
+            root.gameObject.SetActive(false);
+            LevelBuilder.CustomLevel = def;
+            yield return StoryPanels.TitleCard(L.T(def.Name));
+            Time.timeScale = 1f;
+            builder.Build(LevelBuilder.CustomIndex);
+            Current = State.Playing;
+            busy = false;
+            yield return FadeTo(0f);
+        }
+
+        void BackToEditor()
+        {
+            Time.timeScale = 0f;
+            ShowEditor();
+        }
+
         IEnumerator EnterLevel(int level)
         {
             busy = true;
@@ -457,6 +496,18 @@ namespace EntreDosMons.UI
         {
             Current = State.Paused;
             GameAudio.Play("carga");
+            if (r.Level < 0)
+            {
+                Open("resultados", L.T("¡TU NIVEL FUNCIONA!"),
+                    LevelName(r.Level) + "\n\n" + L.T("Tiempo:") + " <color=#FFD34E>" + SaveSystem.FormatTime(r.Time) + "</color>  ·  " +
+                    L.T("Vidas perdidas:") + " <color=#FFD34E>" + r.Deaths + "</color>\n\n<color=#A8BDC7>" +
+                    L.T("Nil y Volt han llegado a la salida. ¡Pásale el archivo a un amigo!") + "</color>", false, null);
+                Add(L.T("Volver al editor"), BackToEditor);
+                Add(L.T("Repetir"), () => PlayCustom(LevelBuilder.CustomLevel));
+                Add(L.T("Menú principal"), CloseEditor);
+                Layout(-40f);
+                return;
+            }
             string medalColor = LevelRun.MedalColor(r.Medal);
             string next = r.Medal == Medal.Oro ? L.T("<color=#62B56B>¡Perfecto!</color>")
                 : GameSettings.Assist ? "<color=#A8BDC7>" + L.T("En modo asistido no hay medalla de oro.") + "</color>"
@@ -666,7 +717,8 @@ namespace EntreDosMons.UI
 
         // ---------- Utilidades ----------
         static string LevelName(int level) =>
-            level >= 0 && level < LevelLibrary.Levels.Length ? L.T(LevelLibrary.Levels[level].Name) : "?";
+            level >= 0 && level < LevelLibrary.Levels.Length ? L.T(LevelLibrary.Levels[level].Name)
+            : level == LevelBuilder.CustomIndex && LevelBuilder.CustomLevel != null ? LevelBuilder.CustomLevel.Name : "?";
 
         static string Short(string name)
         {

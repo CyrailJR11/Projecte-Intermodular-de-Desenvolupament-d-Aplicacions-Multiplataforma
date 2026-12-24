@@ -40,7 +40,12 @@ namespace EntreDosMons.Levels
         [SerializeField] bool showMenus = true;
 
         public int CurrentLevel { get; private set; }
-        public LevelDefinition Current => LevelLibrary.Levels[CurrentLevel];
+        public LevelDefinition Current => IsCustom ? CustomLevel : LevelLibrary.Levels[CurrentLevel];
+
+        // Editor de niveles (idea 7): un nivel hecho por el jugador se construye con el índice especial CustomIndex.
+        public const int CustomIndex = -1;
+        public static LevelDefinition CustomLevel { get; set; }
+        public bool IsCustom => CurrentLevel == CustomIndex && CustomLevel != null;
         public IReadOnlyList<PlayerCharacter> Characters => characters;
 
         // Para el menú del editor y los tests.
@@ -124,6 +129,7 @@ namespace EntreDosMons.Levels
 
         public void NextLevel()
         {
+            if (IsCustom) return;   // los niveles del editor no tienen "siguiente"
             if (CurrentLevel + 1 < LevelLibrary.Levels.Length)
             {
                 SaveSystem.ReachLevel(CurrentLevel + 1);
@@ -181,7 +187,7 @@ namespace EntreDosMons.Levels
 
         public void Build(int index)
         {
-            CurrentLevel = Mathf.Clamp(index, 0, LevelLibrary.Levels.Length - 1);
+            CurrentLevel = index == CustomIndex && CustomLevel != null ? CustomIndex : Mathf.Clamp(index, 0, LevelLibrary.Levels.Length - 1);
             LevelDefinition level = Current;
             model = new LevelModel(level);
             foreach (string error in model.Errors) Debug.LogError($"Entre Dos Mons ({level.Name}): {error}");
