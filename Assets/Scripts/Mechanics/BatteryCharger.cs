@@ -4,8 +4,8 @@ using UnityEngine.Rendering.Universal;
 namespace EntreDosMons.Mechanics
 {
     // Cargador de batería ('c' en el mapa). Volt se recarga mientras está encima y además guarda ahí su punto de control.
-    [RequireComponent(typeof(Collider2D))]
-    public class BatteryCharger : MonoBehaviour
+    // [POO · Herencia] Hereda de CharacterTrigger; como solo sirve a quien tenga batería, Nil lo ignora.
+    public class BatteryCharger : CharacterTrigger
     {
         [Tooltip("% por segundo.")]
         [SerializeField] float chargeRate = 30f;
@@ -13,23 +13,23 @@ namespace EntreDosMons.Mechanics
 
         float pulse;
 
-        void Awake()
+        protected override void Awake()
         {
-            GetComponent<Collider2D>().isTrigger = true;
+            base.Awake();
             if (glow == null) glow = GetComponentInChildren<Light2D>();
         }
 
-        void OnTriggerEnter2D(Collider2D other)
+        protected override void OnCharacterEnter(PlayerCharacter who)
         {
-            var battery = other.GetComponentInParent<VoltBattery>();
+            var battery = who.GetComponent<VoltBattery>();
             if (battery == null) return;
-            battery.GetComponent<PlayerCharacter>().SetCheckpoint(transform.position);
+            who.SetCheckpoint(transform.position);
             if (battery.Normalized < 1f) GameAudio.Play("carga");
         }
 
-        void OnTriggerStay2D(Collider2D other)
+        protected override void OnCharacterStay(PlayerCharacter who)
         {
-            var battery = other.GetComponentInParent<VoltBattery>();
+            var battery = who.GetComponent<VoltBattery>();
             if (battery == null) return;
             battery.AddCharge(chargeRate * Time.deltaTime);
             pulse = 0.3f;
