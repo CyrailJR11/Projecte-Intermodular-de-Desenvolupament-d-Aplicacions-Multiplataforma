@@ -14,6 +14,8 @@ namespace EntreDosMons
     public class CharacterHealth : MonoBehaviour, IDamageable
     {
         [SerializeField] int maxLives = 3;
+        [Tooltip("Si está marcado, las vidas las decide la dificultad (Fácil 5, Normal 3, Difícil 2).")]
+        [SerializeField] bool followDifficulty = true;
         [Tooltip("Segundos sin recibir daño después de reaparecer.")]
         [SerializeField] float invulnerableTime = 1.5f;
         [Tooltip("Pausa antes de reiniciar el nivel al quedarse sin vidas (en tiempo real).")]
@@ -36,6 +38,7 @@ namespace EntreDosMons
         {
             Character = GetComponent<PlayerCharacter>();
             sr = GetComponentInChildren<SpriteRenderer>();
+            if (followDifficulty) maxLives = GameSettings.Lives;
             Lives = maxLives;
         }
 
@@ -57,6 +60,7 @@ namespace EntreDosMons
             }
 
             Lives = Mathf.Max(0, Lives - 1);
+            SaveSystem.Data.deaths++;
             GameAudio.Play(Lives > 0 ? "dano" : "sin_vidas");
             Changed?.Invoke(this);
             LifeLost?.Invoke(this, type);

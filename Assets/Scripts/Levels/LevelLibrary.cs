@@ -14,9 +14,20 @@ namespace EntreDosMons.Levels
     //
     // Después de cambiar un mapa: menú Entre Dos Mons > Validar niveles (o los tests EditMode) comprueba que se
     // puede terminar, que cada objeto sirve para algo y que Nil y Volt se necesitan.
-    public static class LevelLibrary
+    public static partial class LevelLibrary
     {
-        public static readonly LevelDefinition[] Levels =
+        // Todos los niveles en orden: los dos primeros (escritos aquí a mano) y los de la versión final
+        // (LevelLibraryFinal.cs, generado por Tools/niveles_finales.py).
+        public static readonly LevelDefinition[] Levels = All();
+
+        static LevelDefinition[] All()
+        {
+            var list = new System.Collections.Generic.List<LevelDefinition>(FirstLevels());
+            list.AddRange(FinalLevels());
+            return list.ToArray();
+        }
+
+        static LevelDefinition[] FirstLevels() => new[]
         {
             new LevelDefinition("Prólogo · El refugio y la estación",
             new[]

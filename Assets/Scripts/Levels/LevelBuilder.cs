@@ -5,6 +5,7 @@ using UnityEngine.Tilemaps;
 using EntreDosMons.Dialogue;
 using EntreDosMons.Levels.Validation;
 using EntreDosMons.Mechanics;
+using EntreDosMons.Puzzles;
 using EntreDosMons.UI;
 
 namespace EntreDosMons.Levels
@@ -35,6 +36,8 @@ namespace EntreDosMons.Levels
         [Tooltip("Número del nivel con el que empieza la partida (0 = Prólogo).")]
         [SerializeField] int startLevel;
         [SerializeField] bool createLights = true;
+        [Tooltip("Enseña el menú principal al darle a Play (desmárcalo para probar un nivel directamente).")]
+        [SerializeField] bool showMenus = true;
 
         public int CurrentLevel { get; private set; }
         public LevelDefinition Current => LevelLibrary.Levels[CurrentLevel];
@@ -56,16 +59,21 @@ namespace EntreDosMons.Levels
         Transform generated;
         LevelModel model;
         bool changingLevel;
+        int pageIndex;
+
+        // Se avisa al terminar el último nivel (lo escucha GameFlow para enseñar el final).
+        public static event System.Action GameFinished;
 
         void Start()
         {
             SetupGameplay();
             Build(startLevel);
+            if (showMenus) GameFlow.Ensure(this);
         }
 
         void Update()
         {
-            if (GameInput.RestartPressed() && !DialogueManager.IsCinematicPlaying)
+            if (GameInput.RestartPressed() && !DialogueManager.IsCinematicPlaying && !PuzzleWindow.IsOpen && Time.timeScale > 0f)
             {
                 GameHUD.Say("Reiniciando el nivel...", 1f);
                 RestartLevel();
@@ -74,8 +82,13 @@ namespace EntreDosMons.Levels
 
         public void NextLevel()
         {
-            if (CurrentLevel + 1 < LevelLibrary.Levels.Length) Build(CurrentLevel + 1);
-            else GameHUD.Say("¡Fin de la demo! Nil y Volt lo han conseguido juntos.", 5f);
+            if (CurrentLevel + 1 < LevelLibrary.Levels.Length)
+            {
+                SaveSystem.ReachLevel(CurrentLevel + 1);
+                Build(CurrentLevel + 1);
+            }
+            else if (GameFinished != null) GameFinished.Invoke();   // el final (GameFlow)
+            else GameHUD.Say("¡Fin! Nil y Volt lo han conseguido juntos.", 5f);
         }
 
         // Al quedarse sin vidas o al pulsar R: el mismo nivel desde el principio.
@@ -135,6 +148,9 @@ namespace EntreDosMons.Levels
             characters.Clear();
             arrived.Clear();
             changingLevel = false;
+            pageIndex = 0;
+            PneumaticTube.SpawnItem = (item, position) =>
+                Spawn(item == LevelLegend.FuseItem ? PrefabIds.Fuse : PrefabIds.Key, position);
 
             PlaceTilesAndObjects(level);
             CreateSignalObjects();
@@ -142,7 +158,11 @@ namespace EntreDosMons.Levels
             CreateClimbables(level);
             CreateBorders(level.Width, level.Height);
             FitCamera(level.Width, level.Height);
-            if (Application.isPlaying) StartCharacters();
+            if (Application.isPlaying)
+            {
+                StartCharacters();
+                GameHUD.Say(level.Name, 3.5f);
+            }
             Debug.Log($"Entre Dos Mons: nivel {CurrentLevel} construido ({level.Name}, {level.Width}×{level.Height}).");
         }
 
@@ -191,6 +211,21 @@ namespace EntreDosMons.Levels
                     decoration.SetTile(cell, Find("ext_corda_ancoratge"));
                     break;
                 case LevelLegend.Spikes: CreateSpikes(level, x, row, cell, center); break;
+                case LevelLegend.KeyItem: Spawn(PrefabIds.Key, center); break;
+                case LevelLegend.FuseItem: Spawn(PrefabIds.Fuse, center); break;
+                case LevelLegend.Clue: Spawn(PrefabIds.Clue, center).GetComponent<ClueBoard>().Connect(level.WireAt(x, row)); break;
+                case LevelLegend.Tube: Spawn(PrefabIds.Tube, center).GetComponent<PneumaticTube>().Connect(level.WireAt(x, row)); break;
+                case LevelLegend.Page:
+                {
+                    // Las páginas ya encontradas en esta partida no vuelven a salir.
+                    int index = pageIndex++;
+                    if (Application.isPlaying && SaveSystem.HasPage(NotebookPages.Id(CurrentLevel, index))) break;
+                    Spawn(PrefabIds.Page, center).GetComponent<NotebookPage>().Setup(CurrentLevel, index);
+                    break;
+                }
+                case LevelLegend.PuzzleConsole:
+                case LevelLegend.KeyLock:
+                case LevelLegend.FuseBox:
                 case LevelLegend.Door:
                 case LevelLegend.Lift:
                 case LevelLegend.Lever:
@@ -226,10 +261,25 @@ namespace EntreDosMons.Levels
         {
             foreach (LevelModel.Source s in model.Sources)
             {
-                string id = s.Kind == LevelLegend.Lever ? PrefabIds.Lever
-                    : s.Kind == LevelLegend.Terminal ? PrefabIds.Terminal
-                    : s.Kind == LevelLegend.Plate ? PrefabIds.Plate : PrefabIds.Crystal;
-                Spawn(id, CenterOf(s.X, s.Row)).GetComponent<SignalSource>().Connect(s.Channel);
+                string id;
+                switch (s.Kind)
+                {
+                    case LevelLegend.Lever: id = PrefabIds.Lever; break;
+                    case LevelLegend.Terminal: id = PrefabIds.Terminal; break;
+                    case LevelLegend.Plate: id = PrefabIds.Plate; break;
+                    case LevelLegend.PuzzleConsole: id = PrefabIds.Console; break;
+                    case LevelLegend.KeyLock: id = PrefabIds.KeyLock; break;
+                    case LevelLegend.FuseBox: id = PrefabIds.FuseBox; break;
+                    default: id = PrefabIds.Crystal; break;
+                }
+                GameObject go = Spawn(id, CenterOf(s.X, s.Row));
+                go.GetComponent<SignalSource>().Connect(s.Channel);
+                if (s.Kind == LevelLegend.PuzzleConsole)
+                {
+                    if (!Current.TryGetPuzzle(s.Channel, out PuzzleSpot spot))
+                        spot = new PuzzleSpot(s.Channel, PuzzleKind.Candado, "Consola", "");
+                    go.GetComponent<PuzzleConsole>().Setup(spot, CurrentLevel);
+                }
             }
 
             foreach (LevelModel.Receiver r in model.Receivers)

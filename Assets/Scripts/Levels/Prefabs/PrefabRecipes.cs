@@ -88,12 +88,89 @@ namespace EntreDosMons.Levels
                     go.AddComponent<Hazard>();
                     return go;
                 }
+                case PrefabIds.Console:
+                {
+                    var c = WithSprite<PuzzleConsole>(id, Art(sprite, "obj_consola", Palette.Steel), 2);
+                    AddLight(c.transform, "Pantalla", new Vector3(0f, 0.2f, 0f), Palette.Orange, 1.6f, 0.8f);
+                    return c.gameObject;
+                }
+                case PrefabIds.KeyLock:
+                {
+                    var l = WithSprite<ItemLock>(id, Art(sprite, "obj_cerradura", Palette.Rust), 2);
+                    l.SetKind(LevelLegend.KeyLock);
+                    return l.gameObject;
+                }
+                case PrefabIds.FuseBox:
+                {
+                    var l = WithSprite<ItemLock>(id, Art(sprite, "obj_quadre_electric", Palette.Steel), 2);
+                    l.SetKind(LevelLegend.FuseBox);
+                    AddLight(l.transform, "Piloto", new Vector3(0f, 0.3f, 0f), Palette.Orange, 1.2f, 0.5f);
+                    return l.gameObject;
+                }
+                case PrefabIds.Key:
+                {
+                    var k = WithSprite<ItemPickup>(id, Art(sprite, "obj_llave", Palette.Gold), 3);
+                    k.SetKind(LevelLegend.KeyItem);
+                    AddLight(k.transform, "Brillo", Vector3.zero, Palette.Gold, 1.2f, 0.5f);
+                    return k.gameObject;
+                }
+                case PrefabIds.Fuse:
+                {
+                    var f = WithSprite<ItemPickup>(id, Art(sprite, "obj_fusible", Palette.Green), 3);
+                    f.SetKind(LevelLegend.FuseItem);
+                    AddLight(f.transform, "Brillo", Vector3.zero, Palette.Green, 1.2f, 0.5f);
+                    return f.gameObject;
+                }
+                case PrefabIds.Clue: return WithSprite<ClueBoard>(id, Art(sprite, "obj_pista", Palette.Paper), 2).gameObject;
+                case PrefabIds.Tube:
+                {
+                    var t = WithSprite<PneumaticTube>(id, Art(sprite, "obj_tub_pneumatic", Palette.Sky), 2);
+                    AddLight(t.transform, "Luz", new Vector3(0f, 0.3f, 0f), Palette.Sky, 1.4f, 0.5f);
+                    return t.gameObject;
+                }
+                case PrefabIds.Page:
+                {
+                    var pg = WithSprite<NotebookPage>(id, Art(sprite, "obj_pagina", Palette.Paper), 3);
+                    AddLight(pg.transform, "Brillo", Vector3.zero, Palette.Paper, 1.5f, 0.6f);
+                    return pg.gameObject;
+                }
             }
             Debug.LogError("Entre Dos Mons: no hay receta para el prefab " + id);
             return new GameObject(id);
         }
 
         // ---------- Recetas ----------
+
+        static class Palette
+        {
+            public static readonly Color Steel = new Color32(0x4B, 0x63, 0x74, 0xFF);
+            public static readonly Color Rust = new Color32(0xA0, 0x5A, 0x2C, 0xFF);
+            public static readonly Color Gold = new Color32(0xFF, 0xD3, 0x4E, 0xFF);
+            public static readonly Color Green = new Color32(0x62, 0xB5, 0x6B, 0xFF);
+            public static readonly Color Orange = new Color32(0xEE, 0x6C, 0x2F, 0xFF);
+            public static readonly Color Sky = new Color32(0x4B, 0x89, 0xA6, 0xFF);
+            public static readonly Color Paper = new Color32(0xF5, 0xF0, 0xD8, 0xFF);
+        }
+
+        // Sprite del objeto (Assets/Art/Tiles/obj_*.png). Si todavía no está importado, un cuadrado de color
+        // para que el objeto se vea igualmente.
+        static Sprite Art(Func<string, Sprite> sprite, string name, Color fallback)
+        {
+            Sprite s = sprite != null ? sprite(name) : null;
+            if (s != null) return s;
+            var tex = new Texture2D(16, 16) { filterMode = FilterMode.Point, name = name };
+            var px = new Color[256];
+            for (int y = 0; y < 16; y++)
+                for (int x = 0; x < 16; x++)
+                {
+                    bool border = x == 2 || x == 13 || y == 2 || y == 13;
+                    bool inside = x > 2 && x < 13 && y > 2 && y < 13;
+                    px[y * 16 + x] = border ? (Color)new Color32(0x07, 0x18, 0x27, 0xFF) : inside ? fallback : Color.clear;
+                }
+            tex.SetPixels(px);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, 16, 16), new Vector2(0.5f, 0.5f), 16f);
+        }
 
         static GameObject Character<T>(string name, Func<string, Sprite> sprite, Sprite[] idle, Sprite[] walk, Sprite[] air) where T : PlayerCharacter
         {

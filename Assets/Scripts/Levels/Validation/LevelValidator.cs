@@ -38,7 +38,7 @@ namespace EntreDosMons.Levels.Validation
     // decoración está en un sitio coherente. Lo usan los tests EditMode y el menú Entre Dos Mons > Validar niveles.
     public static class LevelValidator
     {
-        const string Known = ".NVCE^~w|TPe-XcpGokDH:=#BLafRmMbvhtgr";
+        const string Known = ".NVCE^~w|TPe-XcpGokDH:=#BLafRmMbvhtgrZYUKFQJn";
 
         public static List<ValidationReport> ValidateAll()
         {
@@ -60,6 +60,7 @@ namespace EntreDosMons.Levels.Validation
             CheckWiring(m, report);
             CheckDecoration(m, report);
             CheckDialogues(m, report);
+            CheckFinalVersionObjects(m, report);
             if (report.Errors.Count > 0) return report;
 
             var result = new LevelSolver(m).Run();
@@ -182,6 +183,45 @@ namespace EntreDosMons.Levels.Validation
                 }
         }
 
+        // Puzles, pistas, objetos y tubos tienen que estar bien emparejados.
+        static void CheckFinalVersionObjects(LevelModel m, ValidationReport r)
+        {
+            foreach (var src in m.Sources)
+            {
+                if (src.Kind == LevelLegend.PuzzleConsole && src.Channel != '\0' && !m.Level.TryGetPuzzle(src.Channel, out _))
+                    r.Errors.Add($"La consola de ({src.X},{src.Row}) usa el canal '{src.Channel}', que no tiene puzle en Puzzles.");
+                if (src.Kind == LevelLegend.KeyLock && !m.Items.Any(i => i.Kind == LevelLegend.KeyItem))
+                    r.Errors.Add($"Hay una cerradura en ({src.X},{src.Row}) pero ninguna llave 'K' en el nivel.");
+                if (src.Kind == LevelLegend.FuseBox && !m.Items.Any(i => i.Kind == LevelLegend.FuseItem))
+                    r.Errors.Add($"Hay un cuadro eléctrico en ({src.X},{src.Row}) pero ningún fusible 'F' en el nivel.");
+            }
+            foreach (var p in m.Level.Puzzles)
+                if (!m.Sources.Any(x => x.Kind == LevelLegend.PuzzleConsole && x.Channel == p.Channel))
+                    r.Errors.Add($"El puzle '{p.Title}' (canal '{p.Channel}') no tiene ninguna consola 'Z' en el mapa.");
+            foreach (var item in m.Items)
+            {
+                char lockKind = item.Kind == LevelLegend.KeyItem ? LevelLegend.KeyLock : LevelLegend.FuseBox;
+                if (!m.Sources.Any(x => x.Kind == lockKind))
+                    r.Errors.Add($"La {item.Label} de ({m.XOf(item.Cell)},{m.RowOf(item.Cell)}) no abre nada: falta su '{lockKind}'.");
+            }
+            foreach (var clue in m.Clues)
+            {
+                if (clue.Channel == '\0') r.Errors.Add($"La pista de ({m.XOf(clue.Cell)},{m.RowOf(clue.Cell)}) no tiene cable: ponle la letra de su consola.");
+                else if (!m.Sources.Any(x => x.Kind == LevelLegend.PuzzleConsole && x.Channel == clue.Channel))
+                    r.Errors.Add($"La pista de ({m.XOf(clue.Cell)},{m.RowOf(clue.Cell)}) es del canal '{clue.Channel}', que no tiene consola.");
+            }
+            foreach (var tube in m.Tubes)
+            {
+                var partner = m.PartnerTube(tube);
+                if (tube.Channel == '\0' || partner == null)
+                    r.Errors.Add($"El tubo de ({m.XOf(tube.Cell)},{m.RowOf(tube.Cell)}) no tiene pareja (otra 'J' con la misma letra de cable).");
+                else if (m.WorldOf(m.RowOf(partner.Cell)) == m.WorldOf(m.RowOf(tube.Cell)))
+                    r.Errors.Add($"Los tubos '{tube.Channel}' están los dos en el mismo mundo: uno tiene que ir al bosque y otro a la cueva.");
+                if (tube.Channel != '\0' && m.Level.Channels.Any(c => c.Id == tube.Channel))
+                    r.Errors.Add($"La letra '{tube.Channel}' del tubo también es un canal de mecanismos: usa otra letra.");
+            }
+        }
+
         static void CheckDialogues(LevelModel m, ValidationReport r)
         {
             var symbols = new HashSet<char>();
@@ -204,6 +244,25 @@ namespace EntreDosMons.Levels.Validation
                 if (!res.MovedReceivers.Contains(rc.Id)) r.Errors.Add($"La {rc.Label} no cambia nunca.");
             foreach (int b in m.Boxes)
                 if (!res.PushedBoxes.Contains(b)) r.Errors.Add($"La caja de ({m.XOf(b)},{m.RowOf(b)}) no se puede mover nunca.");
+            foreach (var item in m.Items)
+                if (!res.PickedItems.Contains(item.Id)) r.Errors.Add($"Nadie puede coger la {item.Label} de ({m.XOf(item.Cell)},{m.RowOf(item.Cell)}).");
+            foreach (var clue in m.Clues)
+                if (!res.ReadClues.Contains(clue.Id)) r.Errors.Add($"Nadie puede leer la pista de ({m.XOf(clue.Cell)},{m.RowOf(clue.Cell)}).");
+            foreach (var tube in m.Tubes)
+                if (!res.UsedTubes.Contains(tube.Id) && !res.UsedTubes.Contains(m.PartnerTube(tube)?.Id ?? -1))
+                    r.Warnings.Add($"El tubo '{tube.Channel}' no hace falta para terminar el nivel.");
+            foreach (int page in m.Pages)
+            {
+                int x = m.XOf(page), row = m.RowOf(page);
+                bool ok = false;
+                for (int dx = -1; dx <= 1 && !ok; dx++)
+                {
+                    if (!m.Inside(x + dx, row)) continue;
+                    int c = m.Index(x + dx, row);
+                    ok = res.NilCells.Contains(c) || res.VoltCells.Contains(c);
+                }
+                if (!ok) r.Errors.Add($"Nadie puede llegar a la página del cuaderno de ({x},{row}).");
+            }
         }
 
         // Quita cada objeto (o lo deja siempre apagado) y vuelve a simular: si el nivel aún se puede terminar,

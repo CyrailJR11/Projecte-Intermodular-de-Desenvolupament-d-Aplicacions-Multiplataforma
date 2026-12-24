@@ -10,7 +10,7 @@ namespace EntreDosMons.Levels.Validation
         public sealed class Source
         {
             public int Id;            // índice en Sources
-            public char Kind;         // 'p' palanca, 'G' terminal, 'o' placa, 'k' cristal
+            public char Kind;         // 'p' palanca, 'G' terminal, 'o' placa, 'k' cristal, 'Z' consola, 'Y' cerradura, 'U' cuadro
             public int X, Row;
             public char Channel;      // '\0' = sin cable
             public string Label => LabelOf(Kind) + " (" + X + "," + Row + ")";
@@ -27,6 +27,28 @@ namespace EntreDosMons.Levels.Validation
             public bool Horizontal;   // compuerta horizontal = trampilla
             public string Label;
         }
+
+        // Objetos, tubos, pistas y páginas (versión final).
+        public sealed class Item
+        {
+            public int Id;
+            public char Kind;         // 'K' llave, 'F' fusible
+            public int Cell;
+            public string Label => LabelOf(Kind);
+        }
+
+        public sealed class Helper
+        {
+            public int Id;
+            public char Kind;         // 'Q' pista, 'J' tubo
+            public int Cell;
+            public char Channel;
+        }
+
+        public readonly List<Item> Items = new List<Item>();
+        public readonly List<Helper> Tubes = new List<Helper>();
+        public readonly List<Helper> Clues = new List<Helper>();
+        public readonly List<int> Pages = new List<int>();
 
         public readonly LevelDefinition Level;
         public readonly int W, H;
@@ -67,6 +89,14 @@ namespace EntreDosMons.Levels.Validation
         public int RowOf(int cell) => cell / W;
         public bool Inside(int x, int row) => x >= 0 && x < W && row >= 0 && row < H;
         public char At(int x, int row) => Inside(x, row) ? Grid[Index(x, row)] : '.';
+        // El otro tubo con la misma letra (o null).
+        public Helper PartnerTube(Helper tube)
+        {
+            foreach (Helper t in Tubes)
+                if (t != tube && t.Channel == tube.Channel && t.Channel != '\0') return t;
+            return null;
+        }
+
         public World WorldOf(int row) => CaveTop >= 0 && row >= CaveTop ? World.Cueva : World.Exterior;
 
         public static string LabelOf(char kind)
@@ -81,6 +111,14 @@ namespace EntreDosMons.Levels.Validation
                 case LevelLegend.Lift: return "montacargas";
                 case LevelLegend.Box: return "caja";
                 case LevelLegend.Charger: return "cargador";
+                case LevelLegend.PuzzleConsole: return "consola de puzle";
+                case LevelLegend.KeyLock: return "cerradura";
+                case LevelLegend.FuseBox: return "cuadro eléctrico";
+                case LevelLegend.KeyItem: return "llave";
+                case LevelLegend.FuseItem: return "fusible";
+                case LevelLegend.Clue: return "pista";
+                case LevelLegend.Tube: return "tubo neumático";
+                case LevelLegend.Page: return "página del cuaderno";
                 default: return LevelLegend.IsWater(kind) ? "agua" : kind.ToString();
             }
         }
@@ -104,13 +142,20 @@ namespace EntreDosMons.Levels.Validation
                         case LevelLegend.Charger: Chargers.Add(i); break;
                         case LevelLegend.Checkpoint: Checkpoints.Add(i); break;
                         case LevelLegend.SwingAnchor: Swings.Add(i); break;
+                        case LevelLegend.Page: Pages.Add(i); break;
+                        case LevelLegend.KeyItem:
+                        case LevelLegend.FuseItem:
+                            Items.Add(new Item { Id = Items.Count, Kind = c, Cell = i });
+                            break;
+                        case LevelLegend.Tube: Tubes.Add(new Helper { Id = Tubes.Count, Kind = c, Cell = i, Channel = wire }); break;
+                        case LevelLegend.Clue: Clues.Add(new Helper { Id = Clues.Count, Kind = c, Cell = i, Channel = wire }); break;
                     }
                     if (LevelLegend.IsSignalSource(c))
                         Sources.Add(new Source { Id = Sources.Count, Kind = c, X = x, Row = row, Channel = wire });
                     else if (c == LevelLegend.Door && !seen[i]) ParseDoor(x, row, seen);
                     else if (c == LevelLegend.Lift && !seen[i]) ParseLift(x, row, seen);
                     else if (LevelLegend.IsWater(c) && !seen[i]) ParseWater(x, row, seen);
-                    else if (wire != '\0' && !LevelLegend.IsSignalReceiver(c))
+                    else if (wire != '\0' && !LevelLegend.IsSignalReceiver(c) && !LevelLegend.IsWiredHelper(c))
                         Errors.Add($"Hay un cable '{wire}' en ({x},{row}) encima de '{c}', que no es ni fuente ni receptor.");
                 }
             }

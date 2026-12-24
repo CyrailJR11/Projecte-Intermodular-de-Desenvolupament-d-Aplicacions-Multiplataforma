@@ -36,7 +36,8 @@ namespace EntreDosMons
         void Update()
         {
             if (DialogueManager.IsCinematicPlaying) return;
-            if (Character.IsHeadUnderwater) Breath -= Time.deltaTime;
+            // La dificultad cambia cuánto aguanta: en Fácil el aire baja más despacio, en Difícil más deprisa.
+            if (Character.IsHeadUnderwater) Breath -= Time.deltaTime / GameSettings.BreathMultiplier;
             else Breath += Time.deltaTime * refillMultiplier;
             Breath = Mathf.Clamp(Breath, 0f, maxBreath);
             if (Breath <= 0f)

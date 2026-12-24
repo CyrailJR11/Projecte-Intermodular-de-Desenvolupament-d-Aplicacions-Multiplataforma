@@ -14,14 +14,28 @@ namespace EntreDosMons.Levels
         public readonly string[] Wiring;
         public readonly ChannelInfo[] Channels;
         public readonly DialogueSpot[] Dialogues;
+        // Puzles de las consolas 'Z' (uno por canal) y textos de las páginas del cuaderno 'n' de este nivel.
+        public readonly PuzzleSpot[] Puzzles;
+        public readonly string Zone;          // zona del mapa del mundo (para el menú de capítulos)
 
-        public LevelDefinition(string name, string[] map, string[] wiring, ChannelInfo[] channels, DialogueSpot[] dialogues)
+        public LevelDefinition(string name, string[] map, string[] wiring, ChannelInfo[] channels, DialogueSpot[] dialogues,
+            PuzzleSpot[] puzzles = null, string zone = "")
         {
             Name = name;
             Map = map;
             Wiring = wiring ?? new string[0];
             Channels = channels ?? new ChannelInfo[0];
             Dialogues = dialogues ?? new DialogueSpot[0];
+            Puzzles = puzzles ?? new PuzzleSpot[0];
+            Zone = zone ?? "";
+        }
+
+        public bool TryGetPuzzle(char channel, out PuzzleSpot spot)
+        {
+            foreach (PuzzleSpot p in Puzzles)
+                if (p.Channel == channel) { spot = p; return true; }
+            spot = default;
+            return false;
         }
 
         public override string ToString() => Name;
@@ -82,6 +96,35 @@ namespace EntreDosMons.Levels
             Id = id;
             Description = description;
             RequireAll = requireAll;
+        }
+    }
+
+    // Tipos de puzle de las consolas 'Z'. Cada uno abre su propia ventana (Assets/Scripts/Puzzles).
+    public enum PuzzleKind
+    {
+        Candado,      // candado de ruedas: el código está en la pista 'Q' del otro mundo
+        Tuberias,     // girar tuberías hasta que el agua (o la corriente) llegue de la entrada a la salida
+        Luces,        // "apaga las luces": cada interruptor cambia él y sus vecinos; hay que dejarlos todos encendidos
+        Radio,        // sintonizar la frecuencia del walkie (la frecuencia está en la pista)
+        Memoria,      // repetir la secuencia de símbolos que enseña la consola (o la pista)
+        Deslizante,   // puzle de piezas deslizantes: recomponer el dibujo de la flor
+        Engranajes,   // girar engranajes hasta alinear las marcas con los símbolos de la pista
+    }
+
+    // Un puzle de una consola 'Z'. Channel = la letra de cable de la consola (y de su pista 'Q', si tiene).
+    public struct PuzzleSpot
+    {
+        public readonly char Channel;
+        public readonly PuzzleKind Kind;
+        public readonly string Title;     // título de la ventana ("Candado del cobertizo")
+        public readonly string Story;     // una frase que explica por qué está ahí
+
+        public PuzzleSpot(char channel, PuzzleKind kind, string title, string story = "")
+        {
+            Channel = channel;
+            Kind = kind;
+            Title = title;
+            Story = story ?? "";
         }
     }
 

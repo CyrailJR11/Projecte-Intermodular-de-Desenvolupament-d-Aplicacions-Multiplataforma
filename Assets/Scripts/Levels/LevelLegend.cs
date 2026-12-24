@@ -45,6 +45,20 @@ namespace EntreDosMons.Levels
         public const char LiftPath = ':';      // recorrido del montacargas (vacío)
         // El agua ('~' 'w') también puede ser receptor: si tiene cable, se vacía cuando el canal se activa.
 
+        // ---------- Versión final: puzles, pistas, objetos e inventario ----------
+        // Fuentes nuevas (también encienden un canal):
+        public const char PuzzleConsole = 'Z'; // consola de puzle: abre una ventana con un puzle (candado, tuberías...)
+        public const char KeyLock = 'Y';       // cerradura vieja del bosque: se abre con una llave 'K'
+        public const char FuseBox = 'U';       // cuadro eléctrico de la estación: se enciende con un fusible 'F'
+        // Objetos que se cogen con E (van al inventario del personaje):
+        public const char KeyItem = 'K';       // llave oxidada
+        public const char FuseItem = 'F';      // fusible de la estación
+        // Ayudas:
+        public const char Clue = 'Q';          // pista (pizarra, nota o pantalla): la misma letra de cable que su consola 'Z'
+        public const char Tube = 'J';          // tubo neumático: dos 'J' con la misma letra de cable (una en cada mundo)
+                                               // mandan objetos de un mundo al otro
+        public const char Page = 'n';          // página perdida del cuaderno de papá (coleccionable, opcional)
+
         // ---------- Tiles de los objetos (los busca el LevelBuilder por nombre) ----------
         public const string SpikesExterior = "ext_punxes";
         public const string SpikesCave = "cova_punxes";
@@ -92,7 +106,13 @@ namespace EntreDosMons.Levels
         }
 
         public static bool IsWater(char c) => c == WaterSurface || c == WaterFill;
-        public static bool IsSignalSource(char c) => c == Lever || c == Terminal || c == Plate || c == Crystal;
+        public static bool IsSignalSource(char c) => c == Lever || c == Terminal || c == Plate || c == Crystal
+            || c == PuzzleConsole || c == KeyLock || c == FuseBox;
+        public static bool IsItem(char c) => c == KeyItem || c == FuseItem;
+        // Qué objeto abre cada cerradura ('Y' → llave, 'U' → fusible).
+        public static char ItemFor(char lockKind) => lockKind == KeyLock ? KeyItem : lockKind == FuseBox ? FuseItem : '\0';
+        // Casillas que llevan cable pero no son ni fuentes ni receptores (pistas y tubos).
+        public static bool IsWiredHelper(char c) => c == Clue || c == Tube;
         public static bool IsSignalReceiver(char c) => c == Door || c == Lift || IsWater(c);
         public static bool IsDialogue(char c) => c >= '1' && c <= '9';
     }

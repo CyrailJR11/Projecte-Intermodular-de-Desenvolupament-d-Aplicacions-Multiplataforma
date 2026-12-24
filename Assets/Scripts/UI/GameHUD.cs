@@ -42,6 +42,7 @@ namespace EntreDosMons.UI
             public UnityEngine.UI.Image barFill;
             public UnityEngine.UI.Image barIcon;
             public UnityEngine.UI.Text barText;
+            public UnityEngine.UI.Text inventory;   // lo que lleva encima (llave, fusible)
         }
 
         Font font;
@@ -160,6 +161,11 @@ namespace EntreDosMons.UI
             p.barFill.fillOrigin = right ? 1 : 0;
             p.barText = MakeText("Valor", barRect, 8, right ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft);
             Place(p.barText.rectTransform, a, new Vector2(dir * 86f, 0f), new Vector2(40f, 10f));
+
+            p.inventory = MakeText("Inventario", root, 12, align);
+            p.inventory.font = GameFonts.Bold;
+            p.inventory.color = Highlight;
+            Place(p.inventory.rectTransform, anchor, new Vector2(side, -47f), new Vector2(160f, 16f));
             return p;
         }
 
@@ -223,6 +229,8 @@ namespace EntreDosMons.UI
                 panel.hearts[i].enabled = i < max;
                 panel.hearts[i].color = health != null && i < health.Lives ? HeartColor : Dim;
             }
+            var inv = player != null ? player.GetComponent<Mechanics.CharacterInventory>() : null;
+            panel.inventory.text = inv != null && !inv.IsEmpty ? "Lleva: " + inv.Describe() : "";
         }
 
         void FindCharacters()
