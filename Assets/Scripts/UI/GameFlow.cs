@@ -397,7 +397,7 @@ namespace EntreDosMons.UI
                 () => "Vuelve a intentarlo para mejorar la medalla.");
             Add("Menú principal", () => { SaveSystem.ReachLevel(Mathf.Min(r.Level + 1, LevelLibrary.Levels.Length - 1)); ShowTitle(); },
                 () => "Se guarda: seguirás por el siguiente nivel.");
-            Layout(-70f);
+            Layout(-40f);   // así "Menú principal" no pisa la línea de teclas
         }
 
         // ---------- Logros (idea 5) ----------
@@ -415,7 +415,7 @@ namespace EntreDosMons.UI
             body.text = sb.ToString();
             body.fontSize = 11;
             Add("Volver", back, () => $"Conseguidos: {Achievements.UnlockedCount} de {Achievements.All.Count}.");
-            Layout(-120f);
+            Layout(-75f);    // entre la lista y el texto de ayuda
         }
 
         // ---------- Final ----------
