@@ -53,6 +53,26 @@ namespace EntreDosMons
             if (data.pages == null) data.pages = new List<string>();
             if (data.records == null) data.records = new List<LevelRecord>();
             if (data.achievements == null) data.achievements = new List<string>();
+            Sanitize(data);
+        }
+
+        // [Seguridad] La partida es texto en el registro y alguien podría editarla a mano: se corrigen los valores
+        // imposibles (niveles que no existen, números negativos...) para que el juego nunca se rompa al cargarla.
+        public static void Sanitize(SaveData d)
+        {
+            int last = Levels.LevelLibrary.Levels.Length - 1;
+            d.currentLevel = Mathf.Clamp(d.currentLevel, 0, last);
+            d.unlockedLevel = Mathf.Clamp(d.unlockedLevel, d.currentLevel, last);
+            d.deaths = Mathf.Max(0, d.deaths);
+            d.puzzlesSolved = Mathf.Max(0, d.puzzlesSolved);
+            d.timesFinished = Mathf.Max(0, d.timesFinished);
+            if (float.IsNaN(d.playSeconds) || float.IsInfinity(d.playSeconds) || d.playSeconds < 0f) d.playSeconds = 0f;
+            if (d.hasGame && d.seed == 0) d.seed = 1;
+            d.pages.RemoveAll(string.IsNullOrEmpty);
+            d.achievements.RemoveAll(string.IsNullOrEmpty);
+            d.records.RemoveAll(r => r == null || r.level < 0 || r.level > last);
+            foreach (LevelRecord r in d.records)
+                if (!System.Enum.IsDefined(typeof(Medal), r.medal)) r.medal = Medal.Ninguna;
         }
 
         public static void Save()

@@ -100,7 +100,7 @@ namespace EntreDosMons.UI
             help = UIKit.Text("Ayuda", root, "", GameFonts.Body, 12, TextAnchor.MiddleCenter, UIKit.Mist,
                 UIKit.Bottom, new Vector2(0f, 34f), new Vector2(560f, 30f), true);
             prompt = UIKit.Text("Teclas", root, "Flechas: elegir · Intro: aceptar · Esc: volver", GameFonts.Body, 10, TextAnchor.MiddleCenter,
-                UIKit.Steel, UIKit.Bottom, new Vector2(0f, 10f), new Vector2(560f, 14f));
+                UIKit.Mist, UIKit.Bottom, new Vector2(0f, 10f), new Vector2(560f, 14f));
 
             fade = UIKit.Fill("Fundido", transform, UIKit.WithAlpha(UIKit.Night, 0f));
         }
@@ -203,12 +203,20 @@ namespace EntreDosMons.UI
             foreach (Difficulty d in new[] { Difficulty.Facil, Difficulty.Normal, Difficulty.Dificil })
             {
                 Difficulty diff = d;
-                Add(GameSettings.Name(diff), () => StartNewGame(diff), () => GameSettings.Description(diff));
+                Add(GameSettings.Name(diff), () => ConfirmNewGame(diff), () => GameSettings.Description(diff));
             }
             Add("Volver", ShowTitle);
             Layout();
             selected = 1;   // Normal
             Refresh();
+        }
+
+        // Si ya hay una partida empezada, se pregunta antes de borrarla (se perderían el nivel y las páginas).
+        void ConfirmNewGame(Difficulty d)
+        {
+            if (!SaveSystem.HasGame) { StartNewGame(d); return; }
+            ShowConfirm("Ya tienes una partida empezada. Si empiezas otra, se pierden el nivel al que habías llegado y las páginas del cuaderno (las medallas y los logros se quedan).",
+                () => StartNewGame(d), ShowNewGame);
         }
 
         void StartNewGame(Difficulty d)

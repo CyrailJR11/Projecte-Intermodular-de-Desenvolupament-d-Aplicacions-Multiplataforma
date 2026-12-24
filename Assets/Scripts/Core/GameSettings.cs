@@ -70,13 +70,15 @@ namespace EntreDosMons
         }
 
         // ---------- Guardar y cargar ----------
+        static float Safe01(float v, float fallback) => float.IsNaN(v) || v < 0f || v > 1f ? fallback : v;
+
         static void Load()
         {
             if (loaded) return;
             loaded = true;
             difficulty = (Difficulty)Mathf.Clamp(PlayerPrefs.GetInt(KeyDifficulty, (int)Difficulty.Normal), 0, 2);
-            volume = PlayerPrefs.GetFloat(KeyVolume, 0.7f);
-            music = PlayerPrefs.GetFloat(KeyMusic, 0.5f);
+            volume = Safe01(PlayerPrefs.GetFloat(KeyVolume, 0.7f), 0.7f);   // [Seguridad] valores fuera de 0..1 → por defecto
+            music = Safe01(PlayerPrefs.GetFloat(KeyMusic, 0.5f), 0.5f);
             GameAudio.volume = volume;
         }
 
