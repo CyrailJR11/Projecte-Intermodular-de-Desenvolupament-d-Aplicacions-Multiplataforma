@@ -210,12 +210,20 @@ namespace EntreDosMons.UI
             Say(L.F("Ranura {0}", s) + (err != null ? " · " + L.T(err) : ""));
         }
 
+        // En la versión web no hay carpetas de verdad: los niveles se guardan en PlayerPrefs (como la partida).
+        static bool UsePrefs => Application.platform == RuntimePlatform.WebGLPlayer;
+        static string PrefsKey(int s) => "edm_nivel_" + Mathf.Clamp(s, 1, 3);
+
         void Save(bool quiet = false)
         {
             try
             {
-                Directory.CreateDirectory(Folder);
-                File.WriteAllText(PathOf(slot), level.ToText());
+                if (UsePrefs) { PlayerPrefs.SetString(PrefsKey(slot), level.ToText()); PlayerPrefs.Save(); }
+                else
+                {
+                    Directory.CreateDirectory(Folder);
+                    File.WriteAllText(PathOf(slot), level.ToText());
+                }
                 if (!quiet) { Say("<color=#62B56B>" + L.F("Guardado en la ranura {0}.", slot) + "</color>"); GameAudio.Play("carga"); }
             }
             catch (Exception e)
@@ -238,6 +246,12 @@ namespace EntreDosMons.UI
             string path = PathOf(s);
             try
             {
+                if (UsePrefs)
+                {
+                    string saved = PlayerPrefs.GetString(PrefsKey(s), "");
+                    if (saved.Length == 0) { error = "No hay nada guardado en esta ranura."; return null; }
+                    return CustomLevel.TryParse(saved, out CustomLevel p, out error) ? p : null;
+                }
                 if (!File.Exists(path)) { error = "No hay nada guardado en esta ranura."; return null; }
                 if (new FileInfo(path).Length > CustomLevel.MaxFileChars * 2) { error = "El archivo es demasiado grande."; return null; }
                 return CustomLevel.TryParse(File.ReadAllText(path), out CustomLevel l, out error) ? l : null;

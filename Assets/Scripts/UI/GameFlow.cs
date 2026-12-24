@@ -198,7 +198,7 @@ namespace EntreDosMons.UI
             Add(L.T("Cuaderno de papá"), () => ShowNotebook(ShowTitle, 0), () => L.F("Páginas encontradas: {0}/{1}", SaveSystem.Data.pages.Count, NotebookPages.Total));
             Add(L.T("Cómo se juega"), () => ShowHowTo(ShowTitle), () => L.T("Controles y objetos."));
             Add(L.T("Créditos"), () => ShowCredits(ShowTitle), () => L.T("Quién ha hecho el juego."));
-            Add(L.T("Salir"), Quit, () => L.T("Cerrar el juego."));
+            if (!IsWeb) Add(L.T("Salir"), Quit, () => L.T("Cerrar el juego."));   // en el navegador no se puede cerrar
             Layout();
         }
 
@@ -425,7 +425,7 @@ namespace EntreDosMons.UI
             Add(L.T("Cómo se juega"), () => ShowHowTo(ShowPause));
             if (builder != null && builder.IsCustom) Add(L.T("Volver al editor"), BackToEditor);
             else Add(L.T("Menú principal"), () => { SaveSystem.Save(); ShowTitle(); }, () => L.T("Se guarda el nivel en el que estás."));
-            Add(L.T("Salir del juego"), Quit);
+            if (!IsWeb) Add(L.T("Salir del juego"), Quit);
             Layout();
         }
 
@@ -726,6 +726,8 @@ namespace EntreDosMons.UI
             string s = dot >= 0 ? name.Substring(dot + 1).Trim() : name;
             return s.Length > 30 ? s.Substring(0, 29) + "…" : s;
         }
+
+        static bool IsWeb => Application.platform == RuntimePlatform.WebGLPlayer;
 
         static void Quit()
         {
