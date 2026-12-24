@@ -17,10 +17,13 @@ namespace EntreDosMons.Levels
         // Puzles de las consolas 'Z' (uno por canal) y textos de las páginas del cuaderno 'n' de este nivel.
         public readonly PuzzleSpot[] Puzzles;
         public readonly string Zone;          // zona del mapa del mundo (para el menú de capítulos)
+        // Huida contrarreloj (idea 5): segundos para terminar el nivel antes de que se derrumbe todo (0 = sin límite).
+        public readonly float TimeLimit;
 
         public LevelDefinition(string name, string[] map, string[] wiring, ChannelInfo[] channels, DialogueSpot[] dialogues,
-            PuzzleSpot[] puzzles = null, string zone = "")
+            PuzzleSpot[] puzzles = null, string zone = "", float timeLimit = 0f)
         {
+            TimeLimit = timeLimit;
             Name = name;
             Map = map;
             Wiring = wiring ?? new string[0];

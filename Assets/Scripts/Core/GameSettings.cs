@@ -87,6 +87,8 @@ namespace EntreDosMons
         public static float BreathMultiplier => Pick(1.5f, 1f, 0.75f);        // segundos que Nil aguanta bajo el agua
         // Segundos hasta que se puede pedir una pista en un puzle (-1 = nunca).
         public static float HintDelay => Pick(0f, 45f, -1f);
+        // Huida contrarreloj: más o menos tiempo según la dificultad, y la mitad más con el modo asistido.
+        public static float EscapeTimeMultiplier => Pick(1.25f, 1f, 0.85f) * (Assist ? 1.5f : 1f);
 
         public static string Name(Difficulty d) => L.T(d == Difficulty.Facil ? "Fácil" : d == Difficulty.Normal ? "Normal" : "Difícil");
 

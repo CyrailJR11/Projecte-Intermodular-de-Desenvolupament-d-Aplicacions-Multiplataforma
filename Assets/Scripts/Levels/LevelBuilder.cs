@@ -64,6 +64,40 @@ namespace EntreDosMons.Levels
         // Se avisa al terminar el último nivel (lo escucha GameFlow para enseñar el final).
         public static event System.Action GameFinished;
 
+        void OnEnable() => LevelRun.TimeUp += OnTimeUp;
+        void OnDisable() => LevelRun.TimeUp -= OnTimeUp;
+
+        // Huida contrarreloj: se acabó el tiempo → todo se derrumba, cuenta como una vida perdida y se repite el nivel.
+        void OnTimeUp()
+        {
+            if (!Application.isPlaying || changingLevel) return;
+            LevelRun.AddDeath();
+            GameAudio.Play("derrumbe");
+            Effects.Shake(0.35f, 1.2f);
+            GameHUD.Say(L.T("¡Se acabó el tiempo! La estación se ha derrumbado. Otra vez..."), 3f);
+            StartCoroutine(RestartAfter(1.4f));
+        }
+
+        System.Collections.IEnumerator RestartAfter(float seconds)
+        {
+            yield return new WaitForSecondsRealtime(seconds);
+            RestartLevel();
+        }
+
+        float rumbleTimer;
+
+        // Durante la huida la estación tiembla cada vez más a menudo a medida que se acaba el tiempo.
+        void UpdateEscapeRumble()
+        {
+            if (!LevelRun.HasTimeLimit || !LevelRun.Running || Time.timeScale <= 0f) return;
+            rumbleTimer -= Time.deltaTime;
+            if (rumbleTimer > 0f) return;
+            float left = LevelRun.TimeLeft / Mathf.Max(1f, LevelRun.TimeLimit);   // 1 → 0
+            rumbleTimer = Mathf.Lerp(1.5f, 9f, left) * Random.Range(0.7f, 1.3f);
+            Effects.Shake(Mathf.Lerp(0.18f, 0.05f, left), 0.6f);
+            if (left < 0.25f) GameAudio.Play("temblor");
+        }
+
         void Start()
         {
             SetupGameplay();
@@ -76,7 +110,10 @@ namespace EntreDosMons.Levels
             // El reloj del nivel corre mientras se juega (también con una ventana de puzle abierta: pensar cuenta),
             // pero no en los menús de pausa ni en la pantalla de resultados.
             if (Application.isPlaying && (GameFlow.Instance == null || GameFlow.Instance.Current == GameFlow.State.Playing))
+            {
                 LevelRun.Tick(Time.unscaledDeltaTime);
+                UpdateEscapeRumble();
+            }
 
             if (GameInput.RestartPressed() && !DialogueManager.IsCinematicPlaying && !PuzzleWindow.IsOpen && Time.timeScale > 0f)
             {

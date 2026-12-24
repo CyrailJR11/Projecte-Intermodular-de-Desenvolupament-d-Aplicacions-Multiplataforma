@@ -209,6 +209,14 @@ namespace EntreDosMons.UI
             clock.enabled = LevelRun.Running;
             clock.text = $"{(int)LevelRun.Time / 60}:{(int)LevelRun.Time % 60:00}   x{LevelRun.Deaths}";
             clock.color = goldPossible ? Highlight : Ink;
+            if (LevelRun.HasTimeLimit)
+            {
+                // Huida: cuenta atrás grande. En los últimos 30 segundos se pone roja y parpadea.
+                float left = LevelRun.TimeLeft;
+                clock.text = $"{L.T("HUIDA")} {(int)left / 60}:{(int)left % 60:00}   x{LevelRun.Deaths}";
+                bool hurry = left <= 30f;
+                clock.color = hurry && Mathf.Repeat(Time.unscaledTime, 0.6f) < 0.3f ? new Color(1f, 0.3f, 0.25f) : (hurry ? Color.white : Highlight);
+            }
 
             if (toastTimer > 0f)
             {
