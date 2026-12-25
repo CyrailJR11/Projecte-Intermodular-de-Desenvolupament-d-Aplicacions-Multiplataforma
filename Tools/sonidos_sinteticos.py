@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Sonidos de reserva para las ideas nuevas (gancho, imán, error, derrumbe, temblor), hechos por código.
-Se usan si no hay versión de ElevenLabs: el juego carga Resources/Audio/<nombre> y, si falta, no suena.
+Ya no se usan en el juego: los 5 sonidos son de ElevenLabs. Este script los rehace como copia de reserva (sobrescribe los WAV de Resources/Audio).
 Uso: python3 Tools/sonidos_sinteticos.py   (necesita numpy)
 """
 import os, wave
