@@ -12,7 +12,7 @@
 [![itch.io](https://img.shields.io/badge/itch.io-Entre_Dos_Mundos-FA5C5C?logo=itchdotio&logoColor=white)](https://pabloabaad25.itch.io/entre-dos-mundos)
 [![Instagram](https://img.shields.io/badge/Instagram-@pcpixelstudio__oficial-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/pcpixelstudio_oficial/)
 ![Estado](https://img.shields.io/badge/estado-versión_final_(en_pruebas)-FFD34E)
-![Niveles](https://img.shields.io/badge/niveles-12-6BBF59)
+![Niveles](https://img.shields.io/badge/niveles-13-6BBF59)
 ![Puzles](https://img.shields.io/badge/puzles_en_ventana-8-4B89A6)
 
 [Jugar en itch.io](https://pabloabaad25.itch.io/entre-dos-mundos) ·
@@ -33,7 +33,7 @@ Una vieja estación de investigación escondida bajo la montaña ha dejado de fu
 
 **Nil**, un joven explorador, sube a la montaña con el cuaderno de su padre para descubrir qué ha pasado. Al mismo tiempo, en las cuevas, **Volt**, un pequeño robot de mantenimiento, despierta en la oscuridad con la batería casi vacía.
 
-Los dos avanzan por separado, pero lo que hace uno abre el camino al otro: si Nil tira un tronco al río, el agua deja de entrar en la cueva de Volt; si Volt reactiva un generador, fuera se enciende un ascensor para Nil. El objetivo es llegar a la Sala de Control de la estación y volver a ponerla en marcha en un puzle final donde, por fin, los dos se encuentran. El juego tiene **12 niveles**, un **final** y un **epílogo secreto** para quien encuentre todas las páginas del cuaderno.
+Los dos avanzan por separado, pero lo que hace uno abre el camino al otro: si Nil tira un tronco al río, el agua deja de entrar en la cueva de Volt; si Volt reactiva un generador, fuera se enciende un ascensor para Nil. El objetivo es llegar a la Sala de Control de la estación y volver a ponerla en marcha en un puzle final donde, por fin, los dos se encuentran. El juego tiene **13 niveles** (el último, una huida contrarreloj), un **final** y un **epílogo secreto** para quien encuentre todas las páginas del cuaderno.
 
 <div align="center">
 <img src="docs/img/nil_y_volt.jpg" alt="Nil y Volt" width="85%">
@@ -62,7 +62,13 @@ Inspirado en *Celeste*, *Brothers: A Tale of Two Sons*, *Limbo* y *Hollow Knight
 
 | | |
 |---|---|
-| 🗺️ **12 niveles largos** | Del Prólogo a la Sala de Control, de 145 a 175 casillas de ancho cada uno. Todos se generan por código. |
+| 🗺️ **13 niveles** | Del Prólogo a la Sala de Control, de 145 a 175 casillas de ancho, más la **huida final contrarreloj** (la estación se derrumba). Todos se generan por código. |
+| 🌐 **3 idiomas** | Castellano, català e inglés, elegibles en *Opciones* (753 textos traducidos, diálogos incluidos). |
+| 🪝 **Gancho y imán** | Nil se cuelga de las anillas con el gancho (`F`) y Volt atrae cajas de metal con el imán (`G`). |
+| 🛠️ **Editor de niveles** | Desde el menú de título: pinta tu nivel, compruébalo con el validador, guárdalo en 3 ranuras y juégalo. |
+| 📖 **Viñetas de historia** | Escenas ilustradas entre capítulos. |
+| ♿ **Accesibilidad** | Modo daltónico (letra en cada cable), modo asistido (las trampas no quitan vidas) y opción para quitar el temblor de cámara. Teclas configurables. |
+| 🌍 **Versión web** | Menú de Unity para crear la versión WebGL lista para subir a itch.io. |
 | 🌍 **6 mundos** | Bosque, Cresta del viento, Minas de cristal, Cima helada, Observatorio y Núcleo, cada uno con sus colores y su música. |
 | 🧩 **8 puzles en ventana** | Candado, Tuberías, Luces, Radio, Memoria, Deslizante, Engranajes y Espejos. La pista de algunos está en el otro mundo. Cada partida cambia las soluciones. |
 | 🔑 **Objetos con sentido** | Llaves y cerraduras, fusibles y cuadros eléctricos, tubos neumáticos para pasar objetos de un mundo al otro, pistas y 10 páginas del cuaderno de papá. |
@@ -91,7 +97,7 @@ Inspirado en *Celeste*, *Brothers: A Tale of Two Sons*, *Limbo* y *Hollow Knight
 <sub>Los 6 mundos.</sub>
 </div>
 
-### Los 12 niveles
+### Los 13 niveles
 
 | # | Nivel |
 |---|---|
@@ -107,6 +113,7 @@ Inspirado en *Celeste*, *Brothers: A Tale of Two Sons*, *Limbo* y *Hollow Knight
 | 9 | Capítulo 3 · Comunicaciones |
 | 10 | Capítulo 3 · La cúpula |
 | 11 | Final · La Sala de Control |
+| 12 | Huida · La estación se derrumba (contrarreloj) |
 
 ---
 
@@ -138,11 +145,16 @@ Robot de mantenimiento de la estación. Botas magnéticas, linterna y una bater�
 | Trepar cuerdas y escaleras | `W` / `S` |
 | Cambiar entre Nil y Volt | `Q` |
 | Girar válvula, usar terminal o consola, coger objetos, avanzar diálogo | `E` |
-| Invertir la gravedad (solo Volt) | `F` |
+| Invertir la gravedad (Volt) / lanzar el gancho a una anilla (Nil) | `F` |
+| Imán: atraer cajas de metal (solo Volt) | `G` |
 | Encender la linterna (solo Volt) | `L` |
 | Reiniciar el nivel | `R` |
 | Pausa | `Esc` o `P` |
 | Mando | También se puede jugar con mando |
+
+Las teclas se pueden cambiar en *Opciones › Controles*.
+
+**Editor de niveles:** ratón para pintar/borrar, rueda o `Tab` para elegir pieza, `C` canal del cable, `Z` mundo, `+`/`-` ancho, `1`/`2`/`3` ranura, `G` guardar, `L` cargar, `N` nuevo, `V` validar, `P` probar, `Esc` guardar y salir.
 
 ---
 
@@ -213,6 +225,9 @@ La leyenda completa está en `LevelLegend.cs`. `LevelBuilder` coloca los tiles e
 <br><br>
 <img src="docs/img/version_final/nivel_11.png" alt="Nivel 11, Final" width="100%"><br>
 <sub><b>Nivel 11 · La Sala de Control</b></sub>
+<br><br>
+<img src="docs/img/version_final/nivel_12.png" alt="Nivel 12, Huida" width="100%"><br>
+<sub><b>Nivel 12 · Huida</b>: contrarreloj, con gancho, imán y la estación cayéndose (vista previa generada desde el código).</sub>
 </div>
 
 ---
@@ -263,8 +278,9 @@ CharacterTrigger (abstracta)          └─ NotebookPage
 
 ### ✅ Pruebas
 
-- `LevelSolver` recorre todos los estados de cada nivel y comprueba que tiene solución, que **ningún objeto sobra** y que **Nil y Volt se necesitan**. Los 12 niveles pasan.
+- `LevelSolver` recorre todos los estados de cada nivel y comprueba que tiene solución, que **ningún objeto sobra** y que **Nil y Volt se necesitan**. Los 13 niveles pasan.
 - Tests **EditMode** (flujo de niveles, arquitectura POO, puzles y seguridad: una partida guardada manipulada o dañada se corrige sola) y **PlayMode** (empujar cajas, placas, válvulas, montacargas) en *Window › General › Test Runner*.
+- `LevelEditorTests`: un nivel nuevo del editor se puede terminar, guardar y cargar da lo mismo, y un archivo de nivel manipulado no entra.
 
 ---
 
@@ -285,7 +301,7 @@ Pixel art a 32 px por unidad, con cámara *Pixel Perfect* a 640×360. Dos juegos
 
 | Rama | Contenido |
 |---|---|
-| [`main`](../../tree/main) | **Versión actual del juego.** Proyecto de Unity 6.3 LTS completo: 12 niveles, 6 mundos, puzles en ventana, trampas, menús, dificultades, arquitectura POO y pruebas. Usa esta. |
+| [`main`](../../tree/main) | **Versión actual del juego.** Proyecto de Unity 6.3 LTS completo: 13 niveles, 6 mundos, puzles en ventana, trampas, menús, dificultades, arquitectura POO y pruebas. Usa esta. |
 | [`upload/entre-dos-mons`](../../tree/upload/entre-dos-mons) | Primera subida del proyecto completo (niveles por código, paletas, escena). Ya fusionada en `main`. |
 | `claude/*` | Ramas de trabajo de cada cambio (mecánicas, diálogos, refactor POO, pantalla, versión final…). Fusionadas en `main` mediante pull requests. |
 
@@ -319,12 +335,13 @@ git clone https://github.com/CyrailJR11/Projecte-Intermodular-de-Desenvolupament
 
 1. En Unity Hub, pulsa **Add project from disk** y elige la carpeta clonada.
 2. Abre `Assets/Scenes/SampleScene.unity`.
-3. Usa el menú **Entre Dos Mundos** de la barra superior:
+3. Usa el menú **Entre Dos Mons** de la barra superior:
    - **1. Crear tiles y paletas**: crea un Tile por cada PNG y las paletas *Exterior* y *Coves*.
    - **2. Preparar escena de prueba**: Grid con 3 Tilemaps, cámara pixel perfect y el gestor de diálogos.
    - **3. Usar niveles por código**: monta el nivel a partir de `LevelLibrary`.
    - **4. Crear prefabs**: rehace los prefabs (se crean solos al abrir el proyecto).
    - **5. Validar niveles**: escribe en la Consola la solución de cada nivel.
+   - **6. Crear versión web (itch.io)**: crea `Builds/EntreDosMundos_web.zip` para subirlo a itch.io (si da error, usa **6b**, sin compresión).
 4. Pulsa ▶️ **Play**. El juego empieza en el menú de título.
 
 > **Para probar un nivel sin pasar por los menús:** selecciona el objeto que tiene el `LevelBuilder` en la escena y desmarca **Show Menus** en el Inspector.
@@ -356,6 +373,7 @@ Assets/
 ├── Editor/           Menú "Entre Dos Mundos" e importador de pixel art
 ├── Resources/
 │   ├── Dialogues/    dialogos_es.json (guion de Nil y Volt)
+│   ├── Lang/         textos.json (castellano, català e inglés; lo genera Tools/idiomas.py)
 │   └── Prefabs/      Nil, Volt, Caja, Valvula, Terminal, PlacaPresion… (los crea el menú 4)
 ├── Scenes/           SampleScene (sin personajes fijos: el LevelBuilder los instancia)
 ├── Tests/            EditMode (niveles, arquitectura, puzles, seguridad) y PlayMode (cajas, placas, montacargas)
@@ -370,7 +388,7 @@ Assets/
     ├── Dialogue/     DialogueManager, DialogueUI, DialogueTrigger…
     └── Player/       CharacterSwitcher, CameraFollow2D, GameInput, MenuInput…
 
-Tools/                scripts de Python: niveles_finales.py (genera los niveles 2-11),
+Tools/                scripts de Python: niveles_finales.py (genera los niveles 2-12), idiomas.py (traducciones),
                       musica_chiptune.py (música) y sprites_trampas.py (dibujos de las trampas)
 ```
 

@@ -46,7 +46,7 @@ namespace EntreDosMons.Mechanics
         public static bool IsActive(char channel) => state.TryGetValue(channel, out bool on) && on;
 
         public static string Describe(char channel) =>
-            infos.TryGetValue(channel, out ChannelInfo info) ? info.Description : "";
+            infos.TryGetValue(channel, out ChannelInfo info) ? L.T(info.Description) : "";
 
         // Una fuente ha cambiado: se recalcula el canal y, si cambia, se avisa a sus receptores.
         public static void Refresh(char channel)
@@ -81,8 +81,25 @@ namespace EntreDosMons.Mechanics
             new Color32(0xF2, 0xF2, 0xF2, 0xFF), // blanco
         };
 
-        public static Color ColorOf(char channel) =>
-            channel >= 'a' && channel <= 'z' ? (Color)palette[(channel - 'a') % palette.Length] : Color.gray;
+        // Modo daltónico (accesibilidad): paleta Okabe-Ito, pensada para que se distinga con cualquier tipo
+        // de daltonismo. Además cada lucecita enseña la letra de su cable (ChannelLamp).
+        static readonly Color32[] colorblindPalette =
+        {
+            new Color32(0xE6, 0x9F, 0x00, 0xFF), // naranja
+            new Color32(0x56, 0xB4, 0xE9, 0xFF), // azul cielo
+            new Color32(0x00, 0x9E, 0x73, 0xFF), // verde azulado
+            new Color32(0xF0, 0xE4, 0x42, 0xFF), // amarillo
+            new Color32(0x00, 0x72, 0xB2, 0xFF), // azul
+            new Color32(0xD5, 0x5E, 0x00, 0xFF), // bermellón
+            new Color32(0xCC, 0x79, 0xA7, 0xFF), // rosa
+        };
+
+        public static Color ColorOf(char channel)
+        {
+            if (channel < 'a' || channel > 'z') return Color.gray;
+            Color32[] p = GameSettings.Colorblind ? colorblindPalette : palette;
+            return p[(channel - 'a') % p.Length];
+        }
 
         static List<T> ListOf<T>(Dictionary<char, List<T>> dict, char key)
         {

@@ -17,7 +17,7 @@ namespace EntreDosMons
         public bool IsFull => Breath >= maxBreath - 0.001f;
 
         public override float Normalized => maxBreath > 0f ? Breath / maxBreath : 1f;
-        public override string HudLabel => "AIRE";
+        public override string HudLabel => L.T("AIRE");
         public override Color HudColor => Normalized < 0.3f ? (Color)new Color32(0xEE, 0x6C, 0x2F, 0xFF) : (Color)new Color32(0x4B, 0x89, 0xA6, 0xFF);
         public override bool ShowInHud => !IsFull || Character.IsHeadUnderwater;
 

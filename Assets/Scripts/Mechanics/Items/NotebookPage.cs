@@ -23,7 +23,7 @@ namespace EntreDosMons.Mechanics
             if (transform.childCount > 0) transform.GetChild(0).localPosition = new Vector3(0f, Mathf.Sin(t * 2f) * 0.08f, 0f);
         }
 
-        protected override string ActionText(PlayerCharacter who) => "Recoger la página del cuaderno";
+        protected override string ActionText(PlayerCharacter who) => L.T("Recoger la página del cuaderno");
 
         protected override void Use(PlayerCharacter who)
         {
@@ -31,7 +31,7 @@ namespace EntreDosMons.Mechanics
             Achievements.OnPageFound();
             int found = SaveSystem.Data.pages.Count, total = NotebookPages.Total;
             GameAudio.Play("carga", 0.6f);
-            PuzzleWindow.OpenText($"Página del cuaderno ({found}/{total})", NotebookPages.Text(pageId));
+            PuzzleWindow.OpenText(L.F("Página del cuaderno ({0}/{1})", found, total), NotebookPages.Text(pageId));
             Destroy(gameObject);
         }
     }
@@ -60,7 +60,7 @@ namespace EntreDosMons.Mechanics
         public static int LevelOf(string id) => id != null && id.Length >= 3 && int.TryParse(id.Substring(1, 2), out int l) ? l : -1;
 
         public static string Text(string id) =>
-            texts.TryGetValue(LevelOf(id), out string t) ? t : "«...» (la tinta se ha borrado con la humedad)";
+            L.T(texts.TryGetValue(LevelOf(id), out string t) ? t : L.T("«...» (la tinta se ha borrado con la humedad)"));
 
         static int total = -1;
         // Páginas que hay en todo el juego (se cuentan en los mapas).

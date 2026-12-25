@@ -19,6 +19,7 @@ namespace EntreDosMons.Levels
                 case PrefabIds.Nil: return Character<NilCharacter>("Nil", sprite, F(sprite, "Nil/nil", 0), F(sprite, "Nil/nil", 0, 1), F(sprite, "Nil/nil", 2));
                 case PrefabIds.Volt: return Character<VoltCharacter>("Volt", sprite, F(sprite, "Volt/volt", 3), F(sprite, "Volt/volt", 0, 1, 2), F(sprite, "Volt/volt", 4));
                 case PrefabIds.Box: return Box(sprite);
+                case PrefabIds.MetalBox: return MetalBox(sprite);
                 case PrefabIds.Lever: return WithSprite<Lever>(id, sprite("ext_valvula"), 2).gameObject;
                 case PrefabIds.Terminal:
                 {
@@ -206,6 +207,18 @@ namespace EntreDosMons.Levels
             col.size = new Vector2(0.94f, 0.98f);
             col.sharedMaterial = new PhysicsMaterial2D("Caja sin rozamiento") { friction = 0f, bounciness = 0f };
             go.AddComponent<PushableBox>();
+            return go;
+        }
+
+        // Caja de metal (idea 4): igual que la de madera, pero con MetalBox (el imán de Volt la atrae).
+        static GameObject MetalBox(Func<string, Sprite> sprite)
+        {
+            GameObject go = Box(sprite);
+            go.name = PrefabIds.MetalBox;
+            go.GetComponent<SpriteRenderer>().sprite = sprite("cova_caixa_metall");
+            UnityEngine.Object.DestroyImmediate(go.GetComponent<PushableBox>());
+            go.AddComponent<Mechanics.MetalBox>();
+            go.GetComponent<Rigidbody2D>().mass = 3f;
             return go;
         }
 

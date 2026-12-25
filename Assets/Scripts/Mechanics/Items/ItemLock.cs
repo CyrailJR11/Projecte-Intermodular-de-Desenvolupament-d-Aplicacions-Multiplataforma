@@ -29,18 +29,18 @@ namespace EntreDosMons.Mechanics
 
         public string GetPrompt(PlayerCharacter who)
         {
-            if (IsActive) return IsKeyLock ? "Cerradura abierta" : "Cuadro eléctrico encendido";
-            if (!WorldRules.InHomeWorld(who, Position)) return "Esto está en el mundo de " + WorldRules.OtherName(who);
+            if (IsActive) return IsKeyLock ? L.T("Cerradura abierta") : L.T("Cuadro eléctrico encendido");
+            if (!WorldRules.InHomeWorld(who, Position)) return L.T("Esto está en el mundo de ") + WorldRules.OtherName(who);
             if (!CharacterInventory.For(who).Has(Needed))
-                return IsKeyLock ? "Cerrada. Hace falta una llave oxidada" : "Sin corriente. Falta un fusible";
-            return IsKeyLock ? "E · Abrir con la llave" : "E · Poner el fusible";
+                return IsKeyLock ? L.T("Cerrada. Hace falta una llave oxidada") : L.T("Sin corriente. Falta un fusible");
+            return IsKeyLock ? L.T("E · Abrir con la llave") : L.T("E · Poner el fusible");
         }
 
         public void Interact(PlayerCharacter who)
         {
             if (!CanBeUsedBy(who) || WorldRules.JustClosedWindow) return;
             CharacterInventory.For(who).Remove(Needed);
-            GameHUD.Say(IsKeyLock ? "La llave gira con un chirrido... ¡clac!" : "El cuadro vuelve a zumbar.", 2.5f);
+            GameHUD.Say(IsKeyLock ? L.T("La llave gira con un chirrido... ¡clac!") : L.T("El cuadro vuelve a zumbar."), 2.5f);
             SetActive(true);
         }
 

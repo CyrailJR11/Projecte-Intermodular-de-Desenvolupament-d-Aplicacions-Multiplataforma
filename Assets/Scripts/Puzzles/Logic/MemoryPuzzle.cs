@@ -16,7 +16,7 @@ namespace EntreDosMons.Puzzles
         bool lit;
         int flash = -1;          // casilla que se ilumina un momento al pulsarla
         float flashTimer;
-        string status = "Mira bien...";
+        string status = L.T("Mira bien...");
         readonly float onTime, offTime;
 
         public MemoryPuzzle(Difficulty difficulty, int seed) : base(difficulty, seed)
@@ -45,7 +45,7 @@ namespace EntreDosMons.Puzzles
             lit = false;
             timer = 0.6f;   // pequeña pausa antes de empezar
             typed = 0;
-            status = "Mira bien...";
+            status = L.T("Mira bien...");
         }
 
         public override void Tick(float seconds)
@@ -58,7 +58,7 @@ namespace EntreDosMons.Puzzles
             lit = false;
             timer = offTime;
             showing++;
-            if (showing >= Sequence.Count) { showing = -1; status = "Tu turno: repite la secuencia."; }
+            if (showing >= Sequence.Count) { showing = -1; status = L.T("Tu turno: repite la secuencia."); }
         }
 
         public override PuzzleCell Cell(int x, int y)
@@ -68,8 +68,8 @@ namespace EntreDosMons.Puzzles
             return PuzzleCell.Of(Symbols[i], on ? CellTone.Encendido : CellTone.Apagado);
         }
 
-        public override string Instructions => "Fíjate en qué orden se encienden las luces y repítelo pulsándolas.";
-        public override string Status => IsSolved ? "¡Secuencia correcta!" : status + "  (" + typed + "/" + Sequence.Count + ")";
+        public override string Instructions => L.T("Fíjate en qué orden se encienden las luces y repítelo pulsándolas.");
+        public override string Status => IsSolved ? L.T("¡Secuencia correcta!") : status + "  (" + typed + "/" + Sequence.Count + ")";
 
         public override void Press(int x, int y)
         {
@@ -84,7 +84,7 @@ namespace EntreDosMons.Puzzles
                 if (typed == Sequence.Count) IsSolved = true;
                 return;
             }
-            status = "¡Fallo! Otra vez...";
+            status = L.T("¡Fallo! Otra vez...");
             showing = 0;
             lit = false;
             timer = 0.8f;
@@ -94,7 +94,7 @@ namespace EntreDosMons.Puzzles
         public override string Hint()
         {
             StartShow();
-            return "La consola vuelve a enseñar la secuencia.";
+            return L.T("La consola vuelve a enseñar la secuencia.");
         }
     }
 }

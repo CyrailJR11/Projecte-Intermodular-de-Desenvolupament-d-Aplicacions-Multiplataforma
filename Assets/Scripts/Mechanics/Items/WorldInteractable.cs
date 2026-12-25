@@ -29,7 +29,7 @@ namespace EntreDosMons.Mechanics
         public virtual bool CanBeUsedBy(PlayerCharacter who) => WorldRules.InHomeWorld(who, Position);
 
         public string GetPrompt(PlayerCharacter who) =>
-            CanBeUsedBy(who) ? "E · " + ActionText(who) : DeniedText(who);
+            CanBeUsedBy(who) ? L.T("E · ") + ActionText(who) : DeniedText(who);
 
         public void Interact(PlayerCharacter who)
         {
@@ -38,7 +38,7 @@ namespace EntreDosMons.Mechanics
         }
 
         protected abstract string ActionText(PlayerCharacter who);
-        protected virtual string DeniedText(PlayerCharacter who) => "Esto está en el mundo de " + WorldRules.OtherName(who);
+        protected virtual string DeniedText(PlayerCharacter who) => L.T("Esto está en el mundo de ") + WorldRules.OtherName(who);
         protected abstract void Use(PlayerCharacter who);
 
         protected virtual void OnEnable() => WorldMap.Register(this);

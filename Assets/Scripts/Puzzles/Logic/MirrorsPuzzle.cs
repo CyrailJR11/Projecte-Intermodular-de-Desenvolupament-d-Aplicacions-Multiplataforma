@@ -119,10 +119,10 @@ namespace EntreDosMons.Puzzles
         }
 
         public override string Instructions =>
-            "Pulsa un espejo para girarlo (/ o \\). Lleva el láser de la linterna de Volt (izquierda, fila " + (EntryRow + 1) +
-            ") hasta el receptor (derecha, fila " + (ExitRow + 1) + "). Las rocas # paran la luz.";
+            L.T("Pulsa un espejo para girarlo (/ o \\). Lleva el láser de la linterna de Volt (izquierda, fila ") + (EntryRow + 1) +
+            L.T(") hasta el receptor (derecha, fila ") + (ExitRow + 1) + L.T("). Las rocas # paran la luz.");
 
-        public override string Status => IsSolved ? "¡La luz llega al receptor!" : "Giros: " + Moves;
+        public override string Status => IsSolved ? L.T("¡La luz llega al receptor!") : L.T("Giros: ") + Moves;
 
         public override void Press(int x, int y)
         {
@@ -171,8 +171,8 @@ namespace EntreDosMons.Puzzles
         {
             for (int i = 0; i < grid.Length; i++)
                 if (solution[i] != '\0' && grid[i] != solution[i])
-                    return "El espejo de la fila " + (i / cols + 1) + ", columna " + (i % cols + 1) + " está al revés.";
-            return "Sigue el rayo con el dedo desde la linterna.";
+                    return L.T("El espejo de la fila ") + (i / cols + 1) + L.T(", columna ") + (i % cols + 1) + L.T(" está al revés.");
+            return L.T("Sigue el rayo con el dedo desde la linterna.");
         }
     }
 }

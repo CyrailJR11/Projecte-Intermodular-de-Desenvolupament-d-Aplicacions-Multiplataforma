@@ -11,6 +11,7 @@ namespace EntreDosMons.Mechanics
 
         char channel;
         SpriteRenderer sr;
+        TextMesh letter;   // modo daltónico: la letra del cable encima de la luz
 
         public static ChannelLamp Attach(Transform parent, char channel, Vector3 localOffset)
         {
@@ -24,6 +25,7 @@ namespace EntreDosMons.Mechanics
             lamp.sr.sprite = LampSprite;
             lamp.sr.sortingOrder = 20;
             lamp.Set(SignalNetwork.IsActive(channel));
+            if (GameSettings.Colorblind) lamp.AddLetter();
             return lamp;
         }
 
@@ -31,6 +33,27 @@ namespace EntreDosMons.Mechanics
         void OnDisable() => SignalNetwork.ChannelChanged -= OnChanged;
 
         void OnChanged(char ch, bool on) { if (ch == channel) Set(on); }
+
+        void AddLetter()
+        {
+            var go = new GameObject("Letra");
+            go.transform.SetParent(transform, false);
+            go.transform.localPosition = new Vector3(0f, 0.45f, 0f);
+            letter = go.AddComponent<TextMesh>();
+            letter.text = char.ToUpperInvariant(channel).ToString();
+            letter.anchor = TextAnchor.LowerCenter;
+            letter.alignment = TextAlignment.Center;
+            letter.characterSize = 0.08f;
+            letter.fontSize = 48;
+            letter.color = Color.white;
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font != null)
+            {
+                letter.font = font;
+                go.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+            }
+            go.GetComponent<MeshRenderer>().sortingOrder = 21;
+        }
 
         void Set(bool on)
         {

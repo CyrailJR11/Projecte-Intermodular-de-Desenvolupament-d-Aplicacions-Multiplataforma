@@ -22,15 +22,15 @@ namespace EntreDosMons.Mechanics
             return null;
         }
 
-        protected override string ActionText(PlayerCharacter who) => WasRead ? "Volver a leer la pista" : "Leer la pista";
+        protected override string ActionText(PlayerCharacter who) => WasRead ? L.T("Volver a leer la pista") : L.T("Leer la pista");
 
         protected override void Use(PlayerCharacter who)
         {
             PuzzleConsole console = PuzzleConsole.ForChannel(Channel);
             string text = console != null ? console.Puzzle.ClueText : null;
-            if (string.IsNullOrEmpty(text)) text = "La tinta está corrida... no se lee nada.";
-            string title = console != null ? "Pista · " + console.Spot.Title : "Pista";
-            text += "\n\n<size=12><color=#A8BDC7>Cuéntaselo a " + WorldRules.OtherName(who) + ": la consola está en su mundo.</color></size>";
+            if (string.IsNullOrEmpty(text)) text = L.T("La tinta está corrida... no se lee nada.");
+            string title = console != null ? L.T("Pista · ") + console.Spot.Title : L.T("Pista");
+            text += L.T("\n\n<size=12><color=#A8BDC7>Cuéntaselo a ") + WorldRules.OtherName(who) + L.T(": la consola está en su mundo.</color></size>");
             WasRead = true;
             GameAudio.Play("linterna", 0.6f);
             PuzzleWindow.OpenText(title, text);

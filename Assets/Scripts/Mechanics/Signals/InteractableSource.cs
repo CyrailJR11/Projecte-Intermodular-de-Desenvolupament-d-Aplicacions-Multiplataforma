@@ -13,7 +13,7 @@ namespace EntreDosMons.Mechanics
 
         public Vector3 Position => transform.position;
         public bool CanBeUsedBy(PlayerCharacter who) => who != null && who.Has(RequiredAbility);
-        public string GetPrompt(PlayerCharacter who) => CanBeUsedBy(who) ? "E · " + ActionText(!IsActive) : DeniedText;
+        public string GetPrompt(PlayerCharacter who) => CanBeUsedBy(who) ? L.T("E · ") + ActionText(!IsActive) : DeniedText;
 
         public virtual void Interact(PlayerCharacter who)
         {

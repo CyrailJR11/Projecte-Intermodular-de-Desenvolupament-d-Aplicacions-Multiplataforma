@@ -61,6 +61,8 @@ namespace EntreDosMons.Levels.Validation
         public readonly List<int> Chargers = new List<int>();
         public readonly List<int> Checkpoints = new List<int>();
         public readonly List<int> Swings = new List<int>();
+        public readonly HashSet<int> MetalBoxes = new HashSet<int>();   // las que están también en Boxes y son de metal
+        public readonly List<int> HookRings = new List<int>();
         public readonly List<string> Errors = new List<string>();
         public int NilSpawn = -1, VoltSpawn = -1;
 
@@ -110,6 +112,7 @@ namespace EntreDosMons.Levels.Validation
                 case LevelLegend.Door: return "compuerta";
                 case LevelLegend.Lift: return "montacargas";
                 case LevelLegend.Box: return "caja";
+                case LevelLegend.MetalBox: return "caja de metal";
                 case LevelLegend.Charger: return "cargador";
                 case LevelLegend.PuzzleConsole: return "consola de puzle";
                 case LevelLegend.KeyLock: return "cerradura";
@@ -139,6 +142,8 @@ namespace EntreDosMons.Levels.Validation
                         case LevelLegend.VoltSpawn: VoltSpawn = i; break;
                         case LevelLegend.Exit: Exits.Add(i); break;
                         case LevelLegend.Box: Boxes.Add(i); break;
+                        case LevelLegend.MetalBox: Boxes.Add(i); MetalBoxes.Add(i); break;
+                        case LevelLegend.HookRing: HookRings.Add(i); break;
                         case LevelLegend.Charger: Chargers.Add(i); break;
                         case LevelLegend.Checkpoint: Checkpoints.Add(i); break;
                         case LevelLegend.SwingAnchor: Swings.Add(i); break;

@@ -47,9 +47,9 @@ namespace EntreDosMons.Mechanics
 
         public string GetPrompt(PlayerCharacter who)
         {
-            if (IsActive) return spot.Title + ": resuelto";
-            if (!WorldRules.InHomeWorld(who, Position)) return "Esta consola está en el mundo de " + WorldRules.OtherName(who);
-            return "E · " + spot.Title;
+            if (IsActive) return spot.Title + L.T(": resuelto");
+            if (!WorldRules.InHomeWorld(who, Position)) return L.T("Esta consola está en el mundo de ") + WorldRules.OtherName(who);
+            return L.T("E · ") + spot.Title;
         }
 
         public void Interact(PlayerCharacter who)
@@ -57,7 +57,7 @@ namespace EntreDosMons.Mechanics
             if (!CanBeUsedBy(who) || WorldRules.JustClosedWindow) return;
             string story = spot.Story;
             if (Puzzle.ClueText != null && ClueBoard.ForChannel(Channel) != null)
-                story += (story.Length > 0 ? " " : "") + "La pista la tiene " + WorldRules.OtherName(who) + ".";
+                story += (story.Length > 0 ? " " : "") + L.T("La pista la tiene ") + WorldRules.OtherName(who) + ".";
             PuzzleWindow.OpenPuzzle(spot.Title, story, Puzzle, Solved);
         }
 
@@ -67,7 +67,7 @@ namespace EntreDosMons.Mechanics
             SaveSystem.Data.puzzlesSolved++;
             SaveSystem.Save();
             Achievements.OnPuzzleSolved(spot.Kind);
-            GameHUD.Say("¡Resuelto! " + spot.Title + " ya funciona.", 3f);
+            GameHUD.Say(L.T("¡Resuelto! ") + spot.Title + L.T(" ya funciona."), 3f);
             SetActive(true);
         }
 

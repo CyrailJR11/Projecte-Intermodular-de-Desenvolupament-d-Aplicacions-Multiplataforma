@@ -97,14 +97,14 @@ namespace EntreDosMons.Puzzles
         {
             switch (kind)
             {
-                case EntreDosMons.Levels.PuzzleKind.Candado: return "Candado";
-                case EntreDosMons.Levels.PuzzleKind.Tuberias: return "Tuberías";
-                case EntreDosMons.Levels.PuzzleKind.Luces: return "Luces";
-                case EntreDosMons.Levels.PuzzleKind.Radio: return "Radio";
-                case EntreDosMons.Levels.PuzzleKind.Memoria: return "Memoria";
-                case EntreDosMons.Levels.PuzzleKind.Deslizante: return "Piezas deslizantes";
-                case EntreDosMons.Levels.PuzzleKind.Espejos: return "Espejos y láser";
-                default: return "Engranajes";
+                case EntreDosMons.Levels.PuzzleKind.Candado: return L.T("Candado");
+                case EntreDosMons.Levels.PuzzleKind.Tuberias: return L.T("Tuberías");
+                case EntreDosMons.Levels.PuzzleKind.Luces: return L.T("Luces");
+                case EntreDosMons.Levels.PuzzleKind.Radio: return L.T("Radio");
+                case EntreDosMons.Levels.PuzzleKind.Memoria: return L.T("Memoria");
+                case EntreDosMons.Levels.PuzzleKind.Deslizante: return L.T("Piezas deslizantes");
+                case EntreDosMons.Levels.PuzzleKind.Espejos: return L.T("Espejos y láser");
+                default: return L.T("Engranajes");
             }
         }
     }

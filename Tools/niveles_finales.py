@@ -133,7 +133,8 @@ class Level:
         for letter, kind, title, story in self.puzzles:
             out.append("                new PuzzleSpot('%s', PuzzleKind.%s, %s, %s)," % (letter, kind, q(title), q(story)))
         out.append('            },')
-        out.append('            ' + q(self.zone) + '),')
+        limit = getattr(self, 'time_limit', 0)
+        out.append('            ' + q(self.zone) + (', timeLimit: %df' % limit if limit else '') + '),')
         return '\n'.join(out)
 
 
@@ -650,6 +651,17 @@ def v_drone(L, x, f):              # dron que vuela de un lado a otro, subiendo 
     L.put(x + 1, f - 2, 'yyyyyyy'); return 9
 
 
+# ---- herramientas (idea 4): gancho de Nil (F) e imán de Volt (G) ----
+def n_hook(L, x, f):               # zanja de pinchos demasiado ancha: el gancho a la anilla 'O' y saltar desde ella
+    L.put(x + 1, f, '^' * 7).put(x + 4, f - 4, 'O'); return 10
+
+def n_hook_chain(L, x, f):         # dos anillas seguidas: de una a otra sin tocar el suelo
+    L.put(x + 1, f, '^' * 11).put(x + 3, f - 4, 'O').put(x + 8, f - 4, 'O'); return 14
+
+def v_magnet(L, x, f):             # foso de 4 con pinchos (también en el techo): Volt atrae la caja de metal
+    L.put(x + 2, f, '^^^^').put(x + 2, 13, '^^^^').put(x + 6, f - 1, 'A'); return 9   # y cae al foso: hace de escalón
+
+
 NIL_TRAPS = [n_saws, n_beetle, n_fire, n_spring, n_crusher]
 VOLT_TRAPS = [v_lasers, v_drone, v_saw, v_crusher]
 
@@ -763,12 +775,68 @@ def add_traps(L, index, where, count, hi=None):
     return x
 
 
+def add_tools(L, index, where, hi):
+    """Tramo de herramientas: el gancho de Nil arriba y el imán de Volt abajo."""
+    nil = [n_checkpoint, n_hook if index % 2 == 0 else n_hook_chain]
+    volt = [v_charger, v_magnet]
+    n = max(measure(nil), measure(volt)) + 2
+    clear = lambda x: not any(L.g[r][c] in 'DH:' for r in range(len(L.g)) for c in range(max(0, x - 3), min(x + n + 3, L.w)))
+    x = find_clean(L, 8, hi, int(L.w * where), clear)
+    insert_cols(L, x, n)
+    draw_row(L, x, nil, nil_floor)
+    draw_row(L, x, volt, cave_floor)
+    return x
+
+
 GATES = ['terminal', 'espejos', 'espejos', 'terminal', 'espejos', 'terminal', 'espejos', 'terminal', 'espejos', 'espejos']
 for i, lv in enumerate(LEVELS):
     add_courses(lv, i, GATES[i])
     gate = exit_col(lv) - 40          # el tramo de la puerta doble queda a la derecha: no se toca
     add_traps(lv, i, 0.22, 2, hi=gate)
     add_traps(lv, i + 2, 0.68, 3, hi=exit_col(lv) - 40)
+    add_tools(lv, i, 0.5, exit_col(lv) - 40)
+
+
+# =====================================================================================================
+# Nivel 12 · Huida (idea 5). La cúpula se ha abierto y la estación se derrumba: hay que salir contrarreloj.
+# Todo va por turnos: cada uno abre el paso del otro, sin parar (palanca → terminal → placa → cristal...),
+# y por el camino el gancho, el imán, un puente que cae, estalactitas, sierras y láseres.
+# =====================================================================================================
+L = level("Huida · La estación se derrumba", 66, "Observatori / Sala de Control")
+L.time_limit = 200
+# Bosque (Nil)
+L.obj(1, GROUND, 'N')
+L.obj(5, GROUND, 'p', 'a')                       # palanca: abre la compuerta 1 de Volt
+L.door(9, 5, 8, 'b')                             # puerta 1 de Nil (la abre el terminal de Volt)
+L.put(12, 9, '^^^^^^').put(12, 8, 'uuuuuu')     # pasarela que se derrumba sobre pinchos
+L.obj(20, GROUND, 'o', 'c')                      # placa: mientras Nil la pisa, la compuerta 2 de Volt está abierta
+L.door(24, 5, 8, 'd')                            # puerta 2 de Nil (la abre el cristal de Volt)
+n_hook_chain(L, 26, 9)                           # dos anillas sobre un foso de pinchos (x27..37)
+L.put(41, GROUND, 'C')
+L.obj(44, GROUND, 'p', 'e')                      # palanca: abre la compuerta 3 de Volt
+L.door(48, 5, 8, 'f')                            # puerta 3 de Nil (la abre el último terminal de Volt)
+L.put(51, GROUND, 'xxxxxx')                      # sierra
+L.obj(62, GROUND, 'E')
+# Cueva (Volt)
+L.obj(1, CAVE_FLOOR, 'V').obj(3, CAVE_FLOOR, 'c')
+L.door(8, 13, 19, 'a')                           # compuerta 1 (la palanca de Nil)
+L.obj(11, CAVE_FLOOR, 'G', 'b')                  # terminal: abre la puerta 1 de Nil
+L.put(14, 13, 'i.i.i')                           # estalactitas que caen
+L.door(22, 13, 19, 'c')                          # compuerta 2 (la placa de Nil)
+L.obj(25, 18, 'k', 'd')                          # cristal: abre la puerta 2 de Nil
+L.obj(28, CAVE_FLOOR, 'c')
+v_magnet(L, 30, 20)                              # foso con la caja de metal (x32..35, caja en x36)
+L.door(42, 13, 19, 'e')                          # compuerta 3 (la palanca de Nil)
+L.obj(45, CAVE_FLOOR, 'G', 'f')                  # terminal: abre la puerta 3 de Nil
+L.vput(50, 13, 'l' * 7).vput(54, 13, 'l' * 7)   # láseres
+L.obj(62, CAVE_FLOOR, 'E')
+L.put(5, 15, 'hhh').put(58, 16, 'ggg')
+L.channel('a', "Palanca de Nil → abre la primera compuerta de Volt")
+L.channel('b', "Terminal de Volt → abre la primera puerta de Nil")
+L.channel('c', "Placa de Nil (mientras la pisa) → abre la segunda compuerta de Volt")
+L.channel('d', "Cristal de Volt (con la linterna) → abre la segunda puerta de Nil")
+L.channel('e', "Palanca de Nil → abre la tercera compuerta de Volt")
+L.channel('f', "Terminal de Volt → abre la tercera puerta de Nil")
 
 
 def write(path):

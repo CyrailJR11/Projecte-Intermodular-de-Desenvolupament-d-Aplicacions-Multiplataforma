@@ -19,11 +19,11 @@ namespace EntreDosMons.Mechanics
 
         public bool IsBeingPushed => pushTimer > 0f;
 
-        Rigidbody2D body;
-        Collider2D col;
+        protected Rigidbody2D body;
+        protected Collider2D col;
         Vector3 start;
         float pushTimer;
-        bool snapping;
+        protected bool snapping;
 
         void Awake()
         {
@@ -34,7 +34,7 @@ namespace EntreDosMons.Mechanics
             Freeze(true);
         }
 
-        void Freeze(bool freezeX) =>
+        protected void Freeze(bool freezeX) =>
             body.constraints = freezeX ? RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation
                                        : RigidbodyConstraints2D.FreezeRotation;
 
@@ -50,14 +50,14 @@ namespace EntreDosMons.Mechanics
         }
 
         // Solo se empuja apoyada en algo (no en el aire).
-        bool IsResting()
+        protected bool IsResting()
         {
             Bounds b = col.bounds;
             return Hit(new Vector2(b.center.x, b.min.y - 0.05f), new Vector2(b.size.x * 0.8f, 0.08f));
         }
 
         // ¿Hay pared u otra caja justo delante?
-        bool IsBlocked(float direction)
+        protected bool IsBlocked(float direction)
         {
             Bounds b = col.bounds;
             float x = direction > 0f ? b.max.x + 0.06f : b.min.x - 0.06f;
@@ -71,7 +71,7 @@ namespace EntreDosMons.Mechanics
             return false;
         }
 
-        void FixedUpdate()
+        protected virtual void FixedUpdate()
         {
             if (pushTimer > 0f)
             {
@@ -93,7 +93,7 @@ namespace EntreDosMons.Mechanics
             }
         }
 
-        public void ResetPosition()
+        public virtual void ResetPosition()
         {
             pushTimer = 0f;
             snapping = false;

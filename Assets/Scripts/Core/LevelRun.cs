@@ -43,6 +43,15 @@ namespace EntreDosMons
 
         public static event Action Changed;
 
+        // Huida contrarreloj (idea 5): el nivel tiene un tiempo límite. El reloj de la huida vuelve a empezar en cada
+        // intento (al reiniciar), a diferencia del tiempo total del nivel, que sigue sumando para las medallas.
+        public static float TimeLimit { get; private set; }
+        public static float AttemptTime { get; private set; }
+        public static bool HasTimeLimit => TimeLimit > 0f;
+        public static float TimeLeft => HasTimeLimit ? Mathf.Max(0f, TimeLimit - AttemptTime) : -1f;
+        public static event Action TimeUp;   // lo escucha el LevelBuilder: la estación se derrumba y se reinicia
+        static bool timeUpSent;
+
         // Al construir un nivel. Si es el mismo nivel otra vez (reinicio o sin vidas), el reloj y las muertes siguen.
         public static void Begin(int level)
         {
@@ -54,12 +63,23 @@ namespace EntreDosMons
                 HintsUsed = 0;
             }
             Running = true;
+            float limit = level >= 0 && level < Levels.LevelLibrary.Levels.Length ? Levels.LevelLibrary.Levels[level].TimeLimit : 0f;
+            TimeLimit = limit > 0f ? Mathf.Round(limit * GameSettings.EscapeTimeMultiplier) : 0f;
+            AttemptTime = 0f;
+            timeUpSent = false;
             Changed?.Invoke();
         }
 
         public static void Tick(float dt)
         {
-            if (Running) Time += dt;
+            if (!Running) return;
+            Time += dt;
+            AttemptTime += dt;
+            if (HasTimeLimit && !timeUpSent && AttemptTime >= TimeLimit)
+            {
+                timeUpSent = true;
+                TimeUp?.Invoke();
+            }
         }
 
         public static void AddDeath() { if (Running) { Deaths++; Changed?.Invoke(); } }
@@ -87,6 +107,8 @@ namespace EntreDosMons
             Running = false;
             var r = new LevelResult { Level = Level, Time = Time, Deaths = Deaths, HintsUsed = HintsUsed, ParTime = ParTime(Level) };
             r.Medal = MedalFor(r.Time, r.Deaths, r.ParTime);
+            if (GameSettings.Assist && r.Medal == Medal.Oro) r.Medal = Medal.Plata;   // modo asistido: como mucho plata
+            if (Level < 0) return r;   // nivel del editor: no se guardan récords ni logros
 
             LevelRecord rec = SaveSystem.Record(Level);
             if (rec.bestTime < 0f || r.Time < rec.bestTime) { r.NewBestTime = rec.bestTime >= 0f; rec.bestTime = r.Time; }
@@ -98,7 +120,7 @@ namespace EntreDosMons
         }
 
         public static string MedalName(Medal m) =>
-            m == Medal.Oro ? "ORO" : m == Medal.Plata ? "PLATA" : m == Medal.Bronce ? "BRONCE" : "—";
+            m == Medal.Oro ? L.T("ORO") : m == Medal.Plata ? L.T("PLATA") : m == Medal.Bronce ? L.T("BRONCE") : "—";
 
         public static string MedalColor(Medal m) =>
             m == Medal.Oro ? "#FFD34E" : m == Medal.Plata ? "#D7E0E6" : m == Medal.Bronce ? "#E08A4A" : "#4B6374";

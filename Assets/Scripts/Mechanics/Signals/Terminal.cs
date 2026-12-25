@@ -13,8 +13,8 @@ namespace EntreDosMons.Mechanics
         [SerializeField] Color onColor = new Color32(0x62, 0xB5, 0x6B, 0xFF);
 
         protected override CharacterAbility RequiredAbility => CharacterAbility.ConexionDatos;
-        protected override string ActionText(bool turnOn) => turnOn ? "Conectar y dar corriente" : "Cortar la corriente";
-        protected override string DeniedText => "Acceso denegado: solo unidades VLT";
+        protected override string ActionText(bool turnOn) => turnOn ? L.T("Conectar y dar corriente") : L.T("Cortar la corriente");
+        protected override string DeniedText => L.T("Acceso denegado: solo unidades VLT");
 
         void Awake()
         {

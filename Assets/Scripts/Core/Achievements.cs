@@ -12,13 +12,17 @@ namespace EntreDosMons
     // que recibe lo que acaba de pasar). La lista los recorre todos igual, sin saber cuál es cuál.
     public class Achievement
     {
-        public readonly string Id, Title, Description;
+        public readonly string Id;
+        readonly string title, description;
+        // Se traducen al leerlos (el texto en castellano es la clave de la tabla de idiomas).
+        public string Title => L.T(title);
+        public string Description => L.T(description);
         public readonly bool Secret;   // no se dice cómo conseguirlo hasta tenerlo
         readonly Func<GameEvent, bool> condition;
 
         public Achievement(string id, string title, string description, Func<GameEvent, bool> condition, bool secret = false)
         {
-            Id = id; Title = title; Description = description; this.condition = condition; Secret = secret;
+            Id = id; this.title = title; this.description = description; this.condition = condition; Secret = secret;
         }
 
         public bool IsMet(GameEvent e) => condition(e);

@@ -64,6 +64,7 @@ namespace EntreDosMons
         public bool IsGrounded { get; private set; }
         public bool IsClimbing => climb != null;
         public bool IsSwinging => swing != null;
+        public bool IsHooked => hook != null;
         public bool IsPushing => pushTimer > 0f;
         public bool IsInWater { get; private set; }
         public bool IsHeadUnderwater { get; private set; }
@@ -93,17 +94,22 @@ namespace EntreDosMons
         int gravityDir = 1;
         float moveInput, climbInput, coyoteTimer, bufferTimer, pushTimer;
         Climbable climb;
+        HookRing hook;          // gancho de Nil (idea 4)
+        bool hookArrived;
+        float hookTimer;
+        const float HookPullSpeed = 16f;
         SwingRope swing;
         Collider2D groundUnder;
 
         // Botones leídos una sola vez por frame.
-        struct Frame { public float h, v; public bool jump, jumpUp, jumpButton, interact, ability, secondary; }
+        struct Frame { public float h, v; public bool jump, jumpUp, jumpButton, interact, ability, secondary, tool; }
         Frame input;
         protected bool AbilityPressedThisFrame => input.ability;
         // Para la cuerda-péndulo (que se agarra al personaje y le lee los controles).
         public float VerticalInput => input.v;
         public bool JumpButtonThisFrame => input.jumpButton;
         protected bool SecondaryPressedThisFrame => input.secondary;
+        protected bool ToolPressedThisFrame => input.tool;
 
         protected virtual void Awake()
         {
@@ -138,7 +144,8 @@ namespace EntreDosMons
             bool canAct = CanAct;
             if (moveInput != 0f) Facing = Mathf.Sign(moveInput);
 
-            if (IsSwinging) bufferTimer = 0f;   // la cuerda-péndulo se encarga del salto para soltarse
+            if (IsHooked) { UpdateHook(canAct); bufferTimer = 0f; }
+            else if (IsSwinging) bufferTimer = 0f;   // la cuerda-péndulo se encarga del salto para soltarse
             else if (IsClimbing) { UpdateClimb(canAct); bufferTimer = 0f; }
             else
             {
@@ -171,12 +178,27 @@ namespace EntreDosMons
             input.interact = Input.InteractPressed;
             input.ability = Input.AbilityPressed;
             input.secondary = Input.SecondaryPressed;
+            input.tool = Input.ToolPressed;
             moveInput = input.h;
         }
 
         void FixedUpdate()
         {
             Vector2 v = Body.linearVelocity;
+            if (IsHooked)
+            {
+                // El gancho tira de él hasta la casilla de debajo de la anilla y lo mantiene ahí.
+                Vector2 target = hook.HangPoint - (Center - Body.position);
+                Vector2 d = target - Body.position;
+                if (!hookArrived)
+                {
+                    float step = HookPullSpeed * Time.fixedDeltaTime;
+                    if (d.magnitude <= step) { hookArrived = true; Body.linearVelocity = d / Time.fixedDeltaTime * 0.5f; }
+                    else Body.linearVelocity = d.normalized * HookPullSpeed;
+                }
+                else Body.linearVelocity = d * 15f;
+                return;
+            }
             if (IsClimbing)
             {
                 v.x = (climb.CenterX - Body.position.x) * 15f;
@@ -245,7 +267,7 @@ namespace EntreDosMons
 
         void ApplyGravityScale()
         {
-            if (IsClimbing) { Body.gravityScale = 0f; return; }
+            if (IsClimbing || IsHooked) { Body.gravityScale = 0f; return; }
             float multiplier = IsInWater && CanSwim && gravityDir > 0 ? waterGravityMultiplier : 1f;
             Body.gravityScale = baseGravity * gravityDir * multiplier;
         }
@@ -284,6 +306,7 @@ namespace EntreDosMons
                 bufferTimer = 0f;
                 coyoteTimer = 0f;
                 GameAudio.Play("salto");
+                Effects.Dust(Center - new Vector2(0f, 0.45f * gravityDir), gravityDir);   // idea 2: polvo al saltar
             }
             if (canAct && input.jumpUp && v.y * gravityDir > 0f && !IsInWater)
                 v.y *= jumpCutMultiplier;
@@ -361,6 +384,45 @@ namespace EntreDosMons
             if (IsGrounded && input.v < -0.1f) StopClimb();
         }
 
+        // ---------- Gancho (idea 4, lo usa NilCharacter) ----------
+
+        public void AttachHook(HookRing ring)
+        {
+            if (ring == null) return;
+            StopClimb();
+            if (swing != null) swing.Release(false);
+            DetachHook();
+            hook = ring;
+            hook.SetHolder(this);
+            hookArrived = false;
+            hookTimer = 0f;
+            Body.linearVelocity = Vector2.zero;
+        }
+
+        public void DetachHook()
+        {
+            if (hook == null) return;
+            HookRing old = hook;
+            hook = null;
+            old.SetHolder(null);
+        }
+
+        void UpdateHook(bool canAct)
+        {
+            hookTimer += Time.deltaTime;
+            // Si algo lo frena por el camino (una pared), se suelta.
+            if (!hookArrived && hookTimer > 0.8f) { DetachHook(); return; }
+            if (!canAct || !hookArrived) return;
+            if (input.jumpButton)
+            {
+                DetachHook();
+                Body.linearVelocity = new Vector2(moveInput * moveSpeed, jumpSpeed);
+                GameAudio.Play("salto");
+                Effects.Dust(Center + Vector2.up * 0.3f, 1f);
+            }
+            else if (input.v < -0.5f || input.ability) DetachHook();
+        }
+
         // ---------- Cuerda-péndulo (SwingRope la llama) ----------
 
         public void AttachSwing(SwingRope rope)
@@ -419,6 +481,7 @@ namespace EntreDosMons
 
         void ResetMotion()
         {
+            DetachHook();
             StopClimb();
             if (swing != null) swing.Release(false);
             ForceNormalGravity();

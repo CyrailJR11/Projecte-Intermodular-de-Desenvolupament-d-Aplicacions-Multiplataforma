@@ -11,8 +11,9 @@ namespace EntreDosMons
         bool JumpReleased { get; }
         bool JumpButtonPressed { get; }   // solo Espacio/A (para soltarse de cuerdas sin confundirlo con W)
         bool InteractPressed { get; }     // E
-        bool AbilityPressed { get; }      // F: habilidad especial (Volt: invertir la gravedad)
+        bool AbilityPressed { get; }      // F: habilidad especial (Volt: invertir la gravedad · Nil: gancho)
         bool SecondaryPressed { get; }    // L: segunda habilidad (Volt: linterna)
+        bool ToolPressed { get; }         // G: herramienta (Volt: imán para cajas de metal)
     }
 
     // Teclado y mando de verdad (lee GameInput).
@@ -29,6 +30,7 @@ namespace EntreDosMons
         public bool InteractPressed => GameInput.InteractPressed();
         public bool AbilityPressed => GameInput.FlipGravityPressed();
         public bool SecondaryPressed => GameInput.FlashlightPressed();
+        public bool ToolPressed => GameInput.ToolPressed();
     }
 
     // Entrada programada para los tests: se le dice qué "pulsar" y el personaje obedece.
@@ -37,13 +39,14 @@ namespace EntreDosMons
     {
         public float Horizontal { get; set; }
         public float Vertical { get; set; }
-        bool jump, jumpReleased, interact, ability, secondary, lastJump;
+        bool jump, jumpReleased, interact, ability, secondary, tool, lastJump;
 
         public void PressJump() => jump = true;
         public void ReleaseJump() => jumpReleased = true;
         public void PressInteract() => interact = true;
         public void PressAbility() => ability = true;
         public void PressSecondary() => secondary = true;
+        public void PressTool() => tool = true;
 
         public bool JumpPressed { get { lastJump = Consume(ref jump); return lastJump; } }
         public bool JumpReleased => Consume(ref jumpReleased);
@@ -51,6 +54,7 @@ namespace EntreDosMons
         public bool InteractPressed => Consume(ref interact);
         public bool AbilityPressed => Consume(ref ability);
         public bool SecondaryPressed => Consume(ref secondary);
+        public bool ToolPressed => Consume(ref tool);
 
         static bool Consume(ref bool flag)
         {

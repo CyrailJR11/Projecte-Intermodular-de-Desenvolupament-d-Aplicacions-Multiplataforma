@@ -52,10 +52,26 @@ namespace EntreDosMons
         public void Damage(DamageType type)
         {
             if (restarting) return;
+            if (!IsInvulnerable)
+            {
+                // Idea 2: estallido de píxeles del color del personaje y un pequeño temblor.
+                Effects.Burst(Character.Center, Character.HomeWorld == World.Cueva ? new Color32(0xFF, 0xD3, 0x4E, 0xFF) : new Color32(0xEE, 0x6C, 0x2F, 0xFF));
+                Effects.Shake(0.08f, 0.2f);
+            }
             if (IsInvulnerable)
             {
                 // Caerse del mapa durante la invulnerabilidad no quita vida, pero sí hay que volver.
                 if (type == DamageType.Caida) Character.Respawn();
+                return;
+            }
+
+            // Modo asistido (accesibilidad): nada quita vidas, solo te devuelve al último punto de control.
+            if (GameSettings.Assist)
+            {
+                GameAudio.Play("dano", 0.6f);
+                LevelRun.AddDeath();
+                Character.Respawn();
+                invulnerableTimer = invulnerableTime;
                 return;
             }
 

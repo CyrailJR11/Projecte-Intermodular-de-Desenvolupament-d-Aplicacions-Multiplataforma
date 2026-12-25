@@ -77,17 +77,17 @@ namespace EntreDosMons.UI
             interference = line.channel == "radio" ? Mathf.Clamp01(line.interference) : 0f;
             bodyText.rectTransform.anchoredPosition = bodyBasePos;
 
-            nameText.text = (speaker != null && !string.IsNullOrEmpty(speaker.name) ? speaker.name : line.speaker).ToUpperInvariant();
+            nameText.text = L.T(speaker != null && !string.IsNullOrEmpty(speaker.name) ? speaker.name : line.speaker).ToUpperInvariant();
             nameText.color = speaker != null && ColorUtility.TryParseHtmlString(speaker.color, out var sc) ? sc : Ink;
 
             bool terminal = line.channel == "terminal";
             bool notebook = line.channel == "cuaderno";
             bodyText.color = terminal ? TerminalInk : Ink;
             background.color = notebook ? NotebookBack : Back;
-            channelText.text = line.channel == "radio" ? "RADIO" : terminal ? "TERMINAL" : notebook ? "CUADERNO" : "";
+            channelText.text = line.channel == "radio" ? L.T("RADIO") : terminal ? L.T("TERMINAL") : notebook ? L.T("CUADERNO") : "";
 
             if (typing != null) StopCoroutine(typing);
-            typing = StartCoroutine(Type(line.text ?? "", terminal ? terminalCharsPerSecond : charsPerSecond));
+            typing = StartCoroutine(Type(L.T(line.text ?? ""), terminal ? terminalCharsPerSecond : charsPerSecond));
         }
 
         IEnumerator Type(string text, float cps)

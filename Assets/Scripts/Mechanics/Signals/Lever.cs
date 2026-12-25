@@ -9,8 +9,8 @@ namespace EntreDosMons.Mechanics
         [SerializeField] SpriteRenderer sprite;
 
         protected override CharacterAbility RequiredAbility => CharacterAbility.FuerzaManual;
-        protected override string ActionText(bool turnOn) => turnOn ? "Girar la válvula" : "Cerrar la válvula";
-        protected override string DeniedText => "Oxidada: hace falta la fuerza de Nil";
+        protected override string ActionText(bool turnOn) => turnOn ? L.T("Girar la válvula") : L.T("Cerrar la válvula");
+        protected override string DeniedText => L.T("Oxidada: hace falta la fuerza de Nil");
 
         void Awake() { if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>(); }
 

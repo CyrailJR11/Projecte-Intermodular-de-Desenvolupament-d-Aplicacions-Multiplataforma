@@ -86,6 +86,7 @@ namespace EntreDosMons.Mechanics
         const float OnTime = 1.3f, OffTime = 1.7f, WarnTime = 0.5f;
         float clock;
         SpriteRenderer ray;
+        UnityEngine.Rendering.Universal.Light2D glow;   // idea 2: el rayo ilumina la cueva
 
         protected override DamageType Kind => DamageType.Trampa;
         float Phase => Mathf.Repeat(clock, OnTime + OffTime);
@@ -100,6 +101,7 @@ namespace EntreDosMons.Mechanics
             ray = Part("Rayo", raySprite, new Vector3(0f, -0.5f, 0f), new Vector3(1f, length - 1, 1f), 2);
             box.size = new Vector2(0.3f, length - 1.2f);
             box.offset = new Vector2(0f, -0.5f);
+            glow = Levels.PrefabRecipes.AddLight(transform, "Luz laser", new Vector3(0f, -0.5f, 0f), new Color32(0xFF, 0x4A, 0x3D, 0xFF), length * 0.6f, 0.9f);
         }
 
         protected override void Tick(float dt)
@@ -111,6 +113,7 @@ namespace EntreDosMons.Mechanics
             bool warning = !on && Phase > OnTime + OffTime - WarnTime;
             ray.enabled = on || (warning && Mathf.Repeat(clock * 10f, 1f) < 0.5f);
             ray.color = on ? Color.white : new Color(1f, 1f, 1f, 0.35f);
+            if (glow != null) glow.enabled = ray.enabled;
             if (on && before > Phase) GameAudio.Play("linterna", 0.25f);   // acaba de encenderse
         }
     }
@@ -153,7 +156,12 @@ namespace EntreDosMons.Mechanics
                     pos.y = Mathf.Max(home.y - drop, pos.y - fallSpeed * dt);
                     pos.x = home.x;
                     body.MovePosition(pos);
-                    if (pos.y <= home.y - drop + 0.001f) { state = State.Abajo; timer = 0.7f; GameAudio.Play("dano", 0.4f); }
+                    if (pos.y <= home.y - drop + 0.001f)
+                    {
+                        state = State.Abajo; timer = 0.7f; GameAudio.Play("dano", 0.4f);
+                        Effects.ShakeNear(pos, 0.12f, 0.25f);                               // idea 2: la pantalla tiembla
+                        Effects.Dust(pos + Vector2.down * 0.5f);
+                    }
                     break;
                 case State.Abajo:
                     timer -= dt;
@@ -181,6 +189,7 @@ namespace EntreDosMons.Mechanics
         float clock;
         SpriteRenderer flame;
         Sprite[] flames;
+        UnityEngine.Rendering.Universal.Light2D glow;
 
         protected override DamageType Kind => DamageType.Trampa;
         float Phase => Mathf.Repeat(clock, OffTime + OnTime);
@@ -193,6 +202,8 @@ namespace EntreDosMons.Mechanics
             flame = Part("Llama", flames[0], new Vector3(0f, (Height + 1f) / 2f, 0f), new Vector3(1f, Height, 1f), 3);
             box.size = new Vector2(0.55f, Height - 0.3f);
             box.offset = new Vector2(0f, (Height + 1f) / 2f);
+            glow = Levels.PrefabRecipes.AddLight(transform, "Luz fuego", new Vector3(0f, 1.5f, 0f), new Color32(0xFF, 0x9E, 0x3D, 0xFF), 3f, 1f);
+            glow.gameObject.AddComponent<LightFlicker>();
         }
 
         protected override void Tick(float dt)
@@ -207,6 +218,7 @@ namespace EntreDosMons.Mechanics
             flame.transform.localScale = new Vector3(warning ? 0.5f : 1f, h, 1f);
             flame.transform.localPosition = new Vector3(0f, 0.5f + h / 2f - (warning ? 0.2f : 0f), 0f);
             flame.color = warning ? new Color(1f, 1f, 1f, 0.6f) : Color.white;
+            if (glow != null) glow.enabled = on;
             flame.sprite = flames[Mathf.FloorToInt(clock * 10f) % flames.Length];
             if (on && before < OffTime) GameAudio.Play("chapuzon", 0.2f);   // suena el "fuuush"
         }

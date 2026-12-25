@@ -40,7 +40,12 @@ namespace EntreDosMons.Levels
         [SerializeField] bool showMenus = true;
 
         public int CurrentLevel { get; private set; }
-        public LevelDefinition Current => LevelLibrary.Levels[CurrentLevel];
+        public LevelDefinition Current => IsCustom ? CustomLevel : LevelLibrary.Levels[CurrentLevel];
+
+        // Editor de niveles (idea 7): un nivel hecho por el jugador se construye con el índice especial CustomIndex.
+        public const int CustomIndex = -1;
+        public static LevelDefinition CustomLevel { get; set; }
+        public bool IsCustom => CurrentLevel == CustomIndex && CustomLevel != null;
         public IReadOnlyList<PlayerCharacter> Characters => characters;
 
         // Para el menú del editor y los tests.
@@ -64,6 +69,40 @@ namespace EntreDosMons.Levels
         // Se avisa al terminar el último nivel (lo escucha GameFlow para enseñar el final).
         public static event System.Action GameFinished;
 
+        void OnEnable() => LevelRun.TimeUp += OnTimeUp;
+        void OnDisable() => LevelRun.TimeUp -= OnTimeUp;
+
+        // Huida contrarreloj: se acabó el tiempo → todo se derrumba, cuenta como una vida perdida y se repite el nivel.
+        void OnTimeUp()
+        {
+            if (!Application.isPlaying || changingLevel) return;
+            LevelRun.AddDeath();
+            GameAudio.Play("derrumbe");
+            Effects.Shake(0.35f, 1.2f);
+            GameHUD.Say(L.T("¡Se acabó el tiempo! La estación se ha derrumbado. Otra vez..."), 3f);
+            StartCoroutine(RestartAfter(1.4f));
+        }
+
+        System.Collections.IEnumerator RestartAfter(float seconds)
+        {
+            yield return new WaitForSecondsRealtime(seconds);
+            RestartLevel();
+        }
+
+        float rumbleTimer;
+
+        // Durante la huida la estación tiembla cada vez más a menudo a medida que se acaba el tiempo.
+        void UpdateEscapeRumble()
+        {
+            if (!LevelRun.HasTimeLimit || !LevelRun.Running || Time.timeScale <= 0f) return;
+            rumbleTimer -= Time.deltaTime;
+            if (rumbleTimer > 0f) return;
+            float left = LevelRun.TimeLeft / Mathf.Max(1f, LevelRun.TimeLimit);   // 1 → 0
+            rumbleTimer = Mathf.Lerp(1.5f, 9f, left) * Random.Range(0.7f, 1.3f);
+            Effects.Shake(Mathf.Lerp(0.18f, 0.05f, left), 0.6f);
+            if (left < 0.25f) GameAudio.Play("temblor");
+        }
+
         void Start()
         {
             SetupGameplay();
@@ -76,24 +115,28 @@ namespace EntreDosMons.Levels
             // El reloj del nivel corre mientras se juega (también con una ventana de puzle abierta: pensar cuenta),
             // pero no en los menús de pausa ni en la pantalla de resultados.
             if (Application.isPlaying && (GameFlow.Instance == null || GameFlow.Instance.Current == GameFlow.State.Playing))
+            {
                 LevelRun.Tick(Time.unscaledDeltaTime);
+                UpdateEscapeRumble();
+            }
 
             if (GameInput.RestartPressed() && !DialogueManager.IsCinematicPlaying && !PuzzleWindow.IsOpen && Time.timeScale > 0f)
             {
-                GameHUD.Say("Reiniciando el nivel...", 1f);
+                GameHUD.Say(L.T("Reiniciando el nivel..."), 1f);
                 RestartLevel();
             }
         }
 
         public void NextLevel()
         {
+            if (IsCustom) return;   // los niveles del editor no tienen "siguiente"
             if (CurrentLevel + 1 < LevelLibrary.Levels.Length)
             {
                 SaveSystem.ReachLevel(CurrentLevel + 1);
                 Build(CurrentLevel + 1);
             }
             else if (GameFinished != null) GameFinished.Invoke();   // el final (GameFlow)
-            else GameHUD.Say("¡Fin! Nil y Volt lo han conseguido juntos.", 5f);
+            else GameHUD.Say(L.T("¡Fin! Nil y Volt lo han conseguido juntos."), 5f);
         }
 
         // Al quedarse sin vidas o al pulsar R: el mismo nivel desde el principio.
@@ -107,7 +150,7 @@ namespace EntreDosMons.Levels
             foreach (PlayerCharacter p in characters)
             {
                 if (p == null || arrived.Contains(p)) continue;
-                GameHUD.Say($"{who.DisplayName} ha llegado. Falta {p.DisplayName}.", 2.5f);
+                GameHUD.Say(L.F("{0} ha llegado. Falta {1}.", who.DisplayName, p.DisplayName), 2.5f);
                 var switcher = FindAnyObjectByType<CharacterSwitcher>();
                 if (switcher != null && who.IsControlled) switcher.Select(p);   // seguimos con el que falta
                 return;
@@ -144,7 +187,7 @@ namespace EntreDosMons.Levels
 
         public void Build(int index)
         {
-            CurrentLevel = Mathf.Clamp(index, 0, LevelLibrary.Levels.Length - 1);
+            CurrentLevel = index == CustomIndex && CustomLevel != null ? CustomIndex : Mathf.Clamp(index, 0, LevelLibrary.Levels.Length - 1);
             LevelDefinition level = Current;
             model = new LevelModel(level);
             foreach (string error in model.Errors) Debug.LogError($"Entre Dos Mons ({level.Name}): {error}");
@@ -176,7 +219,7 @@ namespace EntreDosMons.Levels
             {
                 LevelRun.Begin(CurrentLevel);   // cronómetro y muertes del nivel (medallas)
                 StartCharacters();
-                GameHUD.Say(level.Name, 3.5f);
+                GameHUD.Say(L.T(level.Name), 3.5f);
             }
             Debug.Log($"Entre Dos Mons: nivel {CurrentLevel} construido ({level.Name}, {level.Width}×{level.Height}).");
         }
@@ -218,6 +261,8 @@ namespace EntreDosMons.Levels
                 case LevelLegend.NilSpawn: characters.Add(Spawn(PrefabIds.Nil, center).GetComponent<PlayerCharacter>()); break;
                 case LevelLegend.VoltSpawn: characters.Add(Spawn(PrefabIds.Volt, center).GetComponent<PlayerCharacter>()); break;
                 case LevelLegend.Box: Spawn(PrefabIds.Box, center); break;
+                case LevelLegend.MetalBox: Spawn(PrefabIds.MetalBox, center); break;
+                case LevelLegend.HookRing: CreateHookRing(center); break;
                 case LevelLegend.Charger: Spawn(PrefabIds.Charger, center); break;
                 case LevelLegend.Checkpoint: Spawn(PrefabIds.Checkpoint, center); break;
                 case LevelLegend.Exit: Spawn(PrefabIds.Exit, center).GetComponent<LevelExit>().Init(this); break;
@@ -342,7 +387,19 @@ namespace EntreDosMons.Levels
             return left ? "dreta" : "esquerra";
         }
 
-        static bool IsSolid(char c) => LevelLegend.IsSolidTerrain(c) || c == LevelLegend.Box || c == LevelLegend.Door;
+        static bool IsSolid(char c) => LevelLegend.IsSolidTerrain(c) || LevelLegend.IsBox(c) || c == LevelLegend.Door;
+
+        // Anilla del gancho de Nil (idea 4): un sprite y el componente HookRing (no choca con nada).
+        void CreateHookRing(Vector3 center)
+        {
+            var go = new GameObject("Anilla");
+            go.transform.SetParent(generated, false);
+            go.transform.position = center;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = SpriteOf("obj_anella");
+            sr.sortingOrder = 2;
+            go.AddComponent<HookRing>();
+        }
 
         // ---------- Recorrido ----------
 

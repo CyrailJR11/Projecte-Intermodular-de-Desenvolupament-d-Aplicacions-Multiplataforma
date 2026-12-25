@@ -26,14 +26,14 @@ namespace EntreDosMons.Puzzles
 
         public override PuzzleCell Cell(int x, int y)
         {
-            if (x == Code.Length) return PuzzleCell.Of("OK", CellTone.Boton);
+            if (x == Code.Length) return PuzzleCell.Of(L.T("OK"), CellTone.Boton);
             CellTone tone = IsSolved || right[x] ? CellTone.Correcto : CellTone.Apagado;
             return PuzzleCell.Of(wheels[x].ToString(), tone);
         }
 
         public override string Instructions =>
-            "Arriba/abajo cambian el número. Pulsa OK para probar. El código lo tiene " +
-            "el otro personaje: pídeselo por el walkie.";
+            L.T("Arriba/abajo cambian el número. Pulsa OK para probar. El código lo tiene ") +
+            L.T("el otro personaje: pídeselo por el walkie.");
 
         public override string Status => status;
 
@@ -64,9 +64,9 @@ namespace EntreDosMons.Puzzles
                 if (good) ok++;
                 right[i] = good && Difficulty == Difficulty.Facil;
             }
-            if (ok == Code.Length) { IsSolved = true; status = "¡Clic! El candado se abre."; return; }
-            if (Difficulty == Difficulty.Dificil) status = "No se abre.";
-            else status = ok == 1 ? "No se abre. Hay 1 número en su sitio." : "No se abre. Hay " + ok + " números en su sitio.";
+            if (ok == Code.Length) { IsSolved = true; status = L.T("¡Clic! El candado se abre."); return; }
+            if (Difficulty == Difficulty.Dificil) status = L.T("No se abre.");
+            else status = ok == 1 ? L.T("No se abre. Hay 1 número en su sitio.") : L.T("No se abre. Hay ") + ok + L.T(" números en su sitio.");
         }
 
         public override string ClueText
@@ -77,15 +77,15 @@ namespace EntreDosMons.Puzzles
                 switch (Difficulty)
                 {
                     case Difficulty.Facil:
-                        sb.Append("Código del candado: ");
+                        sb.Append(L.T("Código del candado: "));
                         foreach (int d in Code) sb.Append(d).Append(' ');
                         break;
                     case Difficulty.Normal:
-                        sb.Append("«Para que nadie lo adivine, cada número está uno por encima (el 9 pasa a 0)»: ");
+                        sb.Append(L.T("«Para que nadie lo adivine, cada número está uno por encima (el 9 pasa a 0)»: "));
                         foreach (int d in Code) sb.Append((d + 1) % 10).Append(' ');
                         break;
                     default:
-                        sb.Append("«Cada letra es un número: A=1, B=2, C=3... I=9 y J=0»: ");
+                        sb.Append(L.T("«Cada letra es un número: A=1, B=2, C=3... I=9 y J=0»: "));
                         foreach (int d in Code) sb.Append(d == 0 ? 'J' : (char)('A' + d - 1)).Append(' ');
                         break;
                 }
@@ -96,8 +96,8 @@ namespace EntreDosMons.Puzzles
         public override string Hint()
         {
             for (int i = 0; i < Code.Length; i++)
-                if (wheels[i] != Code[i]) return "La rueda " + (i + 1) + " va en el " + Code[i] + ".";
-            return "Ya está: pulsa OK.";
+                if (wheels[i] != Code[i]) return L.T("La rueda ") + (i + 1) + L.T(" va en el ") + Code[i] + ".";
+            return L.T("Ya está: pulsa OK.");
         }
     }
 }

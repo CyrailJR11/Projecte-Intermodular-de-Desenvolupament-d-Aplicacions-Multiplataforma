@@ -1,0 +1,3769 @@
+{
+ "rows": [
+  {
+   "es": "En Difícil no hay pistas. ¡Tú puedes!",
+   "ca": "En Difícil no hi ha pistes. Tu pots!",
+   "en": "No hints on Hard. You can do it!"
+  },
+  {
+   "es": "La pista estará lista en ",
+   "ca": "La pista estarà llesta en ",
+   "en": "The hint will be ready in "
+  },
+  {
+   "es": " s.",
+   "ca": " s.",
+   "en": " s."
+  },
+  {
+   "es": "Intro, E o Esc: cerrar",
+   "ca": "Intro, E o Esc: tancar",
+   "en": "Enter, E or Esc: close"
+  },
+  {
+   "es": "  ·  Pista en ",
+   "ca": "  ·  Pista en ",
+   "en": "  ·  Hint in "
+  },
+  {
+   "es": " s",
+   "ca": " s",
+   "en": " s"
+  },
+  {
+   "es": "  ·  H: pista",
+   "ca": "  ·  H: pista",
+   "en": "  ·  H: hint"
+  },
+  {
+   "es": "Izq./der.: elegir  ·  Arriba/abajo: girar  ·  Intro: pulsar",
+   "ca": "Esq./dre.: triar  ·  Amunt/avall: girar  ·  Intro: prémer",
+   "en": "Left/right: choose  ·  Up/down: turn  ·  Enter: press"
+  },
+  {
+   "es": "Flechas: moverse  ·  Intro o clic: pulsar",
+   "ca": "Fletxes: moure's  ·  Intro o clic: prémer",
+   "en": "Arrows: move  ·  Enter or click: press"
+  },
+  {
+   "es": "  ·  Esc: salir",
+   "ca": "  ·  Esc: sortir",
+   "en": "  ·  Esc: exit"
+  },
+  {
+   "es": "Pulsa una pieza para girarla. Conecta la entrada (izquierda, fila ",
+   "ca": "Prem una peça per girar-la. Connecta l'entrada (esquerra, fila ",
+   "en": "Press a piece to turn it. Connect the inlet (left, row "
+  },
+  {
+   "es": ") con la salida (derecha, fila ",
+   "ca": ") amb la sortida (dreta, fila ",
+   "en": ") to the outlet (right, row "
+  },
+  {
+   "es": "¡El agua llega a la salida!",
+   "ca": "L'aigua arriba a la sortida!",
+   "en": "The water reaches the outlet!"
+  },
+  {
+   "es": "Giros: ",
+   "ca": "Girs: ",
+   "en": "Turns: "
+  },
+  {
+   "es": "La pieza de la fila ",
+   "ca": "La peça de la fila ",
+   "en": "The piece in row "
+  },
+  {
+   "es": ", columna ",
+   "ca": ", columna ",
+   "en": ", column "
+  },
+  {
+   "es": " está mal girada.",
+   "ca": " està mal girada.",
+   "en": " is turned the wrong way."
+  },
+  {
+   "es": "Fíjate en la salida de la derecha.",
+   "ca": "Fixa't en la sortida de la dreta.",
+   "en": "Look at the outlet on the right."
+  },
+  {
+   "es": "Pulsa un espejo para girarlo (/ o \\). Lleva el láser de la linterna de Volt (izquierda, fila ",
+   "ca": "Prem un mirall per girar-lo (/ o \\). Porta el làser de la llanterna d'en Volt (esquerra, fila ",
+   "en": "Press a mirror to turn it (/ or \\). Guide the laser from Volt's flashlight (left, row "
+  },
+  {
+   "es": ") hasta el receptor (derecha, fila ",
+   "ca": ") fins al receptor (dreta, fila ",
+   "en": ") to the receiver (right, row "
+  },
+  {
+   "es": "). Las rocas # paran la luz.",
+   "ca": "). Les roques # aturen la llum.",
+   "en": "). Rocks # block the light."
+  },
+  {
+   "es": "¡La luz llega al receptor!",
+   "ca": "La llum arriba al receptor!",
+   "en": "The light reaches the receiver!"
+  },
+  {
+   "es": "El espejo de la fila ",
+   "ca": "El mirall de la fila ",
+   "en": "The mirror in row "
+  },
+  {
+   "es": " está al revés.",
+   "ca": " està al revés.",
+   "en": " is the wrong way round."
+  },
+  {
+   "es": "Sigue el rayo con el dedo desde la linterna.",
+   "ca": "Segueix el raig amb el dit des de la llanterna.",
+   "en": "Follow the beam with your finger from the flashlight."
+  },
+  {
+   "es": "Candado",
+   "ca": "Cadenat",
+   "en": "Padlock"
+  },
+  {
+   "es": "Tuberías",
+   "ca": "Canonades",
+   "en": "Pipes"
+  },
+  {
+   "es": "Luces",
+   "ca": "Llums",
+   "en": "Lights"
+  },
+  {
+   "es": "Radio",
+   "ca": "Ràdio",
+   "en": "Radio"
+  },
+  {
+   "es": "Memoria",
+   "ca": "Memòria",
+   "en": "Memory"
+  },
+  {
+   "es": "Piezas deslizantes",
+   "ca": "Peces lliscants",
+   "en": "Sliding pieces"
+  },
+  {
+   "es": "Espejos y láser",
+   "ca": "Miralls i làser",
+   "en": "Mirrors and laser"
+  },
+  {
+   "es": "Engranajes",
+   "ca": "Engranatges",
+   "en": "Gears"
+  },
+  {
+   "es": "Arriba/abajo giran cada dial. Sintoniza la frecuencia que encuentre el otro personaje.",
+   "ca": "Amunt/avall giren cada dial. Sintonitza la freqüència que trobi l'altre personatge.",
+   "en": "Up/down turn each dial. Tune in the frequency the other character finds."
+  },
+  {
+   "es": "Frecuencia: ",
+   "ca": "Freqüència: ",
+   "en": "Frequency: "
+  },
+  {
+   "es": " MHz",
+   "ca": " MHz",
+   "en": " MHz"
+  },
+  {
+   "es": "   ¡Señal limpia!",
+   "ca": "   Senyal net!",
+   "en": "   Clear signal!"
+  },
+  {
+   "es": "   (solo ruido)",
+   "ca": "   (només soroll)",
+   "en": "   (just noise)"
+  },
+  {
+   "es": "   Señal: ",
+   "ca": "   Senyal: ",
+   "en": "   Signal: "
+  },
+  {
+   "es": "Frecuencia de la estación: ",
+   "ca": "Freqüència de l'estació: ",
+   "en": "Station frequency: "
+  },
+  {
+   "es": "Papá la apuntó al revés, como en un espejo: ",
+   "ca": "El papa la va apuntar al revés, com en un mirall: ",
+   "en": "Dad wrote it backwards, as in a mirror: "
+  },
+  {
+   "es": "coma ",
+   "ca": "coma ",
+   "en": "point "
+  },
+  {
+   "es": "El dial ",
+   "ca": "El dial ",
+   "en": "Dial "
+  },
+  {
+   "es": " va en el ",
+   "ca": " va al ",
+   "en": " goes to "
+  },
+  {
+   "es": "Ya está sintonizada.",
+   "ca": "Ja està sintonitzada.",
+   "en": "It's tuned in."
+  },
+  {
+   "es": "OK",
+   "ca": "OK",
+   "en": "OK"
+  },
+  {
+   "es": "Arriba/abajo cambian el número. Pulsa OK para probar. El código lo tiene ",
+   "ca": "Amunt/avall canvien el número. Prem OK per provar. El codi el té ",
+   "en": "Up/down change the number. Press OK to try. The code is with "
+  },
+  {
+   "es": "el otro personaje: pídeselo por el walkie.",
+   "ca": "l'altre personatge: demana-l'hi pel walkie.",
+   "en": "the other character: ask for it on the walkie-talkie."
+  },
+  {
+   "es": "¡Clic! El candado se abre.",
+   "ca": "Clic! El cadenat s'obre.",
+   "en": "Click! The padlock opens."
+  },
+  {
+   "es": "No se abre.",
+   "ca": "No s'obre.",
+   "en": "It doesn't open."
+  },
+  {
+   "es": "No se abre. Hay 1 número en su sitio.",
+   "ca": "No s'obre. Hi ha 1 número al seu lloc.",
+   "en": "It doesn't open. 1 number is in the right place."
+  },
+  {
+   "es": "No se abre. Hay ",
+   "ca": "No s'obre. Hi ha ",
+   "en": "It doesn't open. "
+  },
+  {
+   "es": " números en su sitio.",
+   "ca": " números al seu lloc.",
+   "en": " numbers are in the right place."
+  },
+  {
+   "es": "Código del candado: ",
+   "ca": "Codi del cadenat: ",
+   "en": "Padlock code: "
+  },
+  {
+   "es": "«Para que nadie lo adivine, cada número está uno por encima (el 9 pasa a 0)»: ",
+   "ca": "«Perquè ningú no l'endevini, cada número està un per sobre (el 9 passa a 0)»: ",
+   "en": "\"So nobody guesses it, each number is one higher (9 becomes 0)\": "
+  },
+  {
+   "es": "«Cada letra es un número: A=1, B=2, C=3... I=9 y J=0»: ",
+   "ca": "«Cada lletra és un número: A=1, B=2, C=3... I=9 i J=0»: ",
+   "en": "\"Each letter is a number: A=1, B=2, C=3... I=9 and J=0\": "
+  },
+  {
+   "es": "La rueda ",
+   "ca": "La roda ",
+   "en": "Wheel "
+  },
+  {
+   "es": "Ya está: pulsa OK.",
+   "ca": "Ja està: prem OK.",
+   "en": "Done: press OK."
+  },
+  {
+   "es": "Cada panel cambia él mismo y los de al lado (arriba, abajo, izquierda y derecha). Enciéndelos todos.",
+   "ca": "Cada panell canvia ell mateix i els del costat (amunt, avall, esquerra i dreta). Encén-los tots.",
+   "en": "Each panel toggles itself and its neighbours (up, down, left and right). Turn them all on."
+  },
+  {
+   "es": "¡La galería se ilumina!",
+   "ca": "La galeria s'il·lumina!",
+   "en": "The gallery lights up!"
+  },
+  {
+   "es": "Encendidos: ",
+   "ca": "Encesos: ",
+   "en": "Lit: "
+  },
+  {
+   "es": " de ",
+   "ca": " de ",
+   "en": " of "
+  },
+  {
+   "es": "Prueba con el panel de la fila ",
+   "ca": "Prova amb el panell de la fila ",
+   "en": "Try the panel in row "
+  },
+  {
+   "es": "Ya está.",
+   "ca": "Ja està.",
+   "en": "Done."
+  },
+  {
+   "es": "Arriba/abajo giran un engranaje... y los de al lado giran al revés. ",
+   "ca": "Amunt/avall giren un engranatge... i els del costat giren al revés. ",
+   "en": "Up/down turn a gear... and the ones next to it turn the other way. "
+  },
+  {
+   "es": "Deja las marcas como en el plano del otro personaje.",
+   "ca": "Deixa les marques com al plànol de l'altre personatge.",
+   "en": "Set the marks like on the other character's blueprint."
+  },
+  {
+   "es": "¡El mecanismo encaja!",
+   "ca": "El mecanisme encaixa!",
+   "en": "The mechanism fits!"
+  },
+  {
+   "es": "Marcas como en el plano: ",
+   "ca": "Marques com al plànol: ",
+   "en": "Marks as in the blueprint: "
+  },
+  {
+   "es": "Plano del mecanismo (marca de cada engranaje, de izquierda a derecha): ",
+   "ca": "Plànol del mecanisme (marca de cada engranatge, d'esquerra a dreta): ",
+   "en": "Mechanism blueprint (mark of each gear, from left to right): "
+  },
+  {
+   "es": "Ya está como en el plano.",
+   "ca": "Ja està com al plànol.",
+   "en": "It matches the blueprint."
+  },
+  {
+   "es": "Gira el engranaje ",
+   "ca": "Gira l'engranatge ",
+   "en": "Turn gear "
+  },
+  {
+   "es": " hacia arriba.",
+   "ca": " cap amunt.",
+   "en": " up."
+  },
+  {
+   "es": " hacia abajo.",
+   "ca": " cap avall.",
+   "en": " down."
+  },
+  {
+   "es": "Mira bien...",
+   "ca": "Mira bé...",
+   "en": "Watch closely..."
+  },
+  {
+   "es": "Tu turno: repite la secuencia.",
+   "ca": "El teu torn: repeteix la seqüència.",
+   "en": "Your turn: repeat the sequence."
+  },
+  {
+   "es": "Fíjate en qué orden se encienden las luces y repítelo pulsándolas.",
+   "ca": "Fixa't en quin ordre s'encenen els llums i repeteix-lo prement-los.",
+   "en": "Watch the order the lights turn on and repeat it by pressing them."
+  },
+  {
+   "es": "¡Secuencia correcta!",
+   "ca": "Seqüència correcta!",
+   "en": "Correct sequence!"
+  },
+  {
+   "es": "¡Fallo! Otra vez...",
+   "ca": "Error! Una altra vegada...",
+   "en": "Wrong! Again..."
+  },
+  {
+   "es": "La consola vuelve a enseñar la secuencia.",
+   "ca": "La consola torna a ensenyar la seqüència.",
+   "en": "The console shows the sequence again."
+  },
+  {
+   "es": "Pulsa una pieza que esté al lado del hueco para moverla. Ordena los números del 1 al ",
+   "ca": "Prem una peça que estigui al costat del forat per moure-la. Ordena els números de l'1 al ",
+   "en": "Press a piece next to the gap to move it. Put the numbers in order from 1 to "
+  },
+  {
+   "es": "¡Imagen completa!",
+   "ca": "Imatge completa!",
+   "en": "Picture complete!"
+  },
+  {
+   "es": "Movimientos: ",
+   "ca": "Moviments: ",
+   "en": "Moves: "
+  },
+  {
+   "es": "Truco: coloca primero la fila de arriba. Ahora falta el ",
+   "ca": "Truc: col·loca primer la fila de dalt. Ara falta el ",
+   "en": "Tip: place the top row first. Now the missing one is "
+  },
+  {
+   "es": " en la fila ",
+   "ca": " a la fila ",
+   "en": " in row "
+  },
+  {
+   "es": "Ya casi está.",
+   "ca": "Ja gairebé està.",
+   "en": "Almost there."
+  },
+  {
+   "es": "Borrar",
+   "ca": "Esborrar",
+   "en": "Erase"
+  },
+  {
+   "es": "Tierra",
+   "ca": "Terra",
+   "en": "Dirt"
+  },
+  {
+   "es": "Hierba",
+   "ca": "Herba",
+   "en": "Grass"
+  },
+  {
+   "es": "Roca",
+   "ca": "Roca",
+   "en": "Rock"
+  },
+  {
+   "es": "Suelo de la cueva",
+   "ca": "Terra de la cova",
+   "en": "Cave floor"
+  },
+  {
+   "es": "Bloque",
+   "ca": "Bloc",
+   "en": "Block"
+  },
+  {
+   "es": "Plataforma de madera",
+   "ca": "Plataforma de fusta",
+   "en": "Wooden platform"
+  },
+  {
+   "es": "Escalera",
+   "ca": "Escala",
+   "en": "Ladder"
+  },
+  {
+   "es": "Pinchos",
+   "ca": "Punxes",
+   "en": "Spikes"
+  },
+  {
+   "es": "Caja de madera",
+   "ca": "Caixa de fusta",
+   "en": "Wooden crate"
+  },
+  {
+   "es": "Caja de metal",
+   "ca": "Caixa de metall",
+   "en": "Metal crate"
+  },
+  {
+   "es": "Anilla del gancho",
+   "ca": "Anella del ganxo",
+   "en": "Hook ring"
+  },
+  {
+   "es": "Palanca (Nil)",
+   "ca": "Palanca (Nil)",
+   "en": "Lever (Nil)"
+  },
+  {
+   "es": "Terminal (Volt)",
+   "ca": "Terminal (Volt)",
+   "en": "Terminal (Volt)"
+  },
+  {
+   "es": "Placa de presión",
+   "ca": "Placa de pressió",
+   "en": "Pressure plate"
+  },
+  {
+   "es": "Cristal (linterna de Volt)",
+   "ca": "Cristall (llanterna d'en Volt)",
+   "en": "Crystal (Volt's flashlight)"
+  },
+  {
+   "es": "Compuerta",
+   "ca": "Comporta",
+   "en": "Gate"
+  },
+  {
+   "es": "Hoguera (punto de control)",
+   "ca": "Foguera (punt de control)",
+   "en": "Campfire (checkpoint)"
+  },
+  {
+   "es": "Cargador de Volt",
+   "ca": "Carregador d'en Volt",
+   "en": "Volt's charger"
+  },
+  {
+   "es": "Muelle",
+   "ca": "Molla",
+   "en": "Spring"
+  },
+  {
+   "es": "Plataforma que se derrumba",
+   "ca": "Plataforma que s'esfondra",
+   "en": "Crumbling platform"
+  },
+  {
+   "es": "Estalactita",
+   "ca": "Estalactita",
+   "en": "Stalactite"
+  },
+  {
+   "es": "Sierra",
+   "ca": "Serra",
+   "en": "Saw"
+  },
+  {
+   "es": "Láser",
+   "ca": "Làser",
+   "en": "Laser"
+  },
+  {
+   "es": "Llamarada",
+   "ca": "Flamarada",
+   "en": "Flame burst"
+  },
+  {
+   "es": "Enemigo",
+   "ca": "Enemic",
+   "en": "Enemy"
+  },
+  {
+   "es": "Nil (inicio)",
+   "ca": "Nil (inici)",
+   "en": "Nil (start)"
+  },
+  {
+   "es": "Volt (inicio)",
+   "ca": "Volt (inici)",
+   "en": "Volt (start)"
+  },
+  {
+   "es": "Salida",
+   "ca": "Sortida",
+   "en": "Exit"
+  },
+  {
+   "es": "Fuera del mapa.",
+   "ca": "Fora del mapa.",
+   "en": "Outside the map."
+  },
+  {
+   "es": "Esa herramienta no existe.",
+   "ca": "Aquesta eina no existeix.",
+   "en": "That tool does not exist."
+  },
+  {
+   "es": "Ya hay dos salidas (una para cada uno). Borra una antes.",
+   "ca": "Ja hi ha dues sortides (una per a cadascú). Esborra'n una abans.",
+   "en": "There are already two exits (one each). Erase one first."
+  },
+  {
+   "es": "El archivo está vacío.",
+   "ca": "El fitxer és buit.",
+   "en": "The file is empty."
+  },
+  {
+   "es": "El archivo es demasiado grande.",
+   "ca": "El fitxer és massa gran.",
+   "en": "The file is too big."
+  },
+  {
+   "es": "No es un archivo de nivel de Entre Dos Mundos.",
+   "ca": "No és un fitxer de nivell d'Entre Dos Mons.",
+   "en": "This is not an Entre Dos Mundos level file."
+  },
+  {
+   "es": "Falta el nombre del nivel.",
+   "ca": "Falta el nom del nivell.",
+   "en": "The level name is missing."
+  },
+  {
+   "es": "La zona del nivel no es válida.",
+   "ca": "La zona del nivell no és vàlida.",
+   "en": "The level zone is not valid."
+  },
+  {
+   "es": "Falta el mapa.",
+   "ca": "Falta el mapa.",
+   "en": "The map is missing."
+  },
+  {
+   "es": "Faltan los cables.",
+   "ca": "Falten els cables.",
+   "en": "The wires are missing."
+  },
+  {
+   "es": "Tiene que haber un Nil y un Volt.",
+   "ca": "Hi ha d'haver un Nil i un Volt.",
+   "en": "There must be one Nil and one Volt."
+  },
+  {
+   "es": "Hay más de dos salidas.",
+   "ca": "Hi ha més de dues sortides.",
+   "en": "There are more than two exits."
+  },
+  {
+   "es": "Capítulo 1 · El invernadero de la estación",
+   "ca": "Capítol 1 · L'hivernacle de l'estació",
+   "en": "Chapter 1 · The station greenhouse"
+  },
+  {
+   "es": "Capítulo 2 · La cresta del viento",
+   "ca": "Capítol 2 · La carena del vent",
+   "en": "Chapter 2 · The windy ridge"
+  },
+  {
+   "es": "Capítulo 2 · Mines de Cristall",
+   "ca": "Capítol 2 · Mines de Cristall",
+   "en": "Chapter 2 · Mines de Cristall"
+  },
+  {
+   "es": "Capítulo 2 · Donde se volvió",
+   "ca": "Capítol 2 · On va tornar enrere",
+   "en": "Chapter 2 · Where he turned back"
+  },
+  {
+   "es": "Capítulo 3 · Cim Glaçat",
+   "ca": "Capítol 3 · Cim Glaçat",
+   "en": "Chapter 3 · Cim Glaçat"
+  },
+  {
+   "es": "Capítulo 3 · Batería crítica",
+   "ca": "Capítol 3 · Bateria crítica",
+   "en": "Chapter 3 · Critical battery"
+  },
+  {
+   "es": "Capítulo 3 · El Nucli",
+   "ca": "Capítol 3 · El Nucli",
+   "en": "Chapter 3 · The Nucli"
+  },
+  {
+   "es": "Capítulo 3 · Comunicaciones",
+   "ca": "Capítol 3 · Comunicacions",
+   "en": "Chapter 3 · Communications"
+  },
+  {
+   "es": "Capítulo 3 · La cúpula",
+   "ca": "Capítol 3 · La cúpula",
+   "en": "Chapter 3 · The dome"
+  },
+  {
+   "es": "Final · La Sala de Control",
+   "ca": "Final · La Sala de Control",
+   "en": "Finale · The Control Room"
+  },
+  {
+   "es": "Huida · La estación se derrumba",
+   "ca": "Fugida · L'estació s'enfonsa",
+   "en": "Escape · The station collapses"
+  },
+  {
+   "es": "Candado de la verja del invernadero",
+   "ca": "Cadenat de la reixa de l'hivernacle",
+   "en": "Greenhouse gate padlock"
+  },
+  {
+   "es": "Papá apuntó el código en una nota: «para que el viejo Roc no se olvide».",
+   "ca": "El papa va apuntar el codi en una nota: «perquè el vell Roc no se n'oblidi».",
+   "en": "Dad wrote the code on a note: \"so old Roc doesn't forget\"."
+  },
+  {
+   "es": "Tuberías de ventilación de las minas",
+   "ca": "Canonades de ventilació de les mines",
+   "en": "Mine ventilation pipes"
+  },
+  {
+   "es": "Gira las piezas para que el aire llegue de la entrada a la salida.",
+   "ca": "Gira les peces perquè l'aire arribi de l'entrada a la sortida.",
+   "en": "Turn the pieces so the air flows from the inlet to the outlet."
+  },
+  {
+   "es": "Espejos del láser",
+   "ca": "Miralls del làser",
+   "en": "Laser mirrors"
+  },
+  {
+   "es": "Volt apunta la linterna al primer espejo. Gira los espejos para que la luz llegue al receptor.",
+   "ca": "En Volt apunta la llanterna al primer mirall. Gira els miralls perquè la llum arribi al receptor.",
+   "en": "Volt points the flashlight at the first mirror. Turn the mirrors so the light reaches the receiver."
+  },
+  {
+   "es": "Paneles de luz de la galería",
+   "ca": "Panells de llum de la galeria",
+   "en": "Gallery light panels"
+  },
+  {
+   "es": "Cada panel cambia también los de al lado. Enciéndelos todos.",
+   "ca": "Cada panell també canvia els del costat. Encén-los tots.",
+   "en": "Each panel also toggles its neighbours. Turn them all on."
+  },
+  {
+   "es": "Radio de la estación",
+   "ca": "Ràdio de l'estació",
+   "en": "Station radio"
+  },
+  {
+   "es": "Gira los diales hasta la frecuencia que Nil encuentre grabada en la roca.",
+   "ca": "Gira els dials fins a la freqüència que en Nil trobi gravada a la roca.",
+   "en": "Turn the dials to the frequency Nil finds carved in the rock."
+  },
+  {
+   "es": "Mecanismo del puente",
+   "ca": "Mecanisme del pont",
+   "en": "Bridge mechanism"
+  },
+  {
+   "es": "Coloca los engranajes para que la manivela mueva la rueda del puente.",
+   "ca": "Col·loca els engranatges perquè la maneta mogui la roda del pont.",
+   "en": "Set the gears so the crank turns the bridge wheel."
+  },
+  {
+   "es": "Panel de memoria de la estación",
+   "ca": "Panell de memòria de l'estació",
+   "en": "Station memory panel"
+  },
+  {
+   "es": "Las luces se encienden en orden. Repite la secuencia.",
+   "ca": "Els llums s'encenen en ordre. Repeteix la seqüència.",
+   "en": "The lights turn on in order. Repeat the sequence."
+  },
+  {
+   "es": "Candado del almacén del Nucli",
+   "ca": "Cadenat del magatzem del Nucli",
+   "en": "Nucli storeroom padlock"
+  },
+  {
+   "es": "El código está escrito en la escarcha de la ventana, en el mundo de Nil.",
+   "ca": "El codi està escrit al gebre de la finestra, al món d'en Nil.",
+   "en": "The code is written in the frost on the window, in Nil's world."
+  },
+  {
+   "es": "Cerradura magnética",
+   "ca": "Pany magnètic",
+   "en": "Magnetic lock"
+  },
+  {
+   "es": "Desliza las piezas hasta ordenar la imagen de la estación.",
+   "ca": "Fes lliscar les peces fins a ordenar la imatge de l'estació.",
+   "en": "Slide the pieces to put the station picture in order."
+  },
+  {
+   "es": "Esclusa del Nucli",
+   "ca": "Resclosa del Nucli",
+   "en": "Nucli airlock"
+  },
+  {
+   "es": "Coloca los engranajes como en el plano que tiene Volt.",
+   "ca": "Col·loca els engranatges com al plànol que té en Volt.",
+   "en": "Set the gears like on Volt's blueprint."
+  },
+  {
+   "es": "Radio de comunicaciones",
+   "ca": "Ràdio de comunicacions",
+   "en": "Communications radio"
+  },
+  {
+   "es": "Sintoniza la frecuencia que papá apuntó en el cuaderno.",
+   "ca": "Sintonitza la freqüència que el papa va apuntar al quadern.",
+   "en": "Tune in the frequency Dad wrote in the notebook."
+  },
+  {
+   "es": "Candado de la caseta de la antena",
+   "ca": "Cadenat de la caseta de l'antena",
+   "en": "Antenna hut padlock"
+  },
+  {
+   "es": "El código aparece en una pantalla de la estación, en el mundo de Volt.",
+   "ca": "El codi apareix en una pantalla de l'estació, al món d'en Volt.",
+   "en": "The code appears on a station screen, in Volt's world."
+  },
+  {
+   "es": "Calefacción del observatorio",
+   "ca": "Calefacció de l'observatori",
+   "en": "Observatory heating"
+  },
+  {
+   "es": "Gira las tuberías para que el vapor llegue de la caldera al radiador.",
+   "ca": "Gira les canonades perquè el vapor arribi de la caldera al radiador.",
+   "en": "Turn the pipes so the steam flows from the boiler to the radiator."
+  },
+  {
+   "es": "Mecanismo de la cúpula",
+   "ca": "Mecanisme de la cúpula",
+   "en": "Dome mechanism"
+  },
+  {
+   "es": "Coloca los engranajes como en el plano de la estación.",
+   "ca": "Col·loca els engranatges com al plànol de l'estació.",
+   "en": "Set the gears like on the station blueprint."
+  },
+  {
+   "es": "Candado de la Sala de Control",
+   "ca": "Cadenat de la Sala de Control",
+   "en": "Control Room padlock"
+  },
+  {
+   "es": "Papá dejó el código en su diario.",
+   "ca": "El papa va deixar el codi al seu diari.",
+   "en": "Dad left the code in his diary."
+  },
+  {
+   "es": "Memoria de los espejos",
+   "ca": "Memòria dels miralls",
+   "en": "Mirror memory"
+  },
+  {
+   "es": "Repite el orden en que se encienden los espejos.",
+   "ca": "Repeteix l'ordre en què s'encenen els miralls.",
+   "en": "Repeat the order in which the mirrors light up."
+  },
+  {
+   "es": "Luces del eje central",
+   "ca": "Llums de l'eix central",
+   "en": "Central shaft lights"
+  },
+  {
+   "es": "Enciende todos los paneles del eje.",
+   "ca": "Encén tots els panells de l'eix.",
+   "en": "Turn on all the panels in the shaft."
+  },
+  {
+   "es": "Antena del observatorio",
+   "ca": "Antena de l'observatori",
+   "en": "Observatory antenna"
+  },
+  {
+   "es": "Sintoniza la frecuencia que encuentre Nil.",
+   "ca": "Sintonitza la freqüència que trobi en Nil.",
+   "en": "Tune in the frequency Nil finds."
+  },
+  {
+   "es": "Motor de la cúpula",
+   "ca": "Motor de la cúpula",
+   "en": "Dome motor"
+  },
+  {
+   "es": "Coloca los engranajes como en el plano.",
+   "ca": "Col·loca els engranatges com al plànol.",
+   "en": "Set the gears like on the blueprint."
+  },
+  {
+   "es": "Mapa del valle",
+   "ca": "Mapa de la vall",
+   "en": "Valley map"
+  },
+  {
+   "es": "Ordena las piezas del mapa del valle.",
+   "ca": "Ordena les peces del mapa de la vall.",
+   "en": "Put the pieces of the valley map in order."
+  },
+  {
+   "es": "Refrigeración de los espejos",
+   "ca": "Refrigeració dels miralls",
+   "en": "Mirror cooling"
+  },
+  {
+   "es": "Lleva el agua fría de la entrada a la salida.",
+   "ca": "Porta l'aigua freda de l'entrada a la sortida.",
+   "en": "Bring the cold water from the inlet to the outlet."
+  },
+  {
+   "es": "Candado de la consola (Volt, con el código de la nota de Nil) → abre la verja del invernadero",
+   "ca": "Cadenat de la consola (Volt, amb el codi de la nota d'en Nil) → obre la reixa de l'hivernacle",
+   "en": "Console padlock (Volt, with the code from Nil's note) → opens the greenhouse gate"
+  },
+  {
+   "es": "Cerradura de la reja (Nil, con la llave) → abre la compuerta del desagüe de Volt",
+   "ca": "Pany de la reixa (Nil, amb la clau) → obre la comporta del desguàs d'en Volt",
+   "en": "Grate lock (Nil, with the key) → opens Volt's drain gate"
+  },
+  {
+   "es": "Cuadro eléctrico (Nil, con el fusible que manda Volt) → da corriente a la compuerta del invernadero de Volt",
+   "ca": "Quadre elèctric (Nil, amb el fusible que envia en Volt) → dona corrent a la comporta de l'hivernacle d'en Volt",
+   "en": "Fuse box (Nil, with the fuse Volt sends) → powers Volt's greenhouse gate"
+  },
+  {
+   "es": "Terminal de Volt → abre la última puerta de Nil",
+   "ca": "Terminal d'en Volt → obre l'última porta d'en Nil",
+   "en": "Volt's terminal → opens Nil's last door"
+  },
+  {
+   "es": "Palanca de Nil → abre la última compuerta de Volt",
+   "ca": "Palanca d'en Nil → obre l'última comporta d'en Volt",
+   "en": "Nil's lever → opens Volt's last gate"
+  },
+  {
+   "es": "Cristal de la mina (Volt lo carga con la linterna) → abre el portón de Nil",
+   "ca": "Cristall de la mina (en Volt el carrega amb la llanterna) → obre el portal d'en Nil",
+   "en": "Mine crystal (Volt charges it with the flashlight) → opens Nil's big gate"
+  },
+  {
+   "es": "Válvula de la galería (Nil) → abre la compuerta de Volt",
+   "ca": "Vàlvula de la galeria (Nil) → obre la comporta d'en Volt",
+   "en": "Gallery valve (Nil) → opens Volt's gate"
+  },
+  {
+   "es": "Consola de tuberías (Volt) → abre la reja del mirador de Nil",
+   "ca": "Consola de canonades (Volt) → obre la reixa del mirador d'en Nil",
+   "en": "Pipe console (Volt) → opens the grate at Nil's lookout"
+  },
+  {
+   "es": "Palanca del montacargas viejo (Nil) → abre la última compuerta de Volt",
+   "ca": "Palanca del muntacàrregues vell (Nil) → obre l'última comporta d'en Volt",
+   "en": "Old lift lever (Nil) → opens Volt's last gate"
+  },
+  {
+   "es": "Consola de espejos (Volt guía el láser de la linterna) → abre la última puerta de Nil",
+   "ca": "Consola de miralls (en Volt guia el làser de la llanterna) → obre l'última porta d'en Nil",
+   "en": "Mirror console (Volt guides the flashlight laser) → opens Nil's last door"
+  },
+  {
+   "es": "Paneles de luces (Volt) → abren la puerta de la caseta de Nil",
+   "ca": "Panells de llums (Volt) → obren la porta de la caseta d'en Nil",
+   "en": "Light panels (Volt) → open the door of Nil's hut"
+  },
+  {
+   "es": "Palanca de la vagoneta (Nil) → abre la compuerta de Volt",
+   "ca": "Palanca de la vagoneta (Nil) → obre la comporta d'en Volt",
+   "en": "Mine cart lever (Nil) → opens Volt's gate"
+  },
+  {
+   "es": "Cerradura de la mina (Volt, con la llave que baja Nil) → abre la verja de Nil",
+   "ca": "Pany de la mina (Volt, amb la clau que baixa en Nil) → obre la reixa d'en Nil",
+   "en": "Mine lock (Volt, with the key Nil sends down) → opens Nil's gate"
+  },
+  {
+   "es": "Cuadro eléctrico (Nil, con el fusible que sube Volt) → abre la compuerta final de Volt",
+   "ca": "Quadre elèctric (Nil, amb el fusible que puja en Volt) → obre la comporta final d'en Volt",
+   "en": "Fuse box (Nil, with the fuse Volt sends up) → opens Volt's final gate"
+  },
+  {
+   "es": "Radio (Volt, con la frecuencia que lee Nil) → baja el puente de Nil",
+   "ca": "Ràdio (Volt, amb la freqüència que llegeix en Nil) → abaixa el pont d'en Nil",
+   "en": "Radio (Volt, with the frequency Nil reads) → lowers Nil's bridge"
+  },
+  {
+   "es": "Engranajes (Nil, con el plano que ve Volt) → abren la compuerta de Volt",
+   "ca": "Engranatges (Nil, amb el plànol que veu en Volt) → obren la comporta d'en Volt",
+   "en": "Gears (Nil, with the blueprint Volt sees) → open Volt's gate"
+  },
+  {
+   "es": "Terminal de Volt → da corriente al montacargas de Nil",
+   "ca": "Terminal d'en Volt → dona corrent al muntacàrregues d'en Nil",
+   "en": "Volt's terminal → powers Nil's lift"
+  },
+  {
+   "es": "Palanca de la meseta (Nil) → abre la compuerta final de Volt",
+   "ca": "Palanca de l'altiplà (Nil) → obre la comporta final d'en Volt",
+   "en": "Plateau lever (Nil) → opens Volt's final gate"
+  },
+  {
+   "es": "Panel de memoria (Nil) → abre la compuerta de Volt",
+   "ca": "Panell de memòria (Nil) → obre la comporta d'en Volt",
+   "en": "Memory panel (Nil) → opens Volt's gate"
+  },
+  {
+   "es": "Terminal de Volt → abre la puerta de la estación meteorológica de Nil",
+   "ca": "Terminal d'en Volt → obre la porta de l'estació meteorològica d'en Nil",
+   "en": "Volt's terminal → opens the door of Nil's weather station"
+  },
+  {
+   "es": "Candado de Volt (con el código que lee Nil en la escarcha) → abre la verja de Nil",
+   "ca": "Cadenat d'en Volt (amb el codi que llegeix en Nil al gebre) → obre la reixa d'en Nil",
+   "en": "Volt's padlock (with the code Nil reads in the frost) → opens Nil's gate"
+  },
+  {
+   "es": "Palanca de Nil → abre la compuerta final de Volt",
+   "ca": "Palanca d'en Nil → obre la comporta final d'en Volt",
+   "en": "Nil's lever → opens Volt's final gate"
+  },
+  {
+   "es": "Puzle deslizante (Volt) → abre la puerta de Nil",
+   "ca": "Trencaclosques lliscant (Volt) → obre la porta d'en Nil",
+   "en": "Sliding puzzle (Volt) → opens Nil's door"
+  },
+  {
+   "es": "Cuadro eléctrico (Volt, con el fusible que manda Nil) → abre el portón de Nil",
+   "ca": "Quadre elèctric (Volt, amb el fusible que envia en Nil) → obre el portal d'en Nil",
+   "en": "Fuse box (Volt, with the fuse Nil sends) → opens Nil's big gate"
+  },
+  {
+   "es": "Cerradura del cobertizo (Nil, con la llave que manda Volt) → abre la compuerta de Volt",
+   "ca": "Pany del cobert (Nil, amb la clau que envia en Volt) → obre la comporta d'en Volt",
+   "en": "Shed lock (Nil, with the key Volt sends) → opens Volt's gate"
+  },
+  {
+   "es": "Palanca de Nil → abre la compuerta del cargador de Volt",
+   "ca": "Palanca d'en Nil → obre la comporta del carregador d'en Volt",
+   "en": "Nil's lever → opens the gate to Volt's charger"
+  },
+  {
+   "es": "Terminal de Volt → abre la puerta de Nil",
+   "ca": "Terminal d'en Volt → obre la porta d'en Nil",
+   "en": "Volt's terminal → opens Nil's door"
+  },
+  {
+   "es": "Palanca de Nil Y terminal de Volt a la vez → abren las dos compuertas de seguridad",
+   "ca": "Palanca d'en Nil I terminal d'en Volt alhora → obren les dues comportes de seguretat",
+   "en": "Nil's lever AND Volt's terminal at the same time → open both safety gates"
+  },
+  {
+   "es": "Radio de comunicaciones (Volt, con la frecuencia del cuaderno de Nil) → abre la puerta de Nil",
+   "ca": "Ràdio de comunicacions (Volt, amb la freqüència del quadern d'en Nil) → obre la porta d'en Nil",
+   "en": "Communications radio (Volt, with the frequency from Nil's notebook) → opens Nil's door"
+  },
+  {
+   "es": "Candado de la antena (Nil, con el código que ve Volt) → abre la compuerta de Volt",
+   "ca": "Cadenat de l'antena (Nil, amb el codi que veu en Volt) → obre la comporta d'en Volt",
+   "en": "Antenna padlock (Nil, with the code Volt sees) → opens Volt's gate"
+  },
+  {
+   "es": "Cuadro eléctrico (Nil, con el fusible que sube Volt) → abre la compuerta de Volt",
+   "ca": "Quadre elèctric (Nil, amb el fusible que puja en Volt) → obre la comporta d'en Volt",
+   "en": "Fuse box (Nil, with the fuse Volt sends up) → opens Volt's gate"
+  },
+  {
+   "es": "Cerradura (Nil, con la llave que sube Volt) → abre la compuerta de Volt",
+   "ca": "Pany (Nil, amb la clau que puja en Volt) → obre la comporta d'en Volt",
+   "en": "Lock (Nil, with the key Volt sends up) → opens Volt's gate"
+  },
+  {
+   "es": "Terminal de Volt → abre la puerta del observatorio de Nil",
+   "ca": "Terminal d'en Volt → obre la porta de l'observatori d'en Nil",
+   "en": "Volt's terminal → opens the door of Nil's observatory"
+  },
+  {
+   "es": "Cristal 1 (Volt con la linterna) → abre la puerta de Nil",
+   "ca": "Cristall 1 (Volt amb la llanterna) → obre la porta d'en Nil",
+   "en": "Crystal 1 (Volt with the flashlight) → opens Nil's door"
+  },
+  {
+   "es": "Tuberías (Nil) → abren la compuerta de Volt",
+   "ca": "Canonades (Nil) → obren la comporta d'en Volt",
+   "en": "Pipes (Nil) → open Volt's gate"
+  },
+  {
+   "es": "Engranajes de la cúpula (Nil, con el plano que ve Volt) → abren la compuerta de Volt",
+   "ca": "Engranatges de la cúpula (Nil, amb el plànol que veu en Volt) → obren la comporta d'en Volt",
+   "en": "Dome gears (Nil, with the blueprint Volt sees) → open Volt's gate"
+  },
+  {
+   "es": "Cristal 2 (Volt con la linterna) → abre la puerta de Nil",
+   "ca": "Cristall 2 (Volt amb la llanterna) → obre la porta d'en Nil",
+   "en": "Crystal 2 (Volt with the flashlight) → opens Nil's door"
+  },
+  {
+   "es": "Candado (Volt, con el código del diario de Nil) → abre la puerta de Nil",
+   "ca": "Cadenat (Volt, amb el codi del diari d'en Nil) → obre la porta d'en Nil",
+   "en": "Padlock (Volt, with the code from Nil's diary) → opens Nil's door"
+  },
+  {
+   "es": "Memoria (Nil) → abre la compuerta de Volt",
+   "ca": "Memòria (Nil) → obre la comporta d'en Volt",
+   "en": "Memory (Nil) → opens Volt's gate"
+  },
+  {
+   "es": "Luces (Volt) → abren la puerta de Nil",
+   "ca": "Llums (Volt) → obren la porta d'en Nil",
+   "en": "Lights (Volt) → open Nil's door"
+  },
+  {
+   "es": "Radio (Volt, con la frecuencia que lee Nil) → abre la puerta de Nil",
+   "ca": "Ràdio (Volt, amb la freqüència que llegeix en Nil) → obre la porta d'en Nil",
+   "en": "Radio (Volt, with the frequency Nil reads) → opens Nil's door"
+  },
+  {
+   "es": "Deslizante (Volt) → abre la puerta de Nil",
+   "ca": "Lliscant (Volt) → obre la porta d'en Nil",
+   "en": "Sliding puzzle (Volt) → opens Nil's door"
+  },
+  {
+   "es": "Palanca de Nil Y terminal de Volt a la vez → abren la cúpula y la Sala de Control",
+   "ca": "Palanca d'en Nil I terminal d'en Volt alhora → obren la cúpula i la Sala de Control",
+   "en": "Nil's lever AND Volt's terminal at the same time → open the dome and the Control Room"
+  },
+  {
+   "es": "Palanca de Nil → abre la primera compuerta de Volt",
+   "ca": "Palanca d'en Nil → obre la primera comporta d'en Volt",
+   "en": "Nil's lever → opens Volt's first gate"
+  },
+  {
+   "es": "Terminal de Volt → abre la primera puerta de Nil",
+   "ca": "Terminal d'en Volt → obre la primera porta d'en Nil",
+   "en": "Volt's terminal → opens Nil's first door"
+  },
+  {
+   "es": "Placa de Nil (mientras la pisa) → abre la segunda compuerta de Volt",
+   "ca": "Placa d'en Nil (mentre la trepitja) → obre la segona comporta d'en Volt",
+   "en": "Nil's plate (while he stands on it) → opens Volt's second gate"
+  },
+  {
+   "es": "Cristal de Volt (con la linterna) → abre la segunda puerta de Nil",
+   "ca": "Cristall d'en Volt (amb la llanterna) → obre la segona porta d'en Nil",
+   "en": "Volt's crystal (with the flashlight) → opens Nil's second door"
+  },
+  {
+   "es": "Palanca de Nil → abre la tercera compuerta de Volt",
+   "ca": "Palanca d'en Nil → obre la tercera comporta d'en Volt",
+   "en": "Nil's lever → opens Volt's third gate"
+  },
+  {
+   "es": "Terminal de Volt → abre la tercera puerta de Nil",
+   "ca": "Terminal d'en Volt → obre la tercera porta d'en Nil",
+   "en": "Volt's terminal → opens Nil's third door"
+  },
+  {
+   "es": "¡Se acabó el tiempo! La estación se ha derrumbado. Otra vez...",
+   "ca": "S'ha acabat el temps! L'estació s'ha enfonsat. Una altra vegada...",
+   "en": "Time's up! The station has collapsed. Try again..."
+  },
+  {
+   "es": "Reiniciando el nivel...",
+   "ca": "Reiniciant el nivell...",
+   "en": "Restarting the level..."
+  },
+  {
+   "es": "¡Fin! Nil y Volt lo han conseguido juntos.",
+   "ca": "Fi! En Nil i en Volt ho han aconseguit junts.",
+   "en": "The end! Nil and Volt made it together."
+  },
+  {
+   "es": "{0} ha llegado. Falta {1}.",
+   "ca": "{0} ha arribat. Falta {1}.",
+   "en": "{0} has arrived. Waiting for {1}."
+  },
+  {
+   "es": "Prólogo · El refugio y la estación",
+   "ca": "Pròleg · El refugi i l'estació",
+   "en": "Prologue · The refuge and the station"
+  },
+  {
+   "es": "Capítulo 1 · Bosc de les Arrels / Coves Humides",
+   "ca": "Capítol 1 · Bosc de les Arrels / Coves Humides",
+   "en": "Chapter 1 · Bosc de les Arrels / Coves Humides"
+  },
+  {
+   "es": "Placa de servicio (Nil la pisa) → abre la compuerta de la cueva de Volt",
+   "ca": "Placa de servei (en Nil la trepitja) → obre la comporta de la cova d'en Volt",
+   "en": "Service plate (Nil steps on it) → opens the gate to Volt's cave"
+  },
+  {
+   "es": "Terminal de Volt → abre la verja eléctrica de la estación en el bosque",
+   "ca": "Terminal d'en Volt → obre la reixa elèctrica de l'estació al bosc",
+   "en": "Volt's terminal → opens the station's electric gate in the forest"
+  },
+  {
+   "es": "Válvula del desvío (Nil) → el río deja de entrar en la montaña y se vacía la galería inundada",
+   "ca": "Vàlvula de la desviació (Nil) → el riu deixa d'entrar a la muntanya i es buida la galeria inundada",
+   "en": "Diversion valve (Nil) → the river stops flowing into the mountain and the flooded gallery drains"
+  },
+  {
+   "es": "Terminal de Volt → abre la trampilla del bosque (la caja cae por el pozo)",
+   "ca": "Terminal d'en Volt → obre la trapa del bosc (la caixa cau pel pou)",
+   "en": "Volt's terminal → opens the forest trapdoor (the box falls down the shaft)"
+  },
+  {
+   "es": "Placa bajo el pozo (peso de la caja) → abre la compuerta del invernadero",
+   "ca": "Placa sota el pou (pes de la caixa) → obre la comporta de l'hivernacle",
+   "en": "Plate under the shaft (weight of the box) → opens the greenhouse gate"
+  },
+  {
+   "es": "Generador de Volt → da corriente al montacargas de Nil",
+   "ca": "Generador d'en Volt → dona corrent al muntacàrregues d'en Nil",
+   "en": "Volt's generator → powers Nil's lift"
+  },
+  {
+   "es": "Conectar y dar corriente",
+   "ca": "Connectar i donar corrent",
+   "en": "Connect and power up"
+  },
+  {
+   "es": "Cortar la corriente",
+   "ca": "Tallar el corrent",
+   "en": "Cut the power"
+  },
+  {
+   "es": "Acceso denegado: solo unidades VLT",
+   "ca": "Accés denegat: només unitats VLT",
+   "en": "Access denied: VLT units only"
+  },
+  {
+   "es": "Girar la válvula",
+   "ca": "Girar la vàlvula",
+   "en": "Turn the valve"
+  },
+  {
+   "es": "Cerrar la válvula",
+   "ca": "Tancar la vàlvula",
+   "en": "Close the valve"
+  },
+  {
+   "es": "Oxidada: hace falta la fuerza de Nil",
+   "ca": "Rovellada: cal la força d'en Nil",
+   "en": "Rusty: needs Nil's strength"
+  },
+  {
+   "es": "E · ",
+   "ca": "E · ",
+   "en": "E · "
+  },
+  {
+   "es": "Cerradura abierta",
+   "ca": "Pany obert",
+   "en": "Lock open"
+  },
+  {
+   "es": "Cuadro eléctrico encendido",
+   "ca": "Quadre elèctric encès",
+   "en": "Fuse box on"
+  },
+  {
+   "es": "Esto está en el mundo de ",
+   "ca": "Això és al món de ",
+   "en": "This is in the world of "
+  },
+  {
+   "es": "Cerrada. Hace falta una llave oxidada",
+   "ca": "Tancada. Cal una clau rovellada",
+   "en": "Locked. It needs a rusty key"
+  },
+  {
+   "es": "Sin corriente. Falta un fusible",
+   "ca": "Sense corrent. Falta un fusible",
+   "en": "No power. A fuse is missing"
+  },
+  {
+   "es": "E · Abrir con la llave",
+   "ca": "E · Obrir amb la clau",
+   "en": "E · Open with the key"
+  },
+  {
+   "es": "E · Poner el fusible",
+   "ca": "E · Posar el fusible",
+   "en": "E · Put in the fuse"
+  },
+  {
+   "es": "La llave gira con un chirrido... ¡clac!",
+   "ca": "La clau gira amb un grinyol... clac!",
+   "en": "The key turns with a creak... clack!"
+  },
+  {
+   "es": "El cuadro vuelve a zumbar.",
+   "ca": "El quadre torna a brunzir.",
+   "en": "The fuse box hums again."
+  },
+  {
+   "es": ": resuelto",
+   "ca": ": resolt",
+   "en": ": solved"
+  },
+  {
+   "es": "Esta consola está en el mundo de ",
+   "ca": "Aquesta consola és al món de ",
+   "en": "This console is in the world of "
+  },
+  {
+   "es": "La pista la tiene ",
+   "ca": "La pista la té ",
+   "en": "The hint is with "
+  },
+  {
+   "es": "¡Resuelto! ",
+   "ca": "Resolt! ",
+   "en": "Solved! "
+  },
+  {
+   "es": " ya funciona.",
+   "ca": " ja funciona.",
+   "en": " works now."
+  },
+  {
+   "es": "Mandar ",
+   "ca": "Enviar ",
+   "en": "Send "
+  },
+  {
+   "es": " a ",
+   "ca": " a ",
+   "en": " to "
+  },
+  {
+   "es": "Tubo neumático: mete aquí un objeto para el otro mundo",
+   "ca": "Tub pneumàtic: fica-hi un objecte per a l'altre món",
+   "en": "Pneumatic tube: put an object in here for the other world"
+  },
+  {
+   "es": "¡Fiuuu! {0} sale por el tubo de {1}.",
+   "ca": "Fiuuu! {0} surt pel tub de {1}.",
+   "en": "Whoosh! {0} comes out of {1}'s tube."
+  },
+  {
+   "es": "Volver a leer la pista",
+   "ca": "Tornar a llegir la pista",
+   "en": "Read the hint again"
+  },
+  {
+   "es": "Leer la pista",
+   "ca": "Llegir la pista",
+   "en": "Read the hint"
+  },
+  {
+   "es": "La tinta está corrida... no se lee nada.",
+   "ca": "La tinta està correguda... no s'hi llegeix res.",
+   "en": "The ink has run... nothing can be read."
+  },
+  {
+   "es": "Pista · ",
+   "ca": "Pista · ",
+   "en": "Hint · "
+  },
+  {
+   "es": "Pista",
+   "ca": "Pista",
+   "en": "Hint"
+  },
+  {
+   "es": "\n\n<size=12><color=#A8BDC7>Cuéntaselo a ",
+   "ca": "\n\n<size=12><color=#A8BDC7>Explica-li a ",
+   "en": "\n\n<size=12><color=#A8BDC7>Tell "
+  },
+  {
+   "es": ": la consola está en su mundo.</color></size>",
+   "ca": ": la consola és al seu món.</color></size>",
+   "en": ": the console is in their world.</color></size>"
+  },
+  {
+   "es": "Coger ",
+   "ca": "Agafar ",
+   "en": "Pick up "
+  },
+  {
+   "es": "{0} coge {1}.",
+   "ca": "{0} agafa {1}.",
+   "en": "{0} picks up {1}."
+  },
+  {
+   "es": "Llave oxidada",
+   "ca": "Clau rovellada",
+   "en": "Rusty key"
+  },
+  {
+   "es": "Fusible",
+   "ca": "Fusible",
+   "en": "Fuse"
+  },
+  {
+   "es": "Objeto",
+   "ca": "Objecte",
+   "en": "Object"
+  },
+  {
+   "es": "la llave oxidada",
+   "ca": "la clau rovellada",
+   "en": "the rusty key"
+  },
+  {
+   "es": "el fusible",
+   "ca": "el fusible",
+   "en": "the fuse"
+  },
+  {
+   "es": "el objeto",
+   "ca": "l'objecte",
+   "en": "the object"
+  },
+  {
+   "es": "Recoger la página del cuaderno",
+   "ca": "Recollir la pàgina del quadern",
+   "en": "Pick up the notebook page"
+  },
+  {
+   "es": "Página del cuaderno ({0}/{1})",
+   "ca": "Pàgina del quadern ({0}/{1})",
+   "en": "Notebook page ({0}/{1})"
+  },
+  {
+   "es": "«...» (la tinta se ha borrado con la humedad)",
+   "ca": "«...» (la tinta s'ha esborrat amb la humitat)",
+   "en": "\"...\" (the ink has faded with the damp)"
+  },
+  {
+   "es": "«Día 1 en la estación. Desde el refugio se ve la cúpula del observatorio. Le he prometido a Nil que un día subiremos juntos.»",
+   "ca": "«Dia 1 a l'estació. Des del refugi es veu la cúpula de l'observatori. Li he promès a en Nil que un dia hi pujarem junts.»",
+   "en": "\"Day 1 at the station. From the refuge you can see the observatory dome. I promised Nil we'd climb up there together one day.\""
+  },
+  {
+   "es": "«El río nace dentro de la montaña. Si la estación se para, las bombas se paran, y el río se queda sin agua.»",
+   "ca": "«El riu neix dins la muntanya. Si l'estació s'atura, les bombes s'aturen, i el riu es queda sense aigua.»",
+   "en": "\"The river is born inside the mountain. If the station stops, the pumps stop, and the river runs dry.\""
+  },
+  {
+   "es": "«He plantado la semilla en el invernadero de la estación. Necesita una cosa que aquí abajo no tenemos: luz de verdad.»",
+   "ca": "«He plantat la llavor a l'hivernacle de l'estació. Necessita una cosa que aquí baix no tenim: llum de veritat.»",
+   "en": "\"I planted the seed in the station greenhouse. It needs something we don't have down here: real light.\""
+  },
+  {
+   "es": "«En la cresta el viento lo mueve todo. He dejado una caja junto al muro: Nil sabrá qué hacer con ella.»",
+   "ca": "«A la carena el vent ho mou tot. He deixat una caixa al costat del mur: en Nil sabrà què fer-ne.»",
+   "en": "\"On the ridge the wind moves everything. I left a box by the wall: Nil will know what to do with it.\""
+  },
+  {
+   "es": "«Los cristales guardan la luz de la linterna durante horas. Si los cargas en orden, abren las vagonetas de las minas.»",
+   "ca": "«Els cristalls guarden la llum de la llanterna durant hores. Si els carregues en ordre, obren les vagonetes de les mines.»",
+   "en": "\"The crystals keep the flashlight's light for hours. If you charge them in order, they open the mine carts.\""
+  },
+  {
+   "es": "«La unidad VLT-05 me hace preguntas. Hoy me ha preguntado qué hay encima del techo. Le he dicho: el cielo, y no se acaba.»",
+   "ca": "«La unitat VLT-05 em fa preguntes. Avui m'ha preguntat què hi ha a sobre del sostre. Li he dit: el cel, i no s'acaba.»",
+   "en": "\"Unit VLT-05 asks me questions. Today it asked what's above the ceiling. I told it: the sky, and it never ends.\""
+  },
+  {
+   "es": "«Arriba, en el Cim Glaçat, hace tanto frío que el agua se para. Volt camina por el techo para no tocar los pinchos de hielo.»",
+   "ca": "«A dalt, al Cim Glaçat, fa tant de fred que l'aigua s'atura. En Volt camina pel sostre per no tocar les punxes de gel.»",
+   "en": "\"Up on the Cim Glaçat it's so cold the water stands still. Volt walks on the ceiling so he doesn't touch the ice spikes.\""
+  },
+  {
+   "es": "«Si la batería de Volt baja del 20 %, hay que buscar un cargador. Le he enseñado a no rendirse: a esperar, que se le da bien.»",
+   "ca": "«Si la bateria d'en Volt baixa del 20 %, cal buscar un carregador. Li he ensenyat a no rendir-se: a esperar, que se li dona bé.»",
+   "en": "\"If Volt's battery drops below 20%, you have to find a charger. I taught him not to give up: to wait, which he's good at.\""
+  },
+  {
+   "es": "«El Nucli funciona con dos llaves: una palanca fuera y un terminal dentro. A la vez. Nadie puede encenderlo solo.»",
+   "ca": "«El Nucli funciona amb dues claus: una palanca fora i un terminal dins. Alhora. Ningú no el pot encendre sol.»",
+   "en": "\"The Nucli works with two keys: a lever outside and a terminal inside. At the same time. Nobody can switch it on alone.\""
+  },
+  {
+   "es": "«La radio de la estación tiene la frecuencia del valle. Si alguna vez se enciende, quiero que lo primero que se oiga sea a Nil.»",
+   "ca": "«La ràdio de l'estació té la freqüència de la vall. Si mai s'encén, vull que el primer que se senti sigui en Nil.»",
+   "en": "\"The station radio has the valley's frequency. If it ever turns on, I want the first thing heard to be Nil.\""
+  },
+  {
+   "es": "«La cúpula se abre desde fuera, los espejos se mueven desde dentro. La diseñé así a propósito: para dos.»",
+   "ca": "«La cúpula s'obre des de fora, els miralls es mouen des de dins. La vaig dissenyar així expressament: per a dos.»",
+   "en": "\"The dome opens from outside, the mirrors move from inside. I designed it that way on purpose: for two.\""
+  },
+  {
+   "es": "«Si estás leyendo esto, has llegado a la Sala de Control. Nil, Volt: no hace falta que me esperéis. Abrid la cúpula.»",
+   "ca": "«Si estàs llegint això, has arribat a la Sala de Control. Nil, Volt: no cal que m'espereu. Obriu la cúpula.»",
+   "en": "\"If you're reading this, you've reached the Control Room. Nil, Volt: you don't need to wait for me. Open the dome.\""
+  },
+  {
+   "es": "Nil vive en el refugio del valle. Una noche, la vieja estación de la montaña se enciende por primera vez en muchos años.",
+   "ca": "En Nil viu al refugi de la vall. Una nit, la vella estació de la muntanya s'encén per primera vegada en molts anys.",
+   "en": "Nil lives in the valley refuge. One night, the old mountain station lights up for the first time in many years."
+  },
+  {
+   "es": "Bajo el bosque hay otro mundo: las cuevas, donde un pequeño robot llamado Volt lleva años esperando. Solos no pueden avanzar. Juntos, sí.",
+   "ca": "Sota el bosc hi ha un altre món: les coves, on un petit robot anomenat Volt fa anys que espera. Sols no poden avançar. Junts, sí.",
+   "en": "Beneath the forest lies another world: the caves, where a little robot called Volt has been waiting for years. Alone they can't go on. Together, they can."
+  },
+  {
+   "es": "La planta que da vida al valle se está secando. Para salvarla hay que subir: la cresta del viento, las minas de cristal...",
+   "ca": "La planta que dona vida a la vall s'està assecant. Per salvar-la cal pujar: la carena del vent, les mines de cristall...",
+   "en": "The plant that gives life to the valley is drying up. To save it they must climb: the windy ridge, the crystal mines..."
+  },
+  {
+   "es": "En la cima el frío lo congela todo. La batería de Volt falla y el núcleo de la estación ruge bajo el hielo.",
+   "ca": "Al cim el fred ho glaça tot. La bateria d'en Volt falla i el nucli de l'estació brama sota el gel.",
+   "en": "At the summit the cold freezes everything. Volt's battery fails and the station's core roars beneath the ice."
+  },
+  {
+   "es": "La cúpula se ha abierto, pero la estación no aguanta más. ¡Hay que salir antes de que se derrumbe todo!",
+   "ca": "La cúpula s'ha obert, però l'estació no aguanta més. Cal sortir abans que s'enfonsi tot!",
+   "en": "The dome has opened, but the station can't hold on any longer. Get out before everything collapses!"
+  },
+  {
+   "es": "La Sala de Control. Detrás de esa puerta está la cúpula... y la razón por la que la estación despertó.",
+   "ca": "La Sala de Control. Darrere d'aquella porta hi ha la cúpula... i la raó per la qual l'estació es va despertar.",
+   "en": "The Control Room. Behind that door is the dome... and the reason the station woke up."
+  },
+  {
+   "es": "Pulsa Intro para seguir",
+   "ca": "Prem Intro per continuar",
+   "en": "Press Enter to continue"
+  },
+  {
+   "es": "ENTRE DOS MONS",
+   "ca": "ENTRE DOS MONS",
+   "en": "ENTRE DOS MONS"
+  },
+  {
+   "es": "Un puzle para dos mundos",
+   "ca": "Un trencaclosques per a dos mons",
+   "en": "A puzzle for two worlds"
+  },
+  {
+   "es": "Flechas: elegir · Intro: aceptar · Esc: volver",
+   "ca": "Fletxes: triar · Intro: acceptar · Esc: tornar",
+   "en": "Arrows: choose · Enter: accept · Esc: back"
+  },
+  {
+   "es": "Continuar",
+   "ca": "Continuar",
+   "en": "Continue"
+  },
+  {
+   "es": "Seguir por: {0}",
+   "ca": "Continuar per: {0}",
+   "en": "Continue at: {0}"
+  },
+  {
+   "es": "Nueva partida",
+   "ca": "Partida nova",
+   "en": "New game"
+  },
+  {
+   "es": "Empezar la historia desde el principio.",
+   "ca": "Començar la història des del principi.",
+   "en": "Start the story from the beginning."
+  },
+  {
+   "es": "Capítulos",
+   "ca": "Capítols",
+   "en": "Chapters"
+  },
+  {
+   "es": "Volver a jugar cualquier nivel al que ya hayas llegado.",
+   "ca": "Tornar a jugar qualsevol nivell al qual ja hagis arribat.",
+   "en": "Replay any level you have already reached."
+  },
+  {
+   "es": "Editor de niveles",
+   "ca": "Editor de nivells",
+   "en": "Level editor"
+  },
+  {
+   "es": "Construye tus propios niveles, compruébalos con el simulador y juégalos.",
+   "ca": "Construeix els teus propis nivells, comprova'ls amb el simulador i juga'ls.",
+   "en": "Build your own levels, check them with the simulator and play them."
+  },
+  {
+   "es": "Logros",
+   "ca": "Assoliments",
+   "en": "Achievements"
+  },
+  {
+   "es": "Conseguidos: {0}/{1}",
+   "ca": "Aconseguits: {0}/{1}",
+   "en": "Unlocked: {0}/{1}"
+  },
+  {
+   "es": "Opciones",
+   "ca": "Opcions",
+   "en": "Options"
+  },
+  {
+   "es": "Idioma, dificultad, volumen, controles y accesibilidad.",
+   "ca": "Idioma, dificultat, volum, controls i accessibilitat.",
+   "en": "Language, difficulty, volume, controls and accessibility."
+  },
+  {
+   "es": "Cuaderno de papá",
+   "ca": "Quadern del papa",
+   "en": "Dad's notebook"
+  },
+  {
+   "es": "Páginas encontradas: {0}/{1}",
+   "ca": "Pàgines trobades: {0}/{1}",
+   "en": "Pages found: {0}/{1}"
+  },
+  {
+   "es": "Cómo se juega",
+   "ca": "Com es juga",
+   "en": "How to play"
+  },
+  {
+   "es": "Controles y objetos.",
+   "ca": "Controls i objectes.",
+   "en": "Controls and objects."
+  },
+  {
+   "es": "Créditos",
+   "ca": "Crèdits",
+   "en": "Credits"
+  },
+  {
+   "es": "Quién ha hecho el juego.",
+   "ca": "Qui ha fet el joc.",
+   "en": "Who made the game."
+  },
+  {
+   "es": "Salir",
+   "ca": "Sortir",
+   "en": "Quit"
+  },
+  {
+   "es": "Cerrar el juego.",
+   "ca": "Tancar el joc.",
+   "en": "Close the game."
+  },
+  {
+   "es": "NUEVA PARTIDA",
+   "ca": "PARTIDA NOVA",
+   "en": "NEW GAME"
+  },
+  {
+   "es": "Elige la dificultad. Se puede cambiar luego en Opciones.",
+   "ca": "Tria la dificultat. Es pot canviar després a Opcions.",
+   "en": "Choose the difficulty. You can change it later in Options."
+  },
+  {
+   "es": "Volver",
+   "ca": "Tornar",
+   "en": "Back"
+  },
+  {
+   "es": "Ya tienes una partida empezada. Si empiezas otra, se pierden el nivel al que habías llegado y las páginas del cuaderno (las medallas y los logros se quedan).",
+   "ca": "Ja tens una partida començada. Si en comences una altra, es perden el nivell al qual havies arribat i les pàgines del quadern (les medalles i els assoliments es queden).",
+   "en": "You already have a game in progress. If you start another, you lose the level you reached and the notebook pages (medals and achievements stay)."
+  },
+  {
+   "es": "CAPÍTULOS",
+   "ca": "CAPÍTOLS",
+   "en": "CHAPTERS"
+  },
+  {
+   "es": "Todavía no has llegado aquí.",
+   "ca": "Encara no has arribat aquí.",
+   "en": "You haven't got here yet."
+  },
+  {
+   "es": " · Medalla: {0} · Mejor tiempo: {1}",
+   "ca": " · Medalla: {0} · Millor temps: {1}",
+   "en": " · Medal: {0} · Best time: {1}"
+  },
+  {
+   "es": " · Tiempo para el oro: {0}",
+   "ca": " · Temps per a l'or: {0}",
+   "en": " · Time for gold: {0}"
+  },
+  {
+   "es": "OPCIONES",
+   "ca": "OPCIONS",
+   "en": "OPTIONS"
+  },
+  {
+   "es": "Idioma",
+   "ca": "Idioma",
+   "en": "Language"
+  },
+  {
+   "es": "Castellano, català o English. Cambia los menús, los avisos y los diálogos.",
+   "ca": "Castellano, català o English. Canvia els menús, els avisos i els diàlegs.",
+   "en": "Castellano, català or English. Changes menus, messages and dialogue."
+  },
+  {
+   "es": "Dificultad",
+   "ca": "Dificultat",
+   "en": "Difficulty"
+  },
+  {
+   "es": "(Las vidas cambian al empezar el siguiente nivel.)",
+   "ca": "(Les vides canvien en començar el nivell següent.)",
+   "en": "(Lives change when the next level starts.)"
+  },
+  {
+   "es": "Volumen",
+   "ca": "Volum",
+   "en": "Volume"
+  },
+  {
+   "es": "Izquierda y derecha para cambiarlo.",
+   "ca": "Esquerra i dreta per canviar-lo.",
+   "en": "Left and right to change it."
+  },
+  {
+   "es": "Música",
+   "ca": "Música",
+   "en": "Music"
+  },
+  {
+   "es": "Cada mundo tiene su música: una para el bosque de Nil y otra para la estación de Volt.",
+   "ca": "Cada món té la seva música: una per al bosc d'en Nil i una altra per a l'estació d'en Volt.",
+   "en": "Each world has its own music: one for Nil's forest and another for Volt's station."
+  },
+  {
+   "es": "Pantalla completa",
+   "ca": "Pantalla completa",
+   "en": "Fullscreen"
+  },
+  {
+   "es": "Controles",
+   "ca": "Controls",
+   "en": "Controls"
+  },
+  {
+   "es": "Cambiar las teclas de cada acción.",
+   "ca": "Canviar les tecles de cada acció.",
+   "en": "Change the keys for each action."
+  },
+  {
+   "es": "Modo daltónico",
+   "ca": "Mode daltònic",
+   "en": "Colour-blind mode"
+  },
+  {
+   "es": "Colores que se distinguen con cualquier daltonismo y una letra en cada cable.",
+   "ca": "Colors que es distingeixen amb qualsevol daltonisme i una lletra a cada cable.",
+   "en": "Colours that can be told apart with any colour blindness, and a letter on each wire."
+  },
+  {
+   "es": "Modo asistido",
+   "ca": "Mode assistit",
+   "en": "Assist mode"
+  },
+  {
+   "es": "Las trampas y los enemigos no quitan vidas. Para disfrutar de los puzles sin prisas (no da oro).",
+   "ca": "Les trampes i els enemics no treuen vides. Per gaudir dels trencaclosques sense presses (no dona or).",
+   "en": "Traps and enemies don't take lives. Enjoy the puzzles with no rush (no gold medal)."
+  },
+  {
+   "es": "Temblor de cámara",
+   "ca": "Tremolor de càmera",
+   "en": "Camera shake"
+  },
+  {
+   "es": "La pantalla tiembla con las prensas y los golpes. Quítalo si te marea.",
+   "ca": "La pantalla tremola amb les premses i els cops. Treu-lo si et mareja.",
+   "en": "The screen shakes with crushers and hits. Turn it off if it makes you dizzy."
+  },
+  {
+   "es": "Borrar partida guardada",
+   "ca": "Esborrar la partida desada",
+   "en": "Delete saved game"
+  },
+  {
+   "es": "¿Seguro que quieres borrar la partida? Se pierde el progreso y las páginas.",
+   "ca": "Segur que vols esborrar la partida? Es perden el progrés i les pàgines.",
+   "en": "Are you sure you want to delete the game? Progress and pages will be lost."
+  },
+  {
+   "es": "Empieza de cero.",
+   "ca": "Comença de zero.",
+   "en": "Start from scratch."
+  },
+  {
+   "es": "Sí",
+   "ca": "Sí",
+   "en": "Yes"
+  },
+  {
+   "es": "No",
+   "ca": "No",
+   "en": "No"
+  },
+  {
+   "es": "CONTROLES",
+   "ca": "CONTROLS",
+   "en": "CONTROLS"
+  },
+  {
+   "es": "Pulsa la tecla nueva para «{0}» (Esc para cancelar).",
+   "ca": "Prem la tecla nova per a «{0}» (Esc per cancel·lar).",
+   "en": "Press the new key for \"{0}\" (Esc to cancel)."
+  },
+  {
+   "es": "Intro: cambiar la tecla. Las flechas y el mando funcionan siempre.",
+   "ca": "Intro: canviar la tecla. Les fletxes i el comandament funcionen sempre.",
+   "en": "Enter: change the key. Arrows and the gamepad always work."
+  },
+  {
+   "es": "Teclas por defecto",
+   "ca": "Tecles per defecte",
+   "en": "Default keys"
+  },
+  {
+   "es": "Vuelve a A, D, W, S, Espacio, E, Q, F, L, G y R.",
+   "ca": "Torna a A, D, W, S, Espai, E, Q, F, L, G i R.",
+   "en": "Back to A, D, W, S, Space, E, Q, F, L, G and R."
+  },
+  {
+   "es": "La tecla {0} la usan los menús. Elige otra.",
+   "ca": "La tecla {0} la fan servir els menús. Tria'n una altra.",
+   "en": "The {0} key is used by the menus. Choose another."
+  },
+  {
+   "es": "¿SEGURO?",
+   "ca": "SEGUR?",
+   "en": "ARE YOU SURE?"
+  },
+  {
+   "es": "Todavía no has encontrado ninguna página.\n\nEstán escondidas en cada nivel, casi siempre en sitios difíciles. Búscalas con Nil y con Volt.",
+   "ca": "Encara no has trobat cap pàgina.\n\nEstan amagades a cada nivell, gairebé sempre en llocs difícils. Busca-les amb en Nil i amb en Volt.",
+   "en": "You haven't found any pages yet.\n\nThey're hidden in every level, almost always in tricky places. Look for them with Nil and Volt."
+  },
+  {
+   "es": "Página {0} de {1}",
+   "ca": "Pàgina {0} de {1}",
+   "en": "Page {0} of {1}"
+  },
+  {
+   "es": "CUADERNO DE PAPÁ",
+   "ca": "QUADERN DEL PAPA",
+   "en": "DAD'S NOTEBOOK"
+  },
+  {
+   "es": "Página siguiente",
+   "ca": "Pàgina següent",
+   "en": "Next page"
+  },
+  {
+   "es": "Página anterior",
+   "ca": "Pàgina anterior",
+   "en": "Previous page"
+  },
+  {
+   "es": "CÓMO SE JUEGA",
+   "ca": "COM ES JUGA",
+   "en": "HOW TO PLAY"
+  },
+  {
+   "es": "{0}: cambiar entre Nil y Volt · {1}/{2} o flechas: moverse · {3}: saltar · {4}: usar\n",
+   "ca": "{0}: canviar entre en Nil i en Volt · {1}/{2} o fletxes: moure's · {3}: saltar · {4}: fer servir\n",
+   "en": "{0}: switch between Nil and Volt · {1}/{2} or arrows: move · {3}: jump · {4}: use\n"
+  },
+  {
+   "es": "{0}: gravedad de Volt / gancho de Nil · {1}: linterna · {2}: imán · {3}: reiniciar · <b>Esc</b>: pausa\n\n",
+   "ca": "{0}: gravetat d'en Volt / ganxo d'en Nil · {1}: llanterna · {2}: imant · {3}: reiniciar · <b>Esc</b>: pausa\n\n",
+   "en": "{0}: Volt's gravity / Nil's hook · {1}: flashlight · {2}: magnet · {3}: restart · <b>Esc</b>: pause\n\n"
+  },
+  {
+   "es": "Nil vive en el bosque y Volt en la estación. Ninguno puede entrar en el mundo del otro: se ayudan.\n",
+   "ca": "En Nil viu al bosc i en Volt a l'estació. Cap dels dos no pot entrar al món de l'altre: s'ajuden.\n",
+   "en": "Nil lives in the forest and Volt in the station. Neither can enter the other's world: they help each other.\n"
+  },
+  {
+   "es": "<color=#FFD34E>Consola</color>: abre un puzle en pantalla. Si es difícil, la pista está en el otro mundo.\n",
+   "ca": "<color=#FFD34E>Consola</color>: obre un trencaclosques a la pantalla. Si és difícil, la pista és a l'altre món.\n",
+   "en": "<color=#FFD34E>Console</color>: opens an on-screen puzzle. If it's hard, the hint is in the other world.\n"
+  },
+  {
+   "es": "<color=#FFD34E>Llave</color> abre cerraduras · <color=#62B56B>Fusible</color> enciende cuadros eléctricos (si están en el otro mundo, usa el tubo).\n",
+   "ca": "<color=#FFD34E>Clau</color> obre panys · <color=#62B56B>Fusible</color> encén quadres elèctrics (si són a l'altre món, fes servir el tub).\n",
+   "en": "<color=#FFD34E>Key</color> opens locks · <color=#62B56B>Fuse</color> powers fuse boxes (if they're in the other world, use the tube).\n"
+  },
+  {
+   "es": "<color=#4B89A6>Tubo neumático</color>: manda un objeto al otro mundo · <color=#F5F0D8>Páginas</color>: la historia de papá.\n",
+   "ca": "<color=#4B89A6>Tub pneumàtic</color>: envia un objecte a l'altre món · <color=#F5F0D8>Pàgines</color>: la història del papa.\n",
+   "en": "<color=#4B89A6>Pneumatic tube</color>: sends an object to the other world · <color=#F5F0D8>Pages</color>: Dad's story.\n"
+  },
+  {
+   "es": "<color=#EE6C2F>Trampas que matan</color>: sierras, láseres, prensas, llamaradas, estalactitas y puentes que se caen. Mira su ritmo.\n",
+   "ca": "<color=#EE6C2F>Trampes que maten</color>: serres, làsers, premses, flamarades, estalactites i ponts que cauen. Mira'n el ritme.\n",
+   "en": "<color=#EE6C2F>Deadly traps</color>: saws, lasers, crushers, flame jets, stalactites and falling bridges. Watch their rhythm.\n"
+  },
+  {
+   "es": "<color=#EE6C2F>Escarabajos</color>: sáltales encima · <color=#EE6C2F>Drones</color>: esquívalos · <color=#62B56B>Muelles</color>: lanzan muy alto.\n",
+   "ca": "<color=#EE6C2F>Escarabats</color>: salta-hi a sobre · <color=#EE6C2F>Drons</color>: esquiva'ls · <color=#62B56B>Molles</color>: llancen molt amunt.\n",
+   "en": "<color=#EE6C2F>Beetles</color>: jump on them · <color=#EE6C2F>Drones</color>: dodge them · <color=#62B56B>Springs</color>: launch you very high.\n"
+  },
+  {
+   "es": "<color=#C9A227>Anillas</color>: el gancho de Nil se engancha · <color=#8FA3B0>Cajas de metal</color>: el imán de Volt las mueve.\n",
+   "ca": "<color=#C9A227>Anelles</color>: el ganxo d'en Nil s'hi enganxa · <color=#8FA3B0>Caixes de metall</color>: l'imant d'en Volt les mou.\n",
+   "en": "<color=#C9A227>Rings</color>: Nil's hook grabs onto them · <color=#8FA3B0>Metal boxes</color>: Volt's magnet moves them.\n"
+  },
+  {
+   "es": "Arriba ves el tiempo y las vidas perdidas: <color=#FFD34E>oro</color> = sin perder vidas y a tiempo · <color=#D7E0E6>plata</color> · <color=#E08A4A>bronce</color>.",
+   "ca": "A dalt veus el temps i les vides perdudes: <color=#FFD34E>or</color> = sense perdre vides i a temps · <color=#D7E0E6>plata</color> · <color=#E08A4A>bronze</color>.",
+   "en": "At the top you see the time and lives lost: <color=#FFD34E>gold</color> = no lives lost and in time · <color=#D7E0E6>silver</color> · <color=#E08A4A>bronze</color>."
+  },
+  {
+   "es": "CRÉDITOS",
+   "ca": "CRÈDITS",
+   "en": "CREDITS"
+  },
+  {
+   "es": "<color=#FFD34E>ENTRE DOS MONS</color>\n\n",
+   "ca": "<color=#FFD34E>ENTRE DOS MONS</color>\n\n",
+   "en": "<color=#FFD34E>ENTRE DOS MONS</color>\n\n"
+  },
+  {
+   "es": "Diseño, programación y arte\n<b>Carlos Rodriguez</b> · <b>Pablo Abad Ortega</b>\n\n",
+   "ca": "Disseny, programació i art\n<b>Carlos Rodriguez</b> · <b>Pablo Abad Ortega</b>\n\n",
+   "en": "Design, programming and art\n<b>Carlos Rodriguez</b> · <b>Pablo Abad Ortega</b>\n\n"
+  },
+  {
+   "es": "PC Pixel Studio\nProyecto Intermodular · Desarrollo de Aplicaciones Multiplataforma\nLa Salle Girona · 2026-2027\n\n",
+   "ca": "PC Pixel Studio\nProjecte Intermodular · Desenvolupament d'Aplicacions Multiplataforma\nLa Salle Girona · 2026-2027\n\n",
+   "en": "PC Pixel Studio\nCross-module Project · Multiplatform Application Development\nLa Salle Girona · 2026-2027\n\n"
+  },
+  {
+   "es": "Tipografías: Press Start 2P (CodeMan38) y Atkinson Hyperlegible (Braille Institute)\nHecho con Unity",
+   "ca": "Tipografies: Press Start 2P (CodeMan38) i Atkinson Hyperlegible (Braille Institute)\nFet amb Unity",
+   "en": "Fonts: Press Start 2P (CodeMan38) and Atkinson Hyperlegible (Braille Institute)\nMade with Unity"
+  },
+  {
+   "es": "PAUSA",
+   "ca": "PAUSA",
+   "en": "PAUSE"
+  },
+  {
+   "es": "Dificultad: {0} · Este nivel: {1}, {2} vidas perdidas (oro: menos de {3} sin perder ninguna)",
+   "ca": "Dificultat: {0} · Aquest nivell: {1}, {2} vides perdudes (or: menys de {3} sense perdre'n cap)",
+   "en": "Difficulty: {0} · This level: {1}, {2} lives lost (gold: under {3} without losing any)"
+  },
+  {
+   "es": "Reiniciar nivel",
+   "ca": "Reiniciar el nivell",
+   "en": "Restart level"
+  },
+  {
+   "es": "El nivel vuelve a empezar (los puzles resueltos también).",
+   "ca": "El nivell torna a començar (els trencaclosques resolts també).",
+   "en": "The level starts again (solved puzzles too)."
+  },
+  {
+   "es": "Volver al editor",
+   "ca": "Tornar a l'editor",
+   "en": "Back to the editor"
+  },
+  {
+   "es": "Menú principal",
+   "ca": "Menú principal",
+   "en": "Main menu"
+  },
+  {
+   "es": "Se guarda el nivel en el que estás.",
+   "ca": "Es desa el nivell on ets.",
+   "en": "The level you're on is saved."
+  },
+  {
+   "es": "Salir del juego",
+   "ca": "Sortir del joc",
+   "en": "Quit game"
+  },
+  {
+   "es": "¡TU NIVEL FUNCIONA!",
+   "ca": "EL TEU NIVELL FUNCIONA!",
+   "en": "YOUR LEVEL WORKS!"
+  },
+  {
+   "es": "Tiempo:",
+   "ca": "Temps:",
+   "en": "Time:"
+  },
+  {
+   "es": "Vidas perdidas:",
+   "ca": "Vides perdudes:",
+   "en": "Lives lost:"
+  },
+  {
+   "es": "Nil y Volt han llegado a la salida. ¡Pásale el archivo a un amigo!",
+   "ca": "En Nil i en Volt han arribat a la sortida. Passa l'arxiu a un amic!",
+   "en": "Nil and Volt reached the exit. Share the file with a friend!"
+  },
+  {
+   "es": "Repetir",
+   "ca": "Repetir",
+   "en": "Replay"
+  },
+  {
+   "es": "<color=#62B56B>¡Perfecto!</color>",
+   "ca": "<color=#62B56B>Perfecte!</color>",
+   "en": "<color=#62B56B>Perfect!</color>"
+  },
+  {
+   "es": "En modo asistido no hay medalla de oro.",
+   "ca": "En mode assistit no hi ha medalla d'or.",
+   "en": "There's no gold medal in assist mode."
+  },
+  {
+   "es": "Para el oro: sin perder ninguna vida y en menos de {0}.",
+   "ca": "Per a l'or: sense perdre cap vida i en menys de {0}.",
+   "en": "For gold: lose no lives and finish in under {0}."
+  },
+  {
+   "es": "Para el oro: termínalo en menos de {0}.",
+   "ca": "Per a l'or: acaba'l en menys de {0}.",
+   "en": "For gold: finish it in under {0}."
+  },
+  {
+   "es": "¡NIVEL SUPERADO!",
+   "ca": "NIVELL SUPERAT!",
+   "en": "LEVEL COMPLETE!"
+  },
+  {
+   "es": "Medalla:",
+   "ca": "Medalla:",
+   "en": "Medal:"
+  },
+  {
+   "es": "¡NUEVA!",
+   "ca": "NOVA!",
+   "en": "NEW!"
+  },
+  {
+   "es": "¡Récord!",
+   "ca": "Rècord!",
+   "en": "Record!"
+  },
+  {
+   "es": "Objetivo:",
+   "ca": "Objectiu:",
+   "en": "Target:"
+  },
+  {
+   "es": "Pistas:",
+   "ca": "Pistes:",
+   "en": "Hints:"
+  },
+  {
+   "es": "Ver el final",
+   "ca": "Veure el final",
+   "en": "See the ending"
+  },
+  {
+   "es": "Siguiente nivel",
+   "ca": "Nivell següent",
+   "en": "Next level"
+  },
+  {
+   "es": "Repetir este nivel",
+   "ca": "Repetir aquest nivell",
+   "en": "Replay this level"
+  },
+  {
+   "es": "Vuelve a intentarlo para mejorar la medalla.",
+   "ca": "Torna-ho a provar per millorar la medalla.",
+   "en": "Try again to improve your medal."
+  },
+  {
+   "es": "Se guarda: seguirás por el siguiente nivel.",
+   "ca": "Es desa: continuaràs pel nivell següent.",
+   "en": "Saved: you'll continue from the next level."
+  },
+  {
+   "es": "LOGROS",
+   "ca": "ASSOLIMENTS",
+   "en": "ACHIEVEMENTS"
+  },
+  {
+   "es": "Logro secreto.",
+   "ca": "Assoliment secret.",
+   "en": "Secret achievement."
+  },
+  {
+   "es": "<color=#FFD34E>[X] ",
+   "ca": "<color=#FFD34E>[X] ",
+   "en": "<color=#FFD34E>[X] "
+  },
+  {
+   "es": "Conseguidos: {0} de {1}.",
+   "ca": "Aconseguits: {0} de {1}.",
+   "en": "Unlocked: {0} of {1}."
+  },
+  {
+   "es": "El eje central del observatorio",
+   "ca": "L'eix central de l'observatori",
+   "en": "The observatory's central shaft"
+  },
+  {
+   "es": "La planta",
+   "ca": "La planta",
+   "en": "The plant"
+  },
+  {
+   "es": "El valle",
+   "ca": "La vall",
+   "en": "The valley"
+  },
+  {
+   "es": "Epílogo · El cuaderno",
+   "ca": "Epíleg · El quadern",
+   "en": "Epilogue · The notebook"
+  },
+  {
+   "es": "Epílogo · La flor",
+   "ca": "Epíleg · La flor",
+   "en": "Epilogue · The flower"
+  },
+  {
+   "es": "FIN",
+   "ca": "FI",
+   "en": "THE END"
+  },
+  {
+   "es": "Nil y Volt han abierto la cúpula. La luz ha vuelto al valle.\n\n",
+   "ca": "En Nil i en Volt han obert la cúpula. La llum ha tornat a la vall.\n\n",
+   "en": "Nil and Volt opened the dome. The light has returned to the valley.\n\n"
+  },
+  {
+   "es": "Dificultad:",
+   "ca": "Dificultat:",
+   "en": "Difficulty:"
+  },
+  {
+   "es": "Tiempo de juego:",
+   "ca": "Temps de joc:",
+   "en": "Play time:"
+  },
+  {
+   "es": "Puzles resueltos:",
+   "ca": "Trencaclosques resolts:",
+   "en": "Puzzles solved:"
+  },
+  {
+   "es": "Páginas del cuaderno:",
+   "ca": "Pàgines del quadern:",
+   "en": "Notebook pages:"
+  },
+  {
+   "es": "<color=#62B56B>¡Has encontrado todas las páginas y has visto el epílogo!</color>",
+   "ca": "<color=#62B56B>Has trobat totes les pàgines i has vist l'epíleg!</color>",
+   "en": "<color=#62B56B>You found every page and saw the epilogue!</color>"
+  },
+  {
+   "es": "<color=#A8BDC7>Encuentra todas las páginas del cuaderno para ver el epílogo secreto.</color>",
+   "ca": "<color=#A8BDC7>Troba totes les pàgines del quadern per veure l'epíleg secret.</color>",
+   "en": "<color=#A8BDC7>Find all the notebook pages to see the secret epilogue.</color>"
+  },
+  {
+   "es": "Ver créditos",
+   "ca": "Veure els crèdits",
+   "en": "See credits"
+  },
+  {
+   "es": "RADIO",
+   "ca": "RÀDIO",
+   "en": "RADIO"
+  },
+  {
+   "es": "TERMINAL",
+   "ca": "TERMINAL",
+   "en": "TERMINAL"
+  },
+  {
+   "es": "CUADERNO",
+   "ca": "QUADERN",
+   "en": "NOTEBOOK"
+  },
+  {
+   "es": "LOGRO: ",
+   "ca": "ASSOLIMENT: ",
+   "en": "ACHIEVEMENT: "
+  },
+  {
+   "es": "pinchos",
+   "ca": "punxes",
+   "en": "spikes"
+  },
+  {
+   "es": "sin aire",
+   "ca": "sense aire",
+   "en": "out of air"
+  },
+  {
+   "es": "enemigo",
+   "ca": "enemic",
+   "en": "enemy"
+  },
+  {
+   "es": "fuera de su mundo",
+   "ca": "fora del seu món",
+   "en": "outside their world"
+  },
+  {
+   "es": "{0}: -1 vida ({1})",
+   "ca": "{0}: -1 vida ({1})",
+   "en": "{0}: -1 life ({1})"
+  },
+  {
+   "es": "{0} se ha quedado sin vidas. Reiniciando el nivel...",
+   "ca": "{0} s'ha quedat sense vides. Reiniciant el nivell...",
+   "en": "{0} is out of lives. Restarting the level..."
+  },
+  {
+   "es": "HUIDA",
+   "ca": "FUGIDA",
+   "en": "ESCAPE"
+  },
+  {
+   "es": " LUZ",
+   "ca": " LLUM",
+   "en": " LIGHT"
+  },
+  {
+   "es": "Lleva: ",
+   "ca": "Porta: ",
+   "en": "Carrying: "
+  },
+  {
+   "es": "Pinta con el ratón. Tab cambia de herramienta. P para probar el nivel.",
+   "ca": "Pinta amb el ratolí. Tab canvia d'eina. P per provar el nivell.",
+   "en": "Paint with the mouse. Tab changes the tool. P to test the level."
+  },
+  {
+   "es": "Mundo: {0}",
+   "ca": "Món: {0}",
+   "en": "World: {0}"
+  },
+  {
+   "es": "Mi nivel {0}",
+   "ca": "El meu nivell {0}",
+   "en": "My level {0}"
+  },
+  {
+   "es": "Nivel nuevo. ¡A construir!",
+   "ca": "Nivell nou. A construir!",
+   "en": "New level. Let's build!"
+  },
+  {
+   "es": "¡Se puede terminar! El simulador lo resuelve en {0} pasos.",
+   "ca": "Es pot acabar! El simulador el resol en {0} passos.",
+   "en": "It can be finished! The simulator solves it in {0} steps."
+  },
+  {
+   "es": "Aviso:",
+   "ca": "Avís:",
+   "en": "Note:"
+  },
+  {
+   "es": "Se puede terminar, pero:",
+   "ca": "Es pot acabar, però:",
+   "en": "It can be finished, but:"
+  },
+  {
+   "es": "El simulador no encuentra cómo terminarlo.",
+   "ca": "El simulador no troba com acabar-lo.",
+   "en": "The simulator can't find a way to finish it."
+  },
+  {
+   "es": "El nivel tiene errores:",
+   "ca": "El nivell té errors:",
+   "en": "The level has errors:"
+  },
+  {
+   "es": "Ranura {0}",
+   "ca": "Ranura {0}",
+   "en": "Slot {0}"
+  },
+  {
+   "es": "Guardado en la ranura {0}.",
+   "ca": "Desat a la ranura {0}.",
+   "en": "Saved in slot {0}."
+  },
+  {
+   "es": "No se ha podido guardar.",
+   "ca": "No s'ha pogut desar.",
+   "en": "It couldn't be saved."
+  },
+  {
+   "es": "Cargado de la ranura {0}.",
+   "ca": "Carregat de la ranura {0}.",
+   "en": "Loaded from slot {0}."
+  },
+  {
+   "es": "Canal:",
+   "ca": "Canal:",
+   "en": "Channel:"
+  },
+  {
+   "es": "Herramienta:",
+   "ca": "Eina:",
+   "en": "Tool:"
+  },
+  {
+   "es": "EDITOR DE NIVELES",
+   "ca": "EDITOR DE NIVELLS",
+   "en": "LEVEL EDITOR"
+  },
+  {
+   "es": "Clic: pintar · Clic derecho: borrar · Rueda/Tab: herramienta · C: canal · Z: mundo · +/-: ancho",
+   "ca": "Clic: pintar · Clic dret: esborrar · Roda/Tab: eina · C: canal · Z: món · +/-: amplada",
+   "en": "Click: paint · Right click: erase · Wheel/Tab: tool · C: channel · Z: world · +/-: width"
+  },
+  {
+   "es": "V: comprobar · P: probar · 1 2 3: ranura · G: guardar · L: cargar · N: nuevo · Esc: salir",
+   "ca": "V: comprovar · P: provar · 1 2 3: ranura · G: desar · L: carregar · N: nou · Esc: sortir",
+   "en": "V: check · P: test · 1 2 3: slot · G: save · L: load · N: new · Esc: exit"
+  },
+  {
+   "es": "vacío",
+   "ca": "buit",
+   "en": "empty"
+  },
+  {
+   "es": "Columna {0}, fila {1}: {2}",
+   "ca": "Columna {0}, fila {1}: {2}",
+   "en": "Column {0}, row {1}: {2}"
+  },
+  {
+   "es": "canal",
+   "ca": "canal",
+   "en": "channel"
+  },
+  {
+   "es": "No hay nada guardado en esta ranura.",
+   "ca": "No hi ha res desat en aquesta ranura.",
+   "en": "Nothing is saved in this slot."
+  },
+  {
+   "es": "Páginas: {0}/{1}",
+   "ca": "Pàgines: {0}/{1}",
+   "en": "Pages: {0}/{1}"
+  },
+  {
+   "es": "ORO",
+   "ca": "OR",
+   "en": "GOLD"
+  },
+  {
+   "es": "PLATA",
+   "ca": "PLATA",
+   "en": "SILVER"
+  },
+  {
+   "es": "BRONCE",
+   "ca": "BRONZE",
+   "en": "BRONZE"
+  },
+  {
+   "es": "5 vidas. La batería de Volt y el aire de Nil duran más. Puzles pequeños y pistas cuando quieras (tecla H).",
+   "ca": "5 vides. La bateria d'en Volt i l'aire d'en Nil duren més. Trencaclosques petits i pistes quan vulguis (tecla H).",
+   "en": "5 lives. Volt's battery and Nil's air last longer. Small puzzles and hints whenever you want (H key)."
+  },
+  {
+   "es": "3 vidas. Puzles medianos. Si te atascas, la pista (tecla H) aparece a los 45 segundos.",
+   "ca": "3 vides. Trencaclosques mitjans. Si t'encalles, la pista (tecla H) apareix als 45 segons.",
+   "en": "3 lives. Medium puzzles. If you get stuck, the hint (H key) appears after 45 seconds."
+  },
+  {
+   "es": "2 vidas. La batería y el aire duran menos. Puzles grandes, pistas escritas con trampa y sin ayudas.",
+   "ca": "2 vides. La bateria i l'aire duren menys. Trencaclosques grans, pistes escrites amb trampa i sense ajudes.",
+   "en": "2 lives. Battery and air run out faster. Big puzzles, tricky written hints and no help."
+  },
+  {
+   "es": "Normal",
+   "ca": "Normal",
+   "en": "Normal"
+  },
+  {
+   "es": "Difícil",
+   "ca": "Difícil",
+   "en": "Hard"
+  },
+  {
+   "es": "Espacio",
+   "ca": "Espai",
+   "en": "Space"
+  },
+  {
+   "es": "Mayús izq.",
+   "ca": "Maj. esq.",
+   "en": "Left Shift"
+  },
+  {
+   "es": "Mayús der.",
+   "ca": "Maj. dre.",
+   "en": "Right Shift"
+  },
+  {
+   "es": "Ctrl izq.",
+   "ca": "Ctrl esq.",
+   "en": "Left Ctrl"
+  },
+  {
+   "es": "Ctrl der.",
+   "ca": "Ctrl dre.",
+   "en": "Right Ctrl"
+  },
+  {
+   "es": "Izquierda",
+   "ca": "Esquerra",
+   "en": "Left"
+  },
+  {
+   "es": "Derecha",
+   "ca": "Dreta",
+   "en": "Right"
+  },
+  {
+   "es": "Arriba / trepar",
+   "ca": "Amunt / enfilar-se",
+   "en": "Up / climb"
+  },
+  {
+   "es": "Abajo / bajar",
+   "ca": "Avall / baixar",
+   "en": "Down / go down"
+  },
+  {
+   "es": "Saltar",
+   "ca": "Saltar",
+   "en": "Jump"
+  },
+  {
+   "es": "Usar / hablar",
+   "ca": "Fer servir / parlar",
+   "en": "Use / talk"
+  },
+  {
+   "es": "Cambiar de personaje",
+   "ca": "Canviar de personatge",
+   "en": "Switch character"
+  },
+  {
+   "es": "Gravedad (Volt) / gancho (Nil)",
+   "ca": "Gravetat (Volt) / ganxo (Nil)",
+   "en": "Gravity (Volt) / hook (Nil)"
+  },
+  {
+   "es": "Linterna (Volt)",
+   "ca": "Llanterna (Volt)",
+   "en": "Flashlight (Volt)"
+  },
+  {
+   "es": "Imán (Volt)",
+   "ca": "Imant (Volt)",
+   "en": "Magnet (Volt)"
+  },
+  {
+   "es": "Reiniciar el nivel",
+   "ca": "Reiniciar el nivell",
+   "en": "Restart the level"
+  },
+  {
+   "es": "Primer paso",
+   "ca": "Primer pas",
+   "en": "First step"
+  },
+  {
+   "es": "Termina el prólogo.",
+   "ca": "Acaba el pròleg.",
+   "en": "Finish the prologue."
+  },
+  {
+   "es": "Sin pistas",
+   "ca": "Sense pistes",
+   "en": "No hints"
+  },
+  {
+   "es": "Termina un nivel con puzles sin pedir ninguna pista.",
+   "ca": "Acaba un nivell amb trencaclosques sense demanar cap pista.",
+   "en": "Finish a level with puzzles without asking for any hint."
+  },
+  {
+   "es": "Ni un rasguño",
+   "ca": "Ni una esgarrapada",
+   "en": "Not a scratch"
+  },
+  {
+   "es": "Termina un nivel sin perder ninguna vida.",
+   "ca": "Acaba un nivell sense perdre cap vida.",
+   "en": "Finish a level without losing any life."
+  },
+  {
+   "es": "Medalla de oro",
+   "ca": "Medalla d'or",
+   "en": "Gold medal"
+  },
+  {
+   "es": "Consigue una medalla de oro.",
+   "ca": "Aconsegueix una medalla d'or.",
+   "en": "Get a gold medal."
+  },
+  {
+   "es": "Contrarreloj",
+   "ca": "Contrarellotge",
+   "en": "Against the clock"
+  },
+  {
+   "es": "Termina un nivel en menos de la mitad del tiempo objetivo.",
+   "ca": "Acaba un nivell en menys de la meitat del temps objectiu.",
+   "en": "Finish a level in under half the target time."
+  },
+  {
+   "es": "Cabeza de inventor",
+   "ca": "Cap d'inventor",
+   "en": "Inventor's mind"
+  },
+  {
+   "es": "Resuelve 10 puzles.",
+   "ca": "Resol 10 trencaclosques.",
+   "en": "Solve 10 puzzles."
+  },
+  {
+   "es": "Rayo de luz",
+   "ca": "Raig de llum",
+   "en": "Ray of light"
+  },
+  {
+   "es": "Resuelve un puzle de espejos y láser.",
+   "ca": "Resol un trencaclosques de miralls i làser.",
+   "en": "Solve a mirrors and laser puzzle."
+  },
+  {
+   "es": "La letra de papá",
+   "ca": "La lletra del papa",
+   "en": "Dad's handwriting"
+  },
+  {
+   "es": "Encuentra una página del cuaderno.",
+   "ca": "Troba una pàgina del quadern.",
+   "en": "Find a notebook page."
+  },
+  {
+   "es": "Todas las páginas",
+   "ca": "Totes les pàgines",
+   "en": "All the pages"
+  },
+  {
+   "es": "Encuentra las 10 páginas del cuaderno.",
+   "ca": "Troba les 10 pàgines del quadern.",
+   "en": "Find the 10 notebook pages."
+  },
+  {
+   "es": "Todo de oro",
+   "ca": "Tot d'or",
+   "en": "All gold"
+  },
+  {
+   "es": "Consigue la medalla de oro en todos los niveles.",
+   "ca": "Aconsegueix la medalla d'or a tots els nivells.",
+   "en": "Get the gold medal on every level."
+  },
+  {
+   "es": "Entre dos mundos",
+   "ca": "Entre dos mons",
+   "en": "Between two worlds"
+  },
+  {
+   "es": "Termina el juego.",
+   "ca": "Acaba el joc.",
+   "en": "Finish the game."
+  },
+  {
+   "es": "Sin miedo",
+   "ca": "Sense por",
+   "en": "Fearless"
+  },
+  {
+   "es": "Termina el juego en Difícil.",
+   "ca": "Acaba el joc en Difícil.",
+   "en": "Finish the game on Hard."
+  },
+  {
+   "es": "AIRE",
+   "ca": "AIRE",
+   "en": "AIR"
+  },
+  {
+   "es": "Nil: No hay ninguna anilla a mi alcance para el gancho.",
+   "ca": "Nil: No hi ha cap anella al meu abast per al ganxo.",
+   "en": "Nil: There's no ring within reach for the hook."
+  },
+  {
+   "es": "Volt: Batería insuficiente para las botas magnéticas.",
+   "ca": "Volt: Bateria insuficient per a les botes magnètiques.",
+   "en": "Volt: Not enough battery for the magnetic boots."
+  },
+  {
+   "es": "Volt: Ninguna caja de metal en línea recta (misma altura, 6 casillas).",
+   "ca": "Volt: Cap caixa de metall en línia recta (mateixa alçada, 6 caselles).",
+   "en": "Volt: No metal box in a straight line (same height, 6 tiles)."
+  },
+  {
+   "es": "Volt: Batería insuficiente para el imán.",
+   "ca": "Volt: Bateria insuficient per a l'imant.",
+   "en": "Volt: Not enough battery for the magnet."
+  },
+  {
+   "es": "Volt: ¡Agua! Esta unidad no flota.",
+   "ca": "Volt: Aigua! Aquesta unitat no sura.",
+   "en": "Volt: Water! This unit does not float."
+  },
+  {
+   "es": "Volt: Peso de la caja > fuerza de esta unidad. Necesito a Nil.",
+   "ca": "Volt: Pes de la caixa > força d'aquesta unitat. Necessito en Nil.",
+   "en": "Volt: Box weight > this unit's strength. I need Nil."
+  },
+  {
+   "es": "Nil",
+   "ca": "Nil",
+   "en": "Nil"
+  },
+  {
+   "es": "Volt",
+   "ca": "Volt",
+   "en": "Volt"
+  },
+  {
+   "es": "Estación",
+   "ca": "Estació",
+   "en": "Station"
+  },
+  {
+   "es": "Avi Roc",
+   "ca": "Avi Roc",
+   "en": "Grandpa Roc"
+  },
+  {
+   "es": "Papá",
+   "ca": "Papa",
+   "en": "Dad"
+  },
+  {
+   "es": "El refugio de papá. Treinta años y sigue en pie.",
+   "ca": "El refugi del papa. Trenta anys i encara es manté dret.",
+   "en": "Dad's refuge. Thirty years and still standing."
+  },
+  {
+   "es": "Huele a leña vieja... y un poco a él.",
+   "ca": "Fa olor de llenya vella... i una mica d'ell.",
+   "en": "It smells of old firewood... and a bit of him."
+  },
+  {
+   "es": "Mañana subo. Dicen que desde el observatorio se ve el cielo entero, limpio, sin nada encima.",
+   "ca": "Demà pujo. Diuen que des de l'observatori es veu el cel sencer, net, sense res a sobre.",
+   "en": "Tomorrow I'm going up. They say from the observatory you can see the whole sky, clear, with nothing above it."
+  },
+  {
+   "es": "Si llego, lo dibujaré aquí. Página a página.",
+   "ca": "Si hi arribo, el dibuixaré aquí. Pàgina a pàgina.",
+   "en": "If I make it, I'll draw it here. Page by page."
+  },
+  {
+   "es": "Nunca llegaste a dibujarlo, papá.",
+   "ca": "Mai no el vas arribar a dibuixar, papa.",
+   "en": "You never got to draw it, Dad."
+  },
+  {
+   "es": "Esta vez subimos los dos. Tú en el cuaderno y yo con las piernas.",
+   "ca": "Aquesta vegada hi pugem tots dos. Tu al quadern i jo amb les cames.",
+   "en": "This time we're both going up. You in the notebook and me on my own two legs."
+  },
+  {
+   "es": "Así que tú eres el chaval del cuaderno. Tienes sus mismos ojos. Los de mirar hacia arriba.",
+   "ca": "Així que tu ets el noi del quadern. Tens els seus mateixos ulls. Els de mirar cap amunt.",
+   "en": "So you're the kid from the notebook. You have his eyes. The ones that look up."
+  },
+  {
+   "es": "Toma, su walkie. La otra radio la tiene él en casa, pero sin luz en el valle esa radio es un trasto.",
+   "ca": "Té, el seu walkie. L'altra ràdio la té ell a casa, però sense llum a la vall aquella ràdio és una andròmina.",
+   "en": "Here, his walkie-talkie. He has the other radio at home, but with no power in the valley that radio is junk."
+  },
+  {
+   "es": "¿Alguna vez le contestó alguien desde la estación?",
+   "ca": "Algú li va contestar mai des de l'estació?",
+   "en": "Did anyone ever answer him from the station?"
+  },
+  {
+   "es": "Nunca. Y aun así, mientras hubo luz en el valle, cada noche seguía llamando.",
+   "ca": "Mai. I tot i així, mentre hi va haver llum a la vall, cada nit continuava trucant.",
+   "en": "Never. And still, while there was power in the valley, he kept calling every night."
+  },
+  {
+   "es": "La montaña no tiene prisa, chaval. Tú tampoco deberías tenerla.",
+   "ca": "La muntanya no té pressa, noi. Tu tampoc no n'hauries de tenir.",
+   "en": "The mountain is in no hurry, kid. Neither should you be."
+  },
+  {
+   "es": "REINICIO DE EMERGENCIA. UNIDAD DE MANTENIMIENTO VLT-05: ACTIVA.",
+   "ca": "REINICI D'EMERGÈNCIA. UNITAT DE MANTENIMENT VLT-05: ACTIVA.",
+   "en": "EMERGENCY RESTART. MAINTENANCE UNIT VLT-05: ACTIVE."
+  },
+  {
+   "es": "Bip. Batería: 4 %.",
+   "ca": "Bip. Bateria: 4 %.",
+   "en": "Beep. Battery: 4%."
+  },
+  {
+   "es": "Tiempo en reposo: 4.380 días.",
+   "ca": "Temps en repòs: 4.380 dies.",
+   "en": "Time in standby: 4,380 days."
+  },
+  {
+   "es": "Consultando última orden...",
+   "ca": "Consultant l'última ordre...",
+   "en": "Checking last order..."
+  },
+  {
+   "es": "SISTEMAS FUERA DE SERVICIO: 5.",
+   "ca": "SISTEMES FORA DE SERVEI: 5.",
+   "en": "SYSTEMS OUT OF SERVICE: 5."
+  },
+  {
+   "es": "1 ENERGÍA · 2 VENTILACIÓN · 3 ILUMINACIÓN · 4 ASCENSOR · 5 COMUNICACIONES.",
+   "ca": "1 ENERGIA · 2 VENTILACIÓ · 3 IL·LUMINACIÓ · 4 ASCENSOR · 5 COMUNICACIONS.",
+   "en": "1 POWER · 2 VENTILATION · 3 LIGHTING · 4 ELEVATOR · 5 COMMUNICATIONS."
+  },
+  {
+   "es": "NOTA DE LA DRA. AINA: «VLT-05, si despiertas antes de que volvamos, empieza por la energía. Volvemos mañana.»",
+   "ca": "NOTA DE LA DRA. AINA: «VLT-05, si et despertes abans que tornem, comença per l'energia. Tornem demà.»",
+   "en": "NOTE FROM DR. AINA: \"VLT-05, if you wake up before we return, start with the power. We'll be back tomorrow.\""
+  },
+  {
+   "es": "Mañana. Calculando... Han pasado 4.380 mañanas.",
+   "ca": "Demà. Calculant... Han passat 4.380 demàs.",
+   "en": "Tomorrow. Calculating... 4,380 tomorrows have passed."
+  },
+  {
+   "es": "Orden aceptada. Esta unidad empieza por la energía.",
+   "ca": "Ordre acceptada. Aquesta unitat comença per l'energia.",
+   "en": "Order accepted. This unit will start with the power."
+  },
+  {
+   "es": "¿La radio? Llevaba años muerta...",
+   "ca": "La ràdio? Feia anys que estava morta...",
+   "en": "The radio? It's been dead for years..."
+  },
+  {
+   "es": "...bip... ¿...alguien...?",
+   "ca": "...bip... ...algú...?",
+   "en": "...beep... ...anyone...?"
+  },
+  {
+   "es": "¿Hola? ¿Quién eres?",
+   "ca": "Hola? Qui ets?",
+   "en": "Hello? Who are you?"
+  },
+  {
+   "es": "Señal detectada. Canal de emergencia.",
+   "ca": "Senyal detectat. Canal d'emergència.",
+   "en": "Signal detected. Emergency channel."
+  },
+  {
+   "es": "...me oyes? ...estoy en el refugio... voy a subir...",
+   "ca": "...em sents? ...sóc al refugi... pujaré...",
+   "en": "...can you hear me? ...I'm at the refuge... I'm coming up..."
+  },
+  {
+   "es": "Identifíquese.",
+   "ca": "Identifiqui's.",
+   "en": "Identify yourself."
+  },
+  {
+   "es": "Me llamo Nil. ¿Y tú?",
+   "ca": "Em dic Nil. I tu?",
+   "en": "My name is Nil. And you?"
+  },
+  {
+   "es": "Unidad de mantenimiento VLT-05. Batería: 4 %. Cinco sistemas pendientes.",
+   "ca": "Unitat de manteniment VLT-05. Bateria: 4 %. Cinc sistemes pendents.",
+   "en": "Maintenance unit VLT-05. Battery: 4%. Five systems pending."
+  },
+  {
+   "es": "No he entendido casi nada, pero suenas cansado.",
+   "ca": "No he entès gairebé res, però sembles cansat.",
+   "en": "I barely understood a thing, but you sound tired."
+  },
+  {
+   "es": "Esta unidad no se cansa. Se descarga.",
+   "ca": "Aquesta unitat no es cansa. Es descarrega.",
+   "en": "This unit does not get tired. It runs down."
+  },
+  {
+   "es": "Papá dibujó aquí un río. Aquí no hay ningún río.",
+   "ca": "El papa va dibuixar aquí un riu. Aquí no hi ha cap riu.",
+   "en": "Dad drew a river here. There's no river here."
+  },
+  {
+   "es": "Solo piedras mojadas. El agua se ha ido a alguna parte.",
+   "ca": "Només pedres mullades. L'aigua se n'ha anat a alguna banda.",
+   "en": "Just wet stones. The water has gone somewhere."
+  },
+  {
+   "es": "Nivel de agua: 80 %. Esta unidad no flota.",
+   "ca": "Nivell d'aigua: 80 %. Aquesta unitat no sura.",
+   "en": "Water level: 80%. This unit does not float."
+  },
+  {
+   "es": "Esta unidad tampoco nada. Esta unidad se hunde con mucha eficiencia.",
+   "ca": "Aquesta unitat tampoc no neda. Aquesta unitat s'enfonsa amb molta eficiència.",
+   "en": "This unit does not swim either. This unit sinks very efficiently."
+  },
+  {
+   "es": "Nil. Aquí abajo entra agua. Mucha agua.",
+   "ca": "Nil. Aquí baix entra aigua. Molta aigua.",
+   "en": "Nil. Water is getting in down here. Lots of water."
+  },
+  {
+   "es": "...¿agua? Espera... creo que sé de dónde viene.",
+   "ca": "...aigua? Espera... crec que sé d'on ve.",
+   "en": "...water? Wait... I think I know where it's coming from."
+  },
+  {
+   "es": "Ahí está. Las rocas han desviado el río hacia dentro de la montaña.",
+   "ca": "Aquí està. Les roques han desviat el riu cap a dins la muntanya.",
+   "en": "There it is. The rocks have turned the river into the mountain."
+  },
+  {
+   "es": "Si consigo tirar ese tronco, a lo mejor vuelve a su cauce.",
+   "ca": "Si aconsegueixo tirar aquell tronc, potser torna a la seva llera.",
+   "en": "If I can knock that log down, maybe it'll go back to its bed."
+  },
+  {
+   "es": "Oye, robot, aguanta. Voy a cerrarle el grifo a la montaña.",
+   "ca": "Escolta, robot, aguanta. Vaig a tancar-li l'aixeta a la muntanya.",
+   "en": "Hey, robot, hang on. I'm going to turn off the mountain's tap."
+  },
+  {
+   "es": "El nivel del agua baja. 80... 52... 17 %.",
+   "ca": "El nivell de l'aigua baixa. 80... 52... 17 %.",
+   "en": "The water level is dropping. 80... 52... 17%."
+  },
+  {
+   "es": "¿Has sido tú?",
+   "ca": "Has estat tu?",
+   "en": "Was that you?"
+  },
+  {
+   "es": "Con un tronco y mucha cabezonería.",
+   "ca": "Amb un tronc i molta tossuderia.",
+   "en": "With a log and a lot of stubbornness."
+  },
+  {
+   "es": "Registro: Nil ayuda. Esta unidad no tiene ninguna carpeta para este dato.",
+   "ca": "Registre: en Nil ajuda. Aquesta unitat no té cap carpeta per a aquesta dada.",
+   "en": "Log: Nil helps. This unit has no folder for this data."
+  },
+  {
+   "es": "Pues hazte una.",
+   "ca": "Doncs fes-te'n una.",
+   "en": "Then make one."
+  },
+  {
+   "es": "Carpeta creada.",
+   "ca": "Carpeta creada.",
+   "en": "Folder created."
+  },
+  {
+   "es": "Estación de carga. Bip, bip. 4... 30... 100 %.",
+   "ca": "Estació de càrrega. Bip, bip. 4... 30... 100 %.",
+   "en": "Charging station. Beep, beep. 4... 30... 100%."
+  },
+  {
+   "es": "Así se siente estar lleno. Lo había olvidado.",
+   "ca": "Així se sent estar ple. Ho havia oblidat.",
+   "en": "So this is what being full feels like. I had forgotten."
+  },
+  {
+   "es": "SISTEMA 1/5 · ENERGÍA: RESTABLECIDA.",
+   "ca": "SISTEMA 1/5 · ENERGIA: RESTABLERTA.",
+   "en": "SYSTEM 1/5 · POWER: RESTORED."
+  },
+  {
+   "es": "MENSAJE GUARDADO: «Si oyes esto, el corazón de la estación vuelve a latir. Buen trabajo.» — A.",
+   "ca": "MISSATGE DESAT: «Si sents això, el cor de l'estació torna a bategar. Bona feina.» — A.",
+   "en": "SAVED MESSAGE: \"If you hear this, the station's heart is beating again. Good work.\" — A."
+  },
+  {
+   "es": "Señal de radio mejorada un 40 %.",
+   "ca": "Senyal de ràdio millorat un 40 %.",
+   "en": "Radio signal improved by 40%."
+  },
+  {
+   "es": "¡Ahora te oigo mucho mejor! ¿Cómo dijiste que te llamabas? ¿Uve-ele-te...?",
+   "ca": "Ara et sento molt millor! Com vas dir que et deies? Ve-ela-te...?",
+   "en": "Now I can hear you much better! What did you say your name was? Vee-el-tee...?"
+  },
+  {
+   "es": "VLT-05.",
+   "ca": "VLT-05.",
+   "en": "VLT-05."
+  },
+  {
+   "es": "Eso es una matrícula, no un nombre. ¿Te puedo llamar Volt?",
+   "ca": "Això és una matrícula, no un nom. Et puc dir Volt?",
+   "en": "That's a number plate, not a name. Can I call you Volt?"
+  },
+  {
+   "es": "Nombre guardado: Volt. Bip. Guardado dos veces, por si acaso.",
+   "ca": "Nom desat: Volt. Bip. Desat dues vegades, per si de cas.",
+   "en": "Name saved: Volt. Beep. Saved twice, just in case."
+  },
+  {
+   "es": "Invernadero de la estación. Plantas vivas: 0.",
+   "ca": "Hivernacle de l'estació. Plantes vives: 0.",
+   "en": "Station greenhouse. Living plants: 0."
+  },
+  {
+   "es": "La doctora Aina regaba aquí cada mañana. Yo... esta unidad la ayudaba a contar las hojas.",
+   "ca": "La doctora Aina regava aquí cada matí. Jo... aquesta unitat l'ajudava a comptar les fulles.",
+   "en": "Dr. Aina watered here every morning. I... this unit helped her count the leaves."
+  },
+  {
+   "es": "Ya no quedan hojas que contar.",
+   "ca": "Ja no queden fulles per comptar.",
+   "en": "There are no leaves left to count."
+  },
+  {
+   "es": "CÁPSULA DE CONSERVACIÓN 07. ETIQUETA: «Para el valle. Cuando vuelva la luz.»",
+   "ca": "CÀPSULA DE CONSERVACIÓ 07. ETIQUETA: «Per a la vall. Quan torni la llum.»",
+   "en": "PRESERVATION CAPSULE 07. LABEL: \"For the valley. When the light returns.\""
+  },
+  {
+   "es": "Contenido: una semilla.",
+   "ca": "Contingut: una llavor.",
+   "en": "Contents: one seed."
+  },
+  {
+   "es": "Nil. He encontrado algo. Es solo una semilla.",
+   "ca": "Nil. He trobat una cosa. És només una llavor.",
+   "en": "Nil. I found something. It's just a seed."
+  },
+  {
+   "es": "Mi padre decía que una semilla nunca es solo una semilla. Es un árbol que todavía no se ha atrevido.",
+   "ca": "El meu pare deia que una llavor mai no és només una llavor. És un arbre que encara no s'ha atrevit.",
+   "en": "My dad used to say a seed is never just a seed. It's a tree that hasn't dared yet."
+  },
+  {
+   "es": "Esta no se atreve porque aquí no hay luz.",
+   "ca": "Aquesta no s'atreveix perquè aquí no hi ha llum.",
+   "en": "This one doesn't dare because there's no light here."
+  },
+  {
+   "es": "Pues llévala contigo. Ya se atreverá.",
+   "ca": "Doncs porta-la amb tu. Ja s'atrevirà.",
+   "en": "Then take it with you. It'll dare."
+  },
+  {
+   "es": "Nueva carga en el inventario. Peso: casi nada. Importancia: calculando...",
+   "ca": "Nova càrrega a l'inventari. Pes: gairebé res. Importància: calculant...",
+   "en": "New load in inventory. Weight: almost nothing. Importance: calculating..."
+  },
+  {
+   "es": "La cuerda larga de papá. Nunca llegó a usarla.",
+   "ca": "La corda llarga del papa. Mai no la va arribar a fer servir.",
+   "en": "Dad's long rope. He never got to use it."
+  },
+  {
+   "es": "El Bosque de las Raíces: los árboles se agarran a la roca como si tuvieran miedo de caerse. Me caen bien.",
+   "ca": "El Bosc de les Arrels: els arbres s'agafen a la roca com si tinguessin por de caure. Em cauen bé.",
+   "en": "The Forest of Roots: the trees cling to the rock as if they were afraid of falling. I like them."
+  },
+  {
+   "es": "A mí también, papá.",
+   "ca": "A mi també, papa.",
+   "en": "Me too, Dad."
+  },
+  {
+   "es": "Volt, ¿sigues ahí?",
+   "ca": "Volt, encara hi ets?",
+   "en": "Volt, are you still there?"
+  },
+  {
+   "es": "Sigo. Batería: 61 %. Semilla: estable.",
+   "ca": "Hi soc. Bateria: 61 %. Llavor: estable.",
+   "en": "I am. Battery: 61%. Seed: stable."
+  },
+  {
+   "es": "Aquí fuera está anocheciendo. Ojalá pudieras verlo.",
+   "ca": "Aquí fora s'està fent fosc. Tant de bo ho poguessis veure.",
+   "en": "It's getting dark out here. I wish you could see it."
+  },
+  {
+   "es": "Esta unidad nunca ha salido de la estación. ¿Cómo es el cielo?",
+   "ca": "Aquesta unitat no ha sortit mai de l'estació. Com és el cel?",
+   "en": "This unit has never left the station. What is the sky like?"
+  },
+  {
+   "es": "Pues... como el techo de tu cueva. Pero no se acaba nunca.",
+   "ca": "Doncs... com el sostre de la teva cova. Però no s'acaba mai.",
+   "en": "Well... like the ceiling of your cave. But it never ends."
+  },
+  {
+   "es": "Un techo que no se acaba. Eso no tiene ningún sentido estructural.",
+   "ca": "Un sostre que no s'acaba. Això no té cap sentit estructural.",
+   "en": "A ceiling that never ends. That makes no structural sense."
+  },
+  {
+   "es": "Ya. Por eso es bonito.",
+   "ca": "Ja. Per això és bonic.",
+   "en": "I know. That's why it's beautiful."
+  },
+  {
+   "es": "Bip. Archivado en «cosas que quiero ver».",
+   "ca": "Bip. Arxivat a «coses que vull veure».",
+   "en": "Beep. Filed under \"things I want to see\"."
+  },
+  {
+   "es": "¿Tienes una carpeta para eso?",
+   "ca": "Tens una carpeta per a això?",
+   "en": "You have a folder for that?"
+  },
+  {
+   "es": "La acabo de crear.",
+   "ca": "L'acabo de crear.",
+   "en": "I just created it."
+  },
+  {
+   "es": "La cresta del viento. El tramo que más miedo da. Consejo: no mires abajo. Yo miré.",
+   "ca": "La carena del vent. El tram que fa més por. Consell: no miris avall. Jo hi vaig mirar.",
+   "en": "The windy ridge. The scariest stretch. Advice: don't look down. I did."
+  },
+  {
+   "es": "Genial, papá. Muy útil.",
+   "ca": "Genial, papa. Molt útil.",
+   "en": "Great, Dad. Very helpful."
+  },
+  {
+   "es": "Minas de cristal. Visibilidad: 0 %.",
+   "ca": "Mines de cristall. Visibilitat: 0 %.",
+   "en": "Crystal mines. Visibility: 0%."
+  },
+  {
+   "es": "Los cristales guardan la energía de la estación. Si les doy luz, recuerdan cómo brillar.",
+   "ca": "Els cristalls guarden l'energia de l'estació. Si els dono llum, recorden com brillar.",
+   "en": "The crystals store the station's energy. If I give them light, they remember how to shine."
+  },
+  {
+   "es": "Bip. ¿Lo ves, Nil? Ah. No lo ves. Es azul. Muy azul.",
+   "ca": "Bip. Ho veus, Nil? Ah. No ho veus. És blau. Molt blau.",
+   "en": "Beep. Do you see it, Nil? Ah. You can't. It's blue. Very blue."
+  },
+  {
+   "es": "Descríbemelo.",
+   "ca": "Descriu-m'ho.",
+   "en": "Describe it to me."
+  },
+  {
+   "es": "Es como si alguien hubiera guardado aquí abajo un trozo de tu cielo.",
+   "ca": "És com si algú hagués guardat aquí baix un tros del teu cel.",
+   "en": "It's as if someone had kept a piece of your sky down here."
+  },
+  {
+   "es": "Volt, eso ha sido casi poético.",
+   "ca": "Volt, això ha estat gairebé poètic.",
+   "en": "Volt, that was almost poetic."
+  },
+  {
+   "es": "Error. Esta unidad no tiene módulo de poesía.",
+   "ca": "Error. Aquesta unitat no té mòdul de poesia.",
+   "en": "Error. This unit has no poetry module."
+  },
+  {
+   "es": "El viento me empuja... Volt, no puedo. Me tiemblan las manos.",
+   "ca": "El vent m'empeny... Volt, no puc. Em tremolen les mans.",
+   "en": "The wind is pushing me... Volt, I can't. My hands are shaking."
+  },
+  {
+   "es": "Dato: tus manos tiemblan, pero siguen agarradas.",
+   "ca": "Dada: les teves mans tremolen, però continuen agafades.",
+   "en": "Data: your hands are shaking, but they're still holding on."
+  },
+  {
+   "es": "Vamos a contar. Cuando el péndulo vuelva: uno, dos... y saltas en el tres.",
+   "ca": "Comptem. Quan el pèndol torni: un, dos... i saltes al tres.",
+   "en": "Let's count. When the pendulum comes back: one, two... and you jump on three."
+  },
+  {
+   "es": "Uno... dos...",
+   "ca": "Un... dos...",
+   "en": "One... two..."
+  },
+  {
+   "es": "¡Lo he cruzado! ¡Volt, lo he cruzado!",
+   "ca": "L'he creuat! Volt, l'he creuat!",
+   "en": "I made it across! Volt, I made it across!"
+  },
+  {
+   "es": "Registro: Nil tenía miedo y lo ha hecho igual. Guardado en «cosas valientes».",
+   "ca": "Registre: en Nil tenia por i ho ha fet igualment. Desat a «coses valentes».",
+   "en": "Log: Nil was afraid and did it anyway. Saved under \"brave things\"."
+  },
+  {
+   "es": "Hay algo grabado en la roca... Son sus iniciales. Y una fecha.",
+   "ca": "Hi ha alguna cosa gravada a la roca... Són les seves inicials. I una data.",
+   "en": "There's something carved in the rock... His initials. And a date."
+  },
+  {
+   "es": "Hasta aquí llegué. El viento ganó. Me di la vuelta, y desde entonces no he dejado de pensar en lo que había al otro lado.",
+   "ca": "Fins aquí vaig arribar. El vent va guanyar. Vaig fer mitja volta, i des d'aleshores no he deixat de pensar en el que hi havia a l'altra banda.",
+   "en": "This is as far as I got. The wind won. I turned back, and ever since I haven't stopped thinking about what was on the other side."
+  },
+  {
+   "es": "Papá llegó hasta aquí. Hasta aquí, y ni un paso más.",
+   "ca": "El papa va arribar fins aquí. Fins aquí, i ni un pas més.",
+   "en": "Dad got this far. This far, and not one step more."
+  },
+  {
+   "es": "Nil. Tu señal ha bajado. ¿Estás bien?",
+   "ca": "Nil. El teu senyal ha baixat. Estàs bé?",
+   "en": "Nil. Your signal has dropped. Are you OK?"
+  },
+  {
+   "es": "Toda la vida pensé que había fracasado. Y mira. Casi lo consigue.",
+   "ca": "Tota la vida he pensat que havia fracassat. I mira. Gairebé ho aconsegueix.",
+   "en": "All my life I thought he had failed. And look. He almost made it."
+  },
+  {
+   "es": "Esta unidad tiene una lista de cinco cosas que nadie terminó. No creo que eso sea fracasar.",
+   "ca": "Aquesta unitat té una llista de cinc coses que ningú no va acabar. No crec que això sigui fracassar.",
+   "en": "This unit has a list of five things nobody finished. I don't think that's failing."
+  },
+  {
+   "es": "Creo que es dejarle el trabajo a otro.",
+   "ca": "Crec que és deixar la feina a un altre.",
+   "en": "I think it's leaving the job to someone else."
+  },
+  {
+   "es": "...Entonces me lo dejó a mí.",
+   "ca": "...Aleshores me la va deixar a mi.",
+   "en": "...Then he left it to me."
+  },
+  {
+   "es": "Vale. El siguiente paso lo doy yo.",
+   "ca": "D'acord. El pas següent el faig jo.",
+   "en": "OK. I'll take the next step."
+  },
+  {
+   "es": "SISTEMA 2/5 · VENTILACIÓN: RESTABLECIDA.",
+   "ca": "SISTEMA 2/5 · VENTILACIÓ: RESTABLERTA.",
+   "en": "SYSTEM 2/5 · VENTILATION: RESTORED."
+  },
+  {
+   "es": "Aire en movimiento. La semilla se mueve... No. Es el aire.",
+   "ca": "Aire en moviment. La llavor es mou... No. És l'aire.",
+   "en": "Air moving. The seed is moving... No. It's the air."
+  },
+  {
+   "es": "Esta unidad quería que fuera la semilla.",
+   "ca": "Aquesta unitat volia que fos la llavor.",
+   "en": "This unit wanted it to be the seed."
+  },
+  {
+   "es": "SISTEMA 3/5 · ILUMINACIÓN: RESTABLECIDA.",
+   "ca": "SISTEMA 3/5 · IL·LUMINACIÓ: RESTABLERTA.",
+   "en": "SYSTEM 3/5 · LIGHTING: RESTORED."
+  },
+  {
+   "es": "Bip. Bip. ¡Bip!",
+   "ca": "Bip. Bip. Bip!",
+   "en": "Beep. Beep. Beep!"
+  },
+  {
+   "es": "¿Volt? ¿Qué pasa? ¿Te has roto?",
+   "ca": "Volt? Què passa? T'has espatllat?",
+   "en": "Volt? What's wrong? Are you broken?"
+  },
+  {
+   "es": "La semilla. Ha salido algo verde. Pequeño. Muy pequeño.",
+   "ca": "La llavor. Ha sortit una cosa verda. Petita. Molt petita.",
+   "en": "The seed. Something green has come out. Small. Very small."
+  },
+  {
+   "es": "¡Ha brotado!",
+   "ca": "Ha brotat!",
+   "en": "It's sprouted!"
+  },
+  {
+   "es": "Yo... esta unidad lo ha visto la primera.",
+   "ca": "Jo... aquesta unitat ho ha vist la primera.",
+   "en": "I... this unit saw it first."
+  },
+  {
+   "es": "Añadiendo tarea a la lista. Tarea 6: proteger el brote y llevarlo a la luz.",
+   "ca": "Afegint tasca a la llista. Tasca 6: protegir el brot i portar-lo a la llum.",
+   "en": "Adding task to the list. Task 6: protect the sprout and bring it to the light."
+  },
+  {
+   "es": "¿Quién te ha dado esa orden?",
+   "ca": "Qui t'ha donat aquesta ordre?",
+   "en": "Who gave you that order?"
+  },
+  {
+   "es": "Nadie. Me la he dado yo.",
+   "ca": "Ningú. Me l'he donada jo.",
+   "en": "Nobody. I gave it to myself."
+  },
+  {
+   "es": "Las puertas del ascensor se abren. La doctora Aina se fue por aquí el último día.",
+   "ca": "Les portes de l'ascensor s'obren. La doctora Aina se'n va anar per aquí l'últim dia.",
+   "en": "The elevator doors open. Dr. Aina left this way on the last day."
+  },
+  {
+   "es": "¿Crees que volverá?",
+   "ca": "Creus que tornarà?",
+   "en": "Do you think she'll come back?"
+  },
+  {
+   "es": "Antes esperaba «mañana». Ahora espero otra cosa.",
+   "ca": "Abans esperava «demà». Ara espero una altra cosa.",
+   "en": "I used to wait for \"tomorrow\". Now I wait for something else."
+  },
+  {
+   "es": "¿El qué?",
+   "ca": "El què?",
+   "en": "For what?"
+  },
+  {
+   "es": "Que alguien vea la luz cuando vuelva. Aunque no sea ella.",
+   "ca": "Que algú vegi la llum quan torni. Encara que no sigui ella.",
+   "en": "For someone to see the light when it comes back. Even if it isn't her."
+  },
+  {
+   "es": "Hace un frío que muerde. Este hielo resbala como el jabón.",
+   "ca": "Fa un fred que mossega. Aquest gel rellisca com el sabó.",
+   "en": "The cold bites. This ice is as slippery as soap."
+  },
+  {
+   "es": "Volt, si oyes que me castañean los dientes, no es la radio.",
+   "ca": "Volt, si sents que em petarrellegen les dents, no és la ràdio.",
+   "en": "Volt, if you hear my teeth chattering, it's not the radio."
+  },
+  {
+   "es": "Anotado. Recomendación: no resbalar.",
+   "ca": "Anotat. Recomanació: no relliscar.",
+   "en": "Noted. Recommendation: do not slip."
+  },
+  {
+   "es": "Gracias. ¿Qué haría yo sin ti?",
+   "ca": "Gràcies. Què faria jo sense tu?",
+   "en": "Thanks. What would I do without you?"
+  },
+  {
+   "es": "Probablemente resbalar.",
+   "ca": "Probablement relliscar.",
+   "en": "Probably slip."
+  },
+  {
+   "es": "Botas magnéticas activadas. El mundo está del revés.",
+   "ca": "Botes magnètiques activades. El món està cap per avall.",
+   "en": "Magnetic boots activated. The world is upside down."
+  },
+  {
+   "es": "Tú arriba, en la montaña. Yo abajo, caminando por el techo. Es como si nos miráramos desde los dos lados del mismo suelo.",
+   "ca": "Tu a dalt, a la muntanya. Jo a baix, caminant pel sostre. És com si ens miréssim des dels dos costats del mateix terra.",
+   "en": "You up there, on the mountain. Me down here, walking on the ceiling. It's as if we were looking at each other from both sides of the same floor."
+  },
+  {
+   "es": "Entonces estamos más cerca de lo que parece.",
+   "ca": "Aleshores som més a prop del que sembla.",
+   "en": "Then we're closer than it seems."
+  },
+  {
+   "es": "Bip... bip... Batería: 9 %.",
+   "ca": "Bip... bip... Bateria: 9 %.",
+   "en": "Beep... beep... Battery: 9%."
+  },
+  {
+   "es": "La cápsula pierde calor. La planta se enfría.",
+   "ca": "La càpsula perd calor. La planta es refreda.",
+   "en": "The capsule is losing heat. The plant is getting cold."
+  },
+  {
+   "es": "Opción A: mantener la linterna. Opción B: pasar mi energía a la cápsula.",
+   "ca": "Opció A: mantenir la llanterna. Opció B: passar la meva energia a la càpsula.",
+   "en": "Option A: keep the flashlight on. Option B: give my energy to the capsule."
+  },
+  {
+   "es": "¿Y si eliges la B? ¿Qué te pasa a ti?",
+   "ca": "I si tries la B? Què et passa a tu?",
+   "en": "And if you choose B? What happens to you?"
+  },
+  {
+   "es": "Al 0 %, esta unidad se detiene.",
+   "ca": "Al 0 %, aquesta unitat s'atura.",
+   "en": "At 0%, this unit stops."
+  },
+  {
+   "es": "¿Y luego?",
+   "ca": "I després?",
+   "en": "And then?"
+  },
+  {
+   "es": "Luego no hay luego.",
+   "ca": "Després no hi ha després.",
+   "en": "Then there is no then."
+  },
+  {
+   "es": "Escúchame. La estación tiene un cargador en cada nivel, me lo dijiste tú. No estás solo. Yo te guío.",
+   "ca": "Escolta'm. L'estació té un carregador a cada nivell, m'ho vas dir tu. No estàs sol. Jo et guio.",
+   "en": "Listen to me. The station has a charger on every level, you told me so. You're not alone. I'll guide you."
+  },
+  {
+   "es": "Pasando energía a la cápsula. Linterna al mínimo.",
+   "ca": "Passant energia a la càpsula. Llanterna al mínim.",
+   "en": "Giving energy to the capsule. Flashlight at minimum."
+  },
+  {
+   "es": "Nil. Si me paro... cuéntale a la planta cómo es el cielo.",
+   "ca": "Nil. Si m'aturo... explica-li a la planta com és el cel.",
+   "en": "Nil. If I stop... tell the plant what the sky is like."
+  },
+  {
+   "es": "No te vas a parar. Se lo vas a contar tú.",
+   "ca": "No t'aturaràs. Li ho explicaràs tu.",
+   "en": "You're not going to stop. You'll tell it yourself."
+  },
+  {
+   "es": "Carga... 12... 40... 100 %. Planta: estable. Esta unidad: estable.",
+   "ca": "Càrrega... 12... 40... 100 %. Planta: estable. Aquesta unitat: estable.",
+   "en": "Charging... 12... 40... 100%. Plant: stable. This unit: stable."
+  },
+  {
+   "es": "Nil. Gracias. Se dice así, ¿verdad?",
+   "ca": "Nil. Gràcies. Es diu així, oi?",
+   "en": "Nil. Thank you. That's how you say it, right?"
+  },
+  {
+   "es": "Se dice así.",
+   "ca": "Es diu així.",
+   "en": "That's how you say it."
+  },
+  {
+   "es": "SISTEMA 4/5 · ASCENSOR: RESTABLECIDO.",
+   "ca": "SISTEMA 4/5 · ASCENSOR: RESTABLERT.",
+   "en": "SYSTEM 4/5 · ELEVATOR: RESTORED."
+  },
+  {
+   "es": "¡Las luces del ascensor! Las veo desde la ladera.",
+   "ca": "Els llums de l'ascensor! Els veig des del vessant.",
+   "en": "The elevator lights! I can see them from the slope."
+  },
+  {
+   "es": "Es la primera vez que algo que hago yo llega hasta ti.",
+   "ca": "És la primera vegada que una cosa que faig jo arriba fins a tu.",
+   "en": "It's the first time something I do reaches you."
+  },
+  {
+   "es": "El observatorio. Papá, estoy aquí. Estoy aquí de verdad.",
+   "ca": "L'observatori. Papa, soc aquí. Soc aquí de veritat.",
+   "en": "The observatory. Dad, I'm here. I'm really here."
+  },
+  {
+   "es": "Y la cúpula, cerrada. Claro. En esta montaña nada es fácil.",
+   "ca": "I la cúpula, tancada. És clar. En aquesta muntanya res no és fàcil.",
+   "en": "And the dome, closed. Of course. Nothing is easy on this mountain."
+  },
+  {
+   "es": "¿Sabes qué, Volt? Empecé a subir por él. Para terminar su viaje.",
+   "ca": "Saps què, Volt? Vaig començar a pujar per ell. Per acabar el seu viatge.",
+   "en": "You know what, Volt? I started climbing for him. To finish his journey."
+  },
+  {
+   "es": "Pero ahora quiero verlo yo. Quiero ver ese cielo con mis propios ojos.",
+   "ca": "Però ara el vull veure jo. Vull veure aquest cel amb els meus propis ulls.",
+   "en": "But now I want to see it myself. I want to see that sky with my own eyes."
+  },
+  {
+   "es": "Registro actualizado. Motivo de Nil: Nil.",
+   "ca": "Registre actualitzat. Motiu d'en Nil: en Nil.",
+   "en": "Log updated. Nil's reason: Nil."
+  },
+  {
+   "es": "SISTEMA 5/5 · COMUNICACIONES: RESTABLECIDAS.",
+   "ca": "SISTEMA 5/5 · COMUNICACIONS: RESTABLERTES.",
+   "en": "SYSTEM 5/5 · COMMUNICATIONS: RESTORED."
+  },
+  {
+   "es": "¿Volt?",
+   "ca": "Volt?",
+   "en": "Volt?"
+  },
+  {
+   "es": "Te oigo. Sin ruido. Te oigo de verdad.",
+   "ca": "Et sento. Sense soroll. Et sento de veritat.",
+   "en": "I hear you. No noise. I really hear you."
+  },
+  {
+   "es": "Tienes una voz... distinta. Más pequeña de lo que me imaginaba.",
+   "ca": "Tens una veu... diferent. Més petita del que m'imaginava.",
+   "en": "You have a voice... different. Smaller than I imagined."
+  },
+  {
+   "es": "Tú suenas más cansado de lo que me imaginaba.",
+   "ca": "Tu sembles més cansat del que m'imaginava.",
+   "en": "You sound more tired than I imagined."
+  },
+  {
+   "es": "Lista de la doctora Aina: 5 de 5. Completada.",
+   "ca": "Llista de la doctora Aina: 5 de 5. Completada.",
+   "en": "Dr. Aina's list: 5 of 5. Completed."
+  },
+  {
+   "es": "...¿Y ahora qué hace esta unidad?",
+   "ca": "...I ara què fa aquesta unitat?",
+   "en": "...And now what does this unit do?"
+  },
+  {
+   "es": "Lo que tú quieras.",
+   "ca": "El que tu vulguis.",
+   "en": "Whatever you want."
+  },
+  {
+   "es": "La tarea 6 sigue abierta.",
+   "ca": "La tasca 6 continua oberta.",
+   "en": "Task 6 is still open."
+  },
+  {
+   "es": "La planta ya tiene cuatro hojas. Las he contado. Como antes.",
+   "ca": "La planta ja té quatre fulles. Les he comptades. Com abans.",
+   "en": "The plant has four leaves now. I counted them. Like before."
+  },
+  {
+   "es": "Pero se inclina hacia arriba. Busca algo que aquí no hay.",
+   "ca": "Però s'inclina cap amunt. Busca una cosa que aquí no hi és.",
+   "en": "But it leans upward. It's looking for something that isn't here."
+  },
+  {
+   "es": "Busca el sol. Como todos.",
+   "ca": "Busca el sol. Com tothom.",
+   "en": "It's looking for the sun. Like everyone."
+  },
+  {
+   "es": "SALA DE CONTROL: JUSTO DEBAJO DE LA CÚPULA DEL OBSERVATORIO.",
+   "ca": "SALA DE CONTROL: JUST A SOTA DE LA CÚPULA DE L'OBSERVATORI.",
+   "en": "CONTROL ROOM: RIGHT BELOW THE OBSERVATORY DOME."
+  },
+  {
+   "es": "Nil. Mi camino termina justo debajo de tus pies.",
+   "ca": "Nil. El meu camí acaba just a sota dels teus peus.",
+   "en": "Nil. My path ends right beneath your feet."
+  },
+  {
+   "es": "Y el mío, justo encima de tu cabeza.",
+   "ca": "I el meu, just a sobre del teu cap.",
+   "en": "And mine, right above your head."
+  },
+  {
+   "es": "Si abres la cúpula, la luz entrará por el eje central.",
+   "ca": "Si obres la cúpula, la llum entrarà per l'eix central.",
+   "en": "If you open the dome, the light will come down the central shaft."
+  },
+  {
+   "es": "Yo alinearé los espejos para que baje hasta aquí. Hasta la planta.",
+   "ca": "Jo alinearé els miralls perquè baixi fins aquí. Fins a la planta.",
+   "en": "I'll line up the mirrors so it comes down here. Down to the plant."
+  },
+  {
+   "es": "Como siempre: yo desde fuera y tú desde dentro.",
+   "ca": "Com sempre: jo des de fora i tu des de dins.",
+   "en": "As always: me from outside and you from inside."
+  },
+  {
+   "es": "Como siempre. Pero esta vez, a la vez.",
+   "ca": "Com sempre. Però aquesta vegada, alhora.",
+   "en": "As always. But this time, at the same time."
+  },
+  {
+   "es": "¡Se abre! Volt, la cúpula se abre... y el cielo...",
+   "ca": "S'obre! Volt, la cúpula s'obre... i el cel...",
+   "en": "It's opening! Volt, the dome is opening... and the sky..."
+  },
+  {
+   "es": "Madre mía. El cielo.",
+   "ca": "Mare meva. El cel.",
+   "en": "Oh my. The sky."
+  },
+  {
+   "es": "La luz entra en el eje. Alineando el primer espejo.",
+   "ca": "La llum entra a l'eix. Alineant el primer mirall.",
+   "en": "Light entering the shaft. Aligning the first mirror."
+  },
+  {
+   "es": "Espejo tres alineado. La luz baja. Baja de verdad.",
+   "ca": "Mirall tres alineat. La llum baixa. Baixa de veritat.",
+   "en": "Mirror three aligned. The light is coming down. It's really coming down."
+  },
+  {
+   "es": "...¿Volt?",
+   "ca": "...Volt?",
+   "en": "...Volt?"
+  },
+  {
+   "es": "Nil.",
+   "ca": "Nil.",
+   "en": "Nil."
+  },
+  {
+   "es": "Eres más pequeño de lo que pensaba.",
+   "ca": "Ets més petit del que pensava.",
+   "en": "You're smaller than I thought."
+  },
+  {
+   "es": "Y tú eres más alto de lo que sonabas.",
+   "ca": "I tu ets més alt del que sonaves.",
+   "en": "And you're taller than you sounded."
+  },
+  {
+   "es": "Después de toda una montaña... hola.",
+   "ca": "Després de tota una muntanya... hola.",
+   "en": "After a whole mountain... hello."
+  },
+  {
+   "es": "Hola. Bip. Hola dos veces, por si acaso.",
+   "ca": "Hola. Bip. Hola dues vegades, per si de cas.",
+   "en": "Hello. Beep. Hello twice, just in case."
+  },
+  {
+   "es": "La luz toca la planta.",
+   "ca": "La llum toca la planta.",
+   "en": "The light touches the plant."
+  },
+  {
+   "es": "Nil... se está abriendo.",
+   "ca": "Nil... s'està obrint.",
+   "en": "Nil... it's opening."
+  },
+  {
+   "es": "Es una flor.",
+   "ca": "És una flor.",
+   "en": "It's a flower."
+  },
+  {
+   "es": "LUZ SOLAR DETECTADA. ESTACIÓN AL 100 %. RED DEL VALLE: CONECTANDO...",
+   "ca": "LLUM SOLAR DETECTADA. ESTACIÓ AL 100 %. XARXA DE LA VALL: CONNECTANT...",
+   "en": "SUNLIGHT DETECTED. STATION AT 100%. VALLEY GRID: CONNECTING..."
+  },
+  {
+   "es": "Nil. Estoy mirando hacia arriba.",
+   "ca": "Nil. Estic mirant cap amunt.",
+   "en": "Nil. I'm looking up."
+  },
+  {
+   "es": "Tenías razón. El techo no se acaba.",
+   "ca": "Tenies raó. El sostre no s'acaba.",
+   "en": "You were right. The ceiling never ends."
+  },
+  {
+   "es": "Mira el valle, Volt. Se están encendiendo las luces. Una a una.",
+   "ca": "Mira la vall, Volt. S'estan encenent els llums. Un a un.",
+   "en": "Look at the valley, Volt. The lights are coming on. One by one."
+  },
+  {
+   "es": "Ahí está mi casa. Esa ventana es la de papá.",
+   "ca": "Allà hi ha casa meva. Aquella finestra és la del papa.",
+   "en": "There's my house. That window is Dad's."
+  },
+  {
+   "es": "Papá... ¿me oyes? Mira hacia arriba.",
+   "ca": "Papa... em sents? Mira cap amunt.",
+   "en": "Dad... can you hear me? Look up."
+  },
+  {
+   "es": "...Te oigo, Nil.",
+   "ca": "...Et sento, Nil.",
+   "en": "...I hear you, Nil."
+  },
+  {
+   "es": "Sin luz, esta radio llevaba años muerta. Acaba de encenderse sola.",
+   "ca": "Sense llum, aquesta ràdio feia anys que estava morta. Acaba d'encendre's sola.",
+   "en": "With no power, this radio had been dead for years. It just turned on by itself."
+  },
+  {
+   "es": "Lo veo. Desde aquí abajo lo veo todo encendido.",
+   "ca": "Ho veig. Des d'aquí baix ho veig tot encès.",
+   "en": "I see it. From down here I can see everything lit up."
+  },
+  {
+   "es": "Llegaste.",
+   "ca": "Hi has arribat.",
+   "en": "You made it."
+  },
+  {
+   "es": "Llegamos.",
+   "ca": "Hi hem arribat.",
+   "en": "We made it."
+  },
+  {
+   "es": "La última página está en blanco. Hay algo escrito en la esquina.",
+   "ca": "L'última pàgina està en blanc. Hi ha alguna cosa escrita a la cantonada.",
+   "en": "The last page is blank. There's something written in the corner."
+  },
+  {
+   "es": "Esta página la dejo para quien llegue. Si eres tú, Nil, no me la cuentes. Dibújala.",
+   "ca": "Aquesta pàgina la deixo per a qui hi arribi. Si ets tu, Nil, no me l'expliquis. Dibuixa-la.",
+   "en": "I'm leaving this page for whoever gets here. If it's you, Nil, don't tell me about it. Draw it."
+  },
+  {
+   "es": "...Ya voy, papá.",
+   "ca": "...Ja vinc, papa.",
+   "en": "...I'm coming, Dad."
+  },
+  {
+   "es": "Dejo la flor aquí, en el observatorio. Donde la luz llega primero.",
+   "ca": "Deixo la flor aquí, a l'observatori. On la llum arriba primer.",
+   "en": "I'll leave the flower here, at the observatory. Where the light arrives first."
+  },
+  {
+   "es": "¿Y tú? Ya no te queda ninguna tarea.",
+   "ca": "I tu? Ja no et queda cap tasca.",
+   "en": "And you? You have no tasks left."
+  },
+  {
+   "es": "Me quedo. Alguien tiene que contarle las hojas.",
+   "ca": "Em quedo. Algú li ha de comptar les fulles.",
+   "en": "I'm staying. Someone has to count its leaves."
+  },
+  {
+   "es": "Has dicho «me quedo». No «esta unidad se queda».",
+   "ca": "Has dit «em quedo». No «aquesta unitat es queda».",
+   "en": "You said \"I'm staying\". Not \"this unit is staying\"."
+  },
+  {
+   "es": "...Bip. Sí. Lo he dicho yo.",
+   "ca": "...Bip. Sí. Ho he dit jo.",
+   "en": "...Beep. Yes. I said it."
+  },
+  {
+   "es": "Volveré a verte. Te lo prometo. Y no te digo «mañana».",
+   "ca": "Tornaré a veure't. T'ho prometo. I no et dic «demà».",
+   "en": "I'll come back to see you. I promise. And I'm not saying \"tomorrow\"."
+  },
+  {
+   "es": "Entonces te espero. Esperar se me da bien.",
+   "ca": "Aleshores t'espero. Esperar se'm dona bé.",
+   "en": "Then I'll wait for you. I'm good at waiting."
+  },
+  {
+   "es": "Pero esta vez espero algo que va a llegar.",
+   "ca": "Però aquesta vegada espero una cosa que arribarà.",
+   "en": "But this time I'm waiting for something that will come."
+  },
+  {
+   "es": "Toda la montaña brilla. Tu padre baja cada tarde a la plaza solo para mirarla.",
+   "ca": "Tota la muntanya brilla. El teu pare baixa cada tarda a la plaça només per mirar-la.",
+   "en": "The whole mountain shines. Your father goes down to the square every evening just to look at it."
+  },
+  {
+   "es": "Dice que el cuaderno ya no es suyo. Que ahora es tuyo.",
+   "ca": "Diu que el quadern ja no és seu. Que ara és teu.",
+   "en": "He says the notebook isn't his any more. That it's yours now."
+  },
+  {
+   "es": "Invernadero. Plantas vivas: 1.",
+   "ca": "Hivernacle. Plantes vives: 1.",
+   "en": "Greenhouse. Living plants: 1."
+  },
+  {
+   "es": "Pronto habrá más hojas que contar.",
+   "ca": "Aviat hi haurà més fulles per comptar.",
+   "en": "Soon there'll be more leaves to count."
+  },
+  {
+   "es": "Bip. Batería baja.",
+   "ca": "Bip. Bateria baixa.",
+   "en": "Beep. Battery low."
+  },
+  {
+   "es": "Bip, bip. Necesito un cargador.",
+   "ca": "Bip, bip. Necessito un carregador.",
+   "en": "Beep, beep. I need a charger."
+  },
+  {
+   "es": "15 %. No es un número bonito.",
+   "ca": "15 %. No és un número bonic.",
+   "en": "15%. Not a nice number."
+  },
+  {
+   "es": "Si se apaga la linterna, yo no veo nada... y nadie me ve a mí.",
+   "ca": "Si s'apaga la llanterna, jo no veig res... i ningú no em veu a mi.",
+   "en": "If the flashlight goes out, I can't see anything... and nobody can see me."
+  },
+  {
+   "es": "100 %. Como nuevo. Bueno, como viejo, pero lleno.",
+   "ca": "100 %. Com nou. Bé, com vell, però ple.",
+   "en": "100%. Good as new. Well, good as old, but full."
+  },
+  {
+   "es": "Bip. Gracias, enchufe.",
+   "ca": "Bip. Gràcies, endoll.",
+   "en": "Beep. Thank you, socket."
+  },
+  {
+   "es": "Carga completa. Semilla: también contenta, creo.",
+   "ca": "Càrrega completa. Llavor: també contenta, crec.",
+   "en": "Fully charged. Seed: happy too, I think."
+  },
+  {
+   "es": "Vale, montaña. Otra vez.",
+   "ca": "D'acord, muntanya. Una altra vegada.",
+   "en": "OK, mountain. Again."
+  },
+  {
+   "es": "Seguro que papá también se cayó aquí.",
+   "ca": "Segur que el papa també va caure aquí.",
+   "en": "I bet Dad fell here too."
+  },
+  {
+   "es": "Nil, ¿te has vuelto a caer? Tu radio hace un ruido muy concreto.",
+   "ca": "Nil, t'has tornat a caure? La teva ràdio fa un soroll molt concret.",
+   "en": "Nil, did you fall again? Your radio makes a very specific noise."
+  },
+  {
+   "es": "Un intento más. Solo uno.",
+   "ca": "Un intent més. Només un.",
+   "en": "One more try. Just one."
+  },
+  {
+   "es": "Recalculando salto.",
+   "ca": "Recalculant el salt.",
+   "en": "Recalculating jump."
+  },
+  {
+   "es": "Volt, ¿estás bien? Ha sonado «clonc».",
+   "ca": "Volt, estàs bé? Ha sonat «cloc».",
+   "en": "Volt, are you OK? It went \"clonk\"."
+  },
+  {
+   "es": "Esta unidad prefiere el suelo cuando está debajo.",
+   "ca": "Aquesta unitat prefereix el terra quan és a sota.",
+   "en": "This unit prefers the floor when it's underneath."
+  },
+  {
+   "es": "Tu turno, Volt.",
+   "ca": "El teu torn, Volt.",
+   "en": "Your turn, Volt."
+  },
+  {
+   "es": "Sin prisa, Nil. Yo vigilo la semilla.",
+   "ca": "Sense pressa, Nil. Jo vigilo la llavor.",
+   "en": "No rush, Nil. I'll watch the seed."
+  },
+  {
+   "es": "A ver qué hace el robot.",
+   "ca": "A veure què fa el robot.",
+   "en": "Let's see what the robot does."
+  },
+  {
+   "es": "Bip. Aquí sigo.",
+   "ca": "Bip. Aquí continuo.",
+   "en": "Beep. Still here."
+  },
+  {
+   "es": "Buena elección. Tu padre habría escogido la misma.",
+   "ca": "Bona elecció. El teu pare hauria triat la mateixa.",
+   "en": "Good choice. Your father would have picked the same."
+  },
+  {
+   "es": "La montaña no regala nada, pero esto ayuda.",
+   "ca": "La muntanya no regala res, però això ajuda.",
+   "en": "The mountain gives nothing away, but this helps."
+  },
+  {
+   "es": "Vuelve cuando quieras. El fuego siempre está encendido.",
+   "ca": "Torna quan vulguis. El foc sempre és encès.",
+   "en": "Come back whenever you want. The fire is always lit."
+  }
+ ]
+}

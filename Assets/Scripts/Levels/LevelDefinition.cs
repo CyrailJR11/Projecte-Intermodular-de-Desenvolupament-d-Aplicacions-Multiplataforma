@@ -17,10 +17,13 @@ namespace EntreDosMons.Levels
         // Puzles de las consolas 'Z' (uno por canal) y textos de las páginas del cuaderno 'n' de este nivel.
         public readonly PuzzleSpot[] Puzzles;
         public readonly string Zone;          // zona del mapa del mundo (para el menú de capítulos)
+        // Huida contrarreloj (idea 5): segundos para terminar el nivel antes de que se derrumbe todo (0 = sin límite).
+        public readonly float TimeLimit;
 
         public LevelDefinition(string name, string[] map, string[] wiring, ChannelInfo[] channels, DialogueSpot[] dialogues,
-            PuzzleSpot[] puzzles = null, string zone = "")
+            PuzzleSpot[] puzzles = null, string zone = "", float timeLimit = 0f)
         {
+            TimeLimit = timeLimit;
             Name = name;
             Map = map;
             Wiring = wiring ?? new string[0];
@@ -117,15 +120,18 @@ namespace EntreDosMons.Levels
     {
         public readonly char Channel;
         public readonly PuzzleKind Kind;
-        public readonly string Title;     // título de la ventana ("Candado del cobertizo")
-        public readonly string Story;     // una frase que explica por qué está ahí
+        public readonly string RawTitle;  // título de la ventana en castellano ("Candado del cobertizo")
+        public readonly string RawStory;  // una frase que explica por qué está ahí
+        // Traducidos al idioma elegido (el castellano es la clave de la tabla de idiomas).
+        public string Title => L.T(RawTitle);
+        public string Story => L.T(RawStory);
 
         public PuzzleSpot(char channel, PuzzleKind kind, string title, string story = "")
         {
             Channel = channel;
             Kind = kind;
-            Title = title;
-            Story = story ?? "";
+            RawTitle = title;
+            RawStory = story ?? "";
         }
     }
 
